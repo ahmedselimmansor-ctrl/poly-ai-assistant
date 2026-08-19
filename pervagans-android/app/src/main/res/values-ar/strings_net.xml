@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- أعطال الاتصال — انظر التعليق في values/strings_net.xml -->
+    <string name="net_error_offline">لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.</string>
+    <string name="net_error_timeout">انتهت مهلة الاتصال قبل أن يستجيب الخادم. أعد المحاولة.</string>
+    <string name="net_error_unreachable">تعذّر الوصول إلى Pervagans. أعد المحاولة بعد قليل.</string>
+</resources>

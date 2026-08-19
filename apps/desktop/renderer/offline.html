@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Local, static, non-remote file, but defense-in-depth anyway: no default
+     capability, only what this page actually uses (inline style/script — kept
+     inline rather than split into an extra local file for a one-screen page —
+     and a connectivity-poll fetch to pervagans.com). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://pervagans.com; base-uri 'none'; form-action 'none';" />
+<title>Pervagans — Offline</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    background: #0B0A13; color: #F5F4FB;
+    font-family: "Geist", -apple-system, "Segoe UI", Roboto, "Segoe UI Arabic", Tahoma, sans-serif;
+    display: grid; place-items: center; text-align: center;
+    -webkit-user-select: none; user-select: none; position: relative; padding: 24px;
+  }
+  .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .aurora span { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen; opacity: .32; }
+  .aurora span:nth-child(1) { width: 46vw; height: 46vw; top: -10%; left: -6%; background: radial-gradient(circle, #818CF8, transparent 70%); }
+  .aurora span:nth-child(2) { width: 42vw; height: 42vw; bottom: -14%; right: -6%; background: radial-gradient(circle, #A78BFA, transparent 70%); }
+  .stage { position: relative; z-index: 1; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .glyph {
+    width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center;
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.10);
+  }
+  .glyph svg { width: 30px; height: 30px; stroke: currentColor; color: #9C95B8; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.018em; }
+  html[dir="rtl"] h1 { font-family: inherit; }
+  p { color: #9C95B8; font-size: 14.5px; line-height: 1.55; }
+  .btn {
+    margin-top: 6px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 600;
+    color: #06121A; background: linear-gradient(135deg, #818CF8 0%, #9A86FB 50%, #A78BFA 100%);
+    box-shadow: 0 8px 22px -10px rgba(129,140,248,0.6); cursor: pointer; border: none;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+</style>
+</head>
+<body>
+  <div class="aurora"><span></span><span></span></div>
+  <div class="stage">
+    <div class="glyph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22"/><path d="M16.7 16.7a9 9 0 0 1-9.4 0"/><path d="M5 12.5a11 11 0 0 1 3-2"/><path d="M19 12.5a11 11 0 0 0-6-2.9"/><path d="M2 8.8A16 16 0 0 1 8 6"/><path d="M22 8.8a16 16 0 0 0-6.5-3.2"/><circle cx="12" cy="20" r="0.5"/></svg>
+    </div>
+    <h1 id="title">You're offline</h1>
+    <p id="body">Pervagans needs an internet connection. Check your network and try again.</p>
+    <a class="btn" id="retry" href="https://pervagans.com">Try again</a>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+
+      // This offline screen is always dark. Set data-theme='dark' as early as
+      // possible so the preload's observer (which only reports when
+      // <html data-theme> is 'light' or 'dark') fires the pv:theme IPC and the
+      // main process repaints the native titlebar overlay dark to match —
+      // otherwise a stale LIGHT session leaves a white titlebar over this screen.
+      document.documentElement.setAttribute("data-theme", "dark");
+
+      // The failed URL (so "Try again" returns to where the user actually
+      // was, e.g. a settings/space deep link, instead of always the bare
+      // root) is passed by main.js as ?url=. Validate it's genuinely a
+      // pervagans.com https URL before ever assigning it to href/location —
+      // this file is local/static and the param is main-process-supplied,
+      // not remote input, but the check costs nothing.
+      function safeRetryURL() {
+        try {
+          var raw = new URLSearchParams(location.search).get("url");
+          if (!raw) return "https://pervagans.com";
+          var u = new URL(raw);
+          if (u.protocol === "https:" && (u.hostname === "pervagans.com" || u.hostname.endsWith(".pervagans.com"))) {
+            return u.href;
+          }
+        } catch (_) {}
+        return "https://pervagans.com";
+      }
+      var retryURL = safeRetryURL();
+      var retryEl = document.getElementById("retry");
+      retryEl.href = retryURL;
+      retryEl.addEventListener("click", function (e) { e.preventDefault(); location.href = retryURL; });
+
+      // EN/AR copy: the OS/Electron locale drives the text + direction — this
+      // screen has no access to the app's own saved locale preference (it
+      // loads before/instead of the site), so navigator.language is the best
+      // available signal.
+      var isAr = /^ar\b/i.test(navigator.language || "");
+      if (isAr) {
+        document.documentElement.setAttribute("lang", "ar");
+        document.documentElement.setAttribute("dir", "rtl");
+        document.getElementById("title").textContent = "لا يوجد اتصال بالإنترنت";
+        document.getElementById("body").textContent = "يحتاج Pervagans إلى اتصال بالإنترنت. تحقق من شبكتك وأعد المحاولة.";
+        retryEl.textContent = "إعادة المحاولة";
+      }
+
+      // "connected but no internet" (captive portal, DNS-only LAN, etc.) never
+      // fires the DOM 'online' event — that only reflects the OS network
+      // adapter state, not real reachability. Poll pervagans.com directly as
+      // well so the app recovers even when 'online' never transitions.
+      function tryRecover() { location.href = retryURL; }
+      window.addEventListener("online", tryRecover);
+      var pollId = setInterval(function () {
+        fetch("https://pervagans.com/favicon.ico", { method: "HEAD", cache: "no-store", mode: "no-cors" })
+          .then(function () { clearInterval(pollId); tryRecover(); })
+          .catch(function () { /* still unreachable — keep polling */ });
+      }, 5000);
+    })();
+  </script>
+</body>
+</html>

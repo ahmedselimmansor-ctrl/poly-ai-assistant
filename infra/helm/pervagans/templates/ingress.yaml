@@ -1,0 +1,56 @@
+{{- if .Values.ingress.enabled -}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-ingress
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+  annotations:
+    {{- include "pervagans.ingressAnnotations" . | nindent 4 }}
+spec:
+  ingressClassName: {{ include "pervagans.ingressClass" . | quote }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts: [ {{ .Values.ingress.host | quote }} ]
+      {{- if .Values.ingress.tls.existingSecret }}
+      secretName: {{ .Values.ingress.tls.existingSecret | quote }}
+      {{- else }}
+      secretName: {{ printf "%s-tls" .Release.Name | quote }}
+      {{- end }}
+  {{- end }}
+  rules:
+      # When ingress.host is empty the rule is host-less (catch-all), so the
+      # same Cloud LB serves the apex AND www (and any host pointed at its IP).
+    - http:
+        paths:
+          # Live-voice WebSocket bridge — routed STRAIGHT to the backend Service.
+          # The Next.js /api/backend proxy is a fetch-based route handler that
+          # cannot carry an HTTP Upgrade, so a browser WebSocket would never
+          # connect through it. GCLB does WebSocket natively; the backend
+          # BackendConfig (templates/backend.yaml) raises the response timeout so
+          # this long-lived conn isn't severed at the default 30s. This is the
+          # ONE path that bypasses the frontend proxy; the backend serves it at
+          # the same full path (/api/voice/realtime-ws) so no prefix rewrite is
+          # needed, and the session cookie rides the same-origin handshake.
+          - path: /api/voice/realtime-ws
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-backend
+                port: { number: {{ .Values.backend.service.port }} }
+          # All other paths — including /api/backend/* — go to the Next.js
+          # frontend. The frontend has an App Router route at
+          # app/api/backend/[...path]/route.ts that proxies to the Go backend
+          # (reading BACKEND_URL per-request, so it picks up the k8s-injected
+          # env). Routing /api/backend directly at the backend service here would
+          # skip that proxy and arrive with the wrong path prefix (404 for every
+          # call).
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-frontend
+                port: { number: {{ .Values.frontend.service.port }} }
+      {{- if .Values.ingress.host }}
+      host: {{ .Values.ingress.host | quote }}
+      {{- end }}
+{{- end -}}

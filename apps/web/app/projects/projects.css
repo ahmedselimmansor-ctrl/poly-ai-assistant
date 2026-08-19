@@ -1,0 +1,1144 @@
+/* Projects UI — Claude Projects / Perplexity Spaces analogue.
+ *
+ * Two screens are styled here:
+ *   1. The Projects INDEX (/projects) — header + search + a grid of project cards.
+ *   2. The PER-PROJECT page (/projects/<id>) — a header bar + a two-column layout
+ *      (chat on the left/centre, a stack of config cards in a right rail).
+ *
+ * The per-project page renders <ProjectChat>, which uses the .feat-chat* /
+ * .composer classes. Those live in features/[slug]/feature.css, so we @import
+ * it here (rather than from the page module) — the page itself only imports
+ * this stylesheet.
+ *
+ * Everything reuses the design tokens from tokens.css and is written with
+ * logical CSS (margin/padding-inline, inset-inline-*, text-align:start) so it
+ * mirrors cleanly under RTL (Arabic).
+ */
+@import "../features/[slug]/feature.css";
+
+/* Accent hue for the projects surface — ONE indigo across the whole column
+   (was the cyan token, which post-Aurora is a near-miss indigo that clashed
+   with the --indigo accents on the tile/new-button/active-thread). */
+.projects-index,
+.project-page {
+  --sp-hue:      var(--indigo);
+  --sp-hue-soft: var(--indigo-soft);
+  --sp-hue-line: var(--indigo-line);
+}
+
+/* ── Index: shell ─────────────────────────────────────────────────────── */
+.projects-index {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 32px 32px 48px;
+  box-sizing: border-box;
+}
+
+.projects-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.projects-header {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+/* Primary "New project" button — reused on the index header + empty state. */
+.sp-new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sp-hue-soft);
+  color: var(--sp-hue);
+  border: 1px solid var(--sp-hue-line);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, opacity .12s;
+}
+.sp-new-btn:hover { background: color-mix(in srgb, var(--sp-hue) 16%, transparent); }
+.sp-new-btn svg { width: 18px; height: 18px; }
+
+/* Search field below the header. */
+.sp-search-wrap {
+  position: relative;
+  margin-bottom: 22px;
+}
+.sp-search-ico {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+.sp-search-ico svg { width: 18px; height: 18px; }
+.sp-search {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px 12px 42px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .12s;
+}
+[dir="rtl"] .sp-search { padding: 12px 42px 12px 14px; }
+.sp-search::placeholder { color: var(--muted); }
+.sp-search:focus { border-color: var(--sp-hue-line); }
+.sp-search:focus-visible { outline: 2px solid var(--sp-hue); outline-offset: 1px; }
+
+/* ── Index: grid of project cards ───────────────────────────────────────── */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 980px) { .sp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .sp-grid { grid-template-columns: 1fr; } }
+
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 132px;
+  /* The grid item is the wrapper .sp-card-wrap (display:block), which CSS grid
+     stretches to the row's equal height; the card is its <a> child. Without
+     height:100% the card keeps its natural content height (short cards — those
+     without a description — leave dead space below and their footer/updated-time
+     stops aligning with row neighbours). box-sizing:border-box keeps the 18px
+     padding inside that 100% instead of overflowing the wrapper (no global
+     border-box reset exists). .sp-card-foot{margin-top:auto} then pins the
+     footer to the shared bottom. */
+  height: 100%;
+  box-sizing: border-box;
+  /* WOW-18 house elevation language (shared with .lib-card/.lib-deck-card/
+     .settings-section/billing plan cards). */
+  box-shadow: var(--shadow-sm), var(--edge-hi);
+  transition: border-color .18s, background .14s, box-shadow .22s var(--ease-out, ease), transform .22s var(--ease-out, ease);
+}
+.sp-card:hover {
+  border-color: var(--sp-hue-line);
+  background: color-mix(in srgb, var(--sp-hue) 5%, var(--panel-solid));
+}
+@media (hover: hover) {
+  .sp-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--tile-h, var(--sp-hue)) 55%, transparent), var(--shadow-lg);
+  }
+  .sp-card:active { transform: translateY(-1px); }
+}
+.sp-card:focus-visible {
+  outline: 2px solid var(--sp-hue);
+  outline-offset: 2px;
+  border-color: var(--sp-hue-line);
+}
+.sp-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Reserve room for the absolutely-positioned kebab so a long name can't run
+     under it. */
+  padding-inline-end: 40px;
+}
+.sp-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  /* Let the name shrink + ellipsis inside the flex row instead of overflowing. */
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Break long unbroken tokens (URLs / Arabic-free strings) so they clamp
+     instead of forcing the card wider. */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.sp-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Index: empty state ───────────────────────────────────────────────── */
+.sp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 64px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  color: var(--muted);
+}
+.sp-empty-emoji {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--sp-hue-soft);
+  border: 1px solid var(--sp-hue-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--sp-hue);
+}
+.sp-empty-emoji svg { width: 34px; height: 34px; }
+/* The empty state reuses .sp-card-desc for its full onboarding explainer, but
+   that class clamps to 2 lines for card previews — which silently truncates the
+   ~35-word "how a project works" sentence (worst on a ~360px phone, where it wraps
+   to 5-6 lines). Un-clamp it here only; card previews elsewhere stay clamped. */
+.sp-empty .sp-card-desc {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+/* ── Project home: hero, a centered composer, then this project's threads ─────── */
+.project-home {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.project-home .feat-chat-empty { max-width: none; padding-block: 8px; }
+
+/* ── Hero polish ───────────────────────────────────────────────────────────
+   Lift the flat icon-tile + plain <h2> into an aurora-glass hero matching the
+   app's feature empty-states. The hero icon gets a soft indigo bloom (mirrors
+   feature.css's .feat-empty-orb-glow) + a glass face (inner highlight, gradient
+   sheen, coloured drop-shadow); the name reads as a crisp gradient title. Tokens
+   reused: --indigo / --purple / --sp-hue-line. Scoped to .project-home so the
+   index card / sub-sidebar tiles stay flat. */
+.project-home .feat-chat-empty {
+  position: relative;
+  isolation: isolate; /* keep the bloom's own stacking context local */
+}
+.project-home .feat-chat-empty .sp-tile-lg {
+  position: relative;
+  width: 64px; height: 64px; border-radius: 18px; font-size: 30px;
+  /* Glass face: a top sheen over the indigo→violet gradient. */
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(135deg, color-mix(in srgb, var(--indigo) 26%, transparent), color-mix(in srgb, var(--purple) 26%, transparent));
+  border: 1px solid color-mix(in srgb, var(--indigo) 45%, transparent);
+  box-shadow:
+    0 16px 40px -16px var(--indigo),
+    0 2px 6px rgba(0, 0, 0, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.project-home .feat-chat-empty .sp-tile-lg svg { width: 30px; height: 30px; }
+/* Blurred bloom behind the icon (sits below the tile, above the panel). */
+.project-home .feat-chat-empty .sp-tile-lg::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--indigo) 80%, #fff 20%) 0%,
+    var(--indigo) 36%,
+    transparent 72%);
+  opacity: .30;
+  filter: blur(18px);
+  animation: sp-hero-glow 4.5s ease-in-out infinite;
+}
+[data-theme="light"] .project-home .feat-chat-empty .sp-tile-lg::before { opacity: .42; }
+/* Gradient-ink name so the hero heading matches the app's premium titles. */
+.project-home .feat-chat-empty h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  background: linear-gradient(120deg, var(--ink), color-mix(in srgb, var(--indigo) 70%, var(--ink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.project-home .feat-chat-empty p { font-size: 14.5px; }
+@keyframes sp-hero-glow {
+  0%, 100% { opacity: .30; transform: scale(1); }
+  50%      { opacity: .46; transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-home .feat-chat-empty .sp-tile-lg::before { animation: none; }
+}
+
+.project-home-composer { width: 100%; }
+.project-home-composer .composer { width: 100%; max-width: none; }
+
+/* Onboarding quick-action chips: the project home renders exactly 3 chips
+   (Add instructions / Upload files / Try a prompt), but the shared
+   .feat-empty-chips grid is a fixed 2-col built for the feature pages' 4 chips
+   (a clean 2×2). Three chips in 2 cols orphan the 3rd in the bottom-left cell.
+   Give the project home its own 3-col track so the row fills with no orphan.
+   Guarded at ≥431px so this higher-specificity selector does NOT override the
+   shared ≤430px single-column rule (which would force 3 cramped phone columns). */
+@media (min-width: 431px) {
+  .project-home .feat-empty-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 560px;
+  }
+}
+
+/* ── Threads: this project's recorded chats, listed under the composer ─────── */
+.project-threads { width: 100%; }
+.project-threads-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-block: 2px 8px; padding-inline: 4px;
+}
+.project-threads-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.project-thread-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel-solid); color: inherit; text-align: start; cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.project-thread-row:hover { background: var(--bg-2); border-color: var(--sp-hue-line); }
+.project-thread-icon { display: inline-flex; color: var(--muted); flex: 0 0 auto; }
+.project-thread-icon svg { width: 16px; height: 16px; }
+.project-thread-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+
+/* ── Create dialog: fixed (non-editable) icon tile + name field ───────────── */
+.sp-create-row { display: flex; align-items: flex-end; gap: 12px; }
+/* WOW-29 — glowing gradient medallion (matches .lib-empty-ico): the create
+   moment previews the future project's on-brand tile identity, layered halo +
+   gradient face instead of a flat tinted tile. */
+.sp-icon-tile {
+  position: relative;
+  width: 52px; height: 52px; flex: 0 0 auto;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--sp-hue-soft), color-mix(in srgb, var(--sp-hue) 4%, transparent));
+  border: 1px solid var(--sp-hue-line);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; line-height: 1; user-select: none;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--sp-hue) 6%, transparent),
+    0 14px 32px -12px color-mix(in srgb, var(--sp-hue) 45%, transparent);
+}
+
+/* ── Index card: 3-dot menu (Rename / Delete) ────────────────────────────── */
+/* The kebab button + menu live in .sp-card-wrap as SIBLINGS of the card <a>
+   (nesting interactive controls inside the <a> is invalid HTML + not keyboard
+   operable). The wrapper is the positioned ancestor the menu anchors to. */
+.sp-card { position: relative; }
+.sp-card-wrap { position: relative; }
+.sp-card-menu-btn {
+  position: absolute; inset-block-start: 12px; inset-inline-end: 12px;
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid transparent; border-radius: 8px; background: transparent;
+  color: var(--muted); cursor: pointer; opacity: 0; transition: opacity .12s, background .12s;
+}
+.sp-card-wrap:hover .sp-card-menu-btn, .sp-card-menu-btn[data-open="true"],
+.sp-card-wrap:focus-within .sp-card-menu-btn, .sp-card-menu-btn:focus-visible { opacity: 1; }
+.sp-card-menu-btn:hover { background: var(--bg-2); color: var(--ink); }
+.sp-card-menu {
+  /* Anchor BELOW the trigger, never over it: the kebab is inset-block-start:12px
+     with a 44px min hit area (y = 12..56) and is permanently visible on touch
+     (see the hover:none block), so the old 44px offset laid this opaque menu
+     over the bottom 12px of its own button — tapping ⋮ again to dismiss, aiming
+     slightly low, hit the menu's "Rename" item instead. 12 top + 44 trigger + 4 gap. */
+  position: absolute; inset-block-start: calc(12px + 44px + 4px); inset-inline-end: 12px; z-index: 20;
+  min-width: 150px; padding: 4px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel-solid); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.sp-card-menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 10px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--ink); text-align: start; cursor: pointer; font-size: 13px;
+}
+.sp-card-menu-item:hover { background: var(--bg-2); }
+.sp-card-menu-item.is-danger { color: var(--rose); }
+.sp-card-menu-item svg { width: 15px; height: 15px; }
+/* Kebab reachable on touch devices (no hover state), and all the small
+   icon-buttons get a 44px hit area so they meet the touch-target minimum. */
+@media (hover: none) {
+  .sp-card-menu-btn { opacity: 1; }
+  .sp-row-del, .sp-menu-btn { min-width: 44px; min-height: 44px; }
+  .sp-new-btn { min-height: 44px; }
+  .sp-card-menu-item { min-height: 44px; }
+}
+
+/* Map the shared --hue-* vars on the project surface to the project INDIGO accent
+   so feature.css's chat / empty-state classes (the hero h2 + aurora) AND the
+   composer send button (.cmpr-send[data-state="ready"] reads --hue-ink/-bg/
+   -line) match the indigo surface instead of the legacy cyan they used to
+   inherit (a blue/violet clash against the indigo tile/new-button/threads). */
+.project-page { --hue-bg: var(--sp-hue-soft); --hue-line: var(--sp-hue-line); --hue-ink: var(--sp-hue); }
+
+.sp-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Shared: gated / loading states ───────────────────────────────────── */
+.sp-gate {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 64px 32px;
+  text-align: center;
+}
+.sp-gate h1 { margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+.sp-gate p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+/* ── Create-project dialog: labeled icon-tile + name/description fields ──── */
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ── Per-project page: full-height shell ────────────────────────────────── */
+.project-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  flex: 1;
+}
+
+/* Back link — used on the not-found / gate states ("All projects"). */
+.sp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin-inline-start: -6px;
+  transition: color .12s, background .12s;
+}
+.sp-back:hover { color: var(--ink); background: var(--panel); }
+.sp-back:focus-visible { outline: 2px solid var(--sp-hue); outline-offset: 2px; }
+
+/* Overflow (3-dot) menu in the project sub-sidebar header. */
+.sp-menu-wrap { position: relative; flex: 0 0 auto; }
+.sp-menu-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .12s, color .12s, background .12s;
+}
+.sp-menu-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+.sp-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  min-width: 168px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 40;
+}
+.sp-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .12s;
+}
+.sp-menu-item:hover { background: var(--panel); }
+.sp-menu-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+.sp-menu-item.is-danger { color: var(--rose); }
+.sp-menu-item.is-danger:hover { background: var(--rose-soft); }
+
+/* ── Per-project page: the chat column ──────────────────────────────────── */
+.sp-chat-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Instructions / Memory / Settings dialog editor (shared textarea). */
+.sp-instr-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  min-height: 140px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  transition: border-color .12s;
+}
+.sp-instr-textarea:focus { border-color: var(--sp-hue-line); }
+.sp-instr-textarea:focus-visible { outline: 2px solid var(--sp-hue); outline-offset: 1px; }
+
+/* Files list rows (Files & Memory modals). */
+.sp-file-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.sp-file-icon { color: var(--muted); display: inline-flex; flex: 0 0 auto; }
+.sp-file-icon svg { width: 16px; height: 16px; }
+.sp-file-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-file-size { font-size: 11px; color: var(--muted-2); flex: 0 0 auto; }
+.sp-row-del {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .12s, color .12s;
+}
+.sp-row-del:hover { background: var(--panel); color: var(--ink); }
+
+/* Empty drop-zone box shown when a card has no items (Files modal). */
+.sp-dropzone {
+  margin-top: 12px;
+  padding: 18px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* On the per-project page the chat composer should not stretch as wide as the
+ * dashboard; cap it so it reads as a focused workspace column. */
+.sp-chat-col .feat-composer,
+.sp-chat-col .feat-transcript { max-width: 720px; }
+
+/* ── Phone tier ───────────────────────────────────────────────────────────
+ * Recover usable width on small screens: trim the index gutters and scale the
+ * heading, enlarge touch targets, and keep the card kebab dropdown on-screen. */
+@media (max-width: 480px) {
+  .projects-index { padding: 20px 16px 40px; }
+  .projects-header { font-size: 22px; }
+  /* font-size:16px — iOS Safari auto-zooms a focused input below 16px; keeping
+     the Projects text fields (search + the name/instructions dialog inputs) at
+     16px on phones stops the page yanking into a zoom on focus. */
+  .sp-search { padding: 12px 12px 12px 36px; font-size: 16px; }
+  [dir="rtl"] .sp-search { padding: 12px 36px 12px 12px; }
+  .sp-search-ico { inset-inline-start: 8px; }
+  .sp-instr-textarea { font-size: 16px; }
+  .sp-field .feat-modal-input,
+  .modal-card .feat-modal-input { font-size: 16px; }
+
+  /* New-project button reaches the 44px touch floor. */
+  .sp-new-btn { min-height: 44px; padding: 12px 16px; }
+
+  /* Card kebab dropdown must not clip past the viewport edge. */
+  .sp-card-menu {
+    min-width: auto;
+    max-width: calc(100vw - 24px);
+    inset-inline-end: 6px;
+  }
+
+  /* Empty state: trim the tall vertical padding on phones. */
+  .sp-empty { padding: 40px 16px; }
+}
+
+/* ── Project workspace 2-col: per-project SUB-SIDEBAR (feature pattern) + chat ──
+   Replaces the old header + right-rail layout. The sub-sidebar holds the
+   project identity (icon + name + ⋮ rename/delete), + New thread, and the
+   workspace panels (Files & folders / Memory / Instructions). */
+.project-page.sp-2col {
+  display: grid;
+  /* grid-template-columns lives with the collapse rules further down
+     (var(--spsb-w, 264px)) so the collapsed/expanded width is a single source
+     of truth — declaring it here too would just be dead weight. */
+  overflow: hidden;
+}
+.sp-subsb {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 12px;
+  border-inline-end: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--panel-solid) 50%, transparent);
+}
+.sp-subsb-head { display: flex; align-items: center; gap: 10px; padding: 2px 2px 0; }
+.sp-subsb-title { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sp-subsb-title .t { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-subsb-title .sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+/* Back button — a confident full-width glass pill (the only nav off a project). */
+/* Topbar row: back button (content-width, left) + collapse toggle (right edge). */
+.sp-subsb-topbar { display: flex; align-items: center; gap: 8px; }
+.sp-subsb-topbar .sp-subsb-collapse { margin-inline-start: auto; }
+.sp-subsb[data-collapsed="true"] .sp-subsb-topbar { justify-content: center; }
+.sp-subsb[data-collapsed="true"] .sp-subsb-topbar .sp-subsb-collapse { margin-inline-start: 0; }
+/* The [X] close lives in the topbar but only appears in the mobile drawer (the
+   show rule is in the .sp-2col media query). */
+.sp-subsb-mobile-close { display: none; }
+.sp-subsb-back {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink-2); text-decoration: none;
+  padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel-solid) 55%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  /* WOW-35b — theme-aware chip shadow (was a hardcoded black plate that read
+     as a dirty smudge on light). */
+  box-shadow: var(--shadow-sm);
+  transition: color .16s var(--ease, ease), border-color .16s, background .16s, transform .16s, box-shadow .16s;
+}
+.sp-subsb-back:hover {
+  color: var(--ink); border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--panel-solid) 82%, transparent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.sp-subsb-back:active { transform: translateY(0); }
+.sp-subsb-back:focus-visible { outline: 2px solid var(--sp-hue); outline-offset: 2px; border-color: var(--border-strong); }
+.sp-subsb-back > span:first-child { font-size: 17px; line-height: 1; opacity: .9; }
+/* Account menu pinned to the bottom of the project sidebar. */
+.sp-subsb .sb-foot { margin-top: auto; }
+.sp-subsb-new {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  background: var(--indigo-soft); border: 1px solid var(--indigo-line); color: var(--indigo);
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  transition: filter 0.12s;
+}
+.sp-subsb-new:hover { filter: brightness(1.15); }
+.sp-subsb-new svg { width: 16px; height: 16px; }
+.sp-subsb-panels { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+
+/* Professional project tile — indigo→violet gradient + crisp folder glyph
+   (ProjectTile.tsx). Sizes: sp-tile-sm 36 / default 44 / sp-tile-lg 48.
+   WOW-19: when the tile carries an id-hashed --tile-h/-soft/-line (see
+   ProjectTile.tsx), the gradient + border + ink re-tint to that hue instead of
+   the flat indigo default — six shelves, six identities. */
+.sp-tile {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(140deg, var(--tile-h-soft, var(--indigo-soft)), color-mix(in srgb, var(--tile-h, var(--purple)) 8%, transparent));
+  border: 1px solid var(--tile-h-line, var(--indigo-line));
+  color: var(--tile-h, var(--indigo));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-size: 22px; line-height: 1;
+}
+.sp-tile svg { width: 22px; height: 22px; }
+.sp-tile-sm { width: 36px; height: 36px; border-radius: 10px; font-size: 18px; }
+.sp-tile-sm svg { width: 18px; height: 18px; }
+.sp-tile-lg { width: 48px; height: 48px; border-radius: 13px; font-size: 24px; }
+.sp-tile-lg svg { width: 24px; height: 24px; }
+
+/* ── Mobile: the sub-sidebar becomes a slide-in DRAWER (feature parity) ────
+   A floating second hamburger (next to AppShell's main one) toggles it;
+   a scrim backdrop closes it. */
+.sp-mobile-subsb-btn {
+  display: none;
+  position: fixed;
+  /* Sit just below the top navbar at the inline-start edge (the chat-sidebar
+   * drawer is toggled from the navbar's own burger, not a floating control). */
+  top: max(8px, env(safe-area-inset-top));
+  inset-inline-end: 8px;
+  inset-inline-start: auto;
+  z-index: 60;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--indigo-line);
+  background: var(--panel-solid);
+  color: var(--indigo);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+/* The tile glyph rides inside the button — strip its own box so it doesn't
+   read as a tile-within-a-tile. */
+.sp-mobile-subsb-btn .sp-tile {
+  width: 24px; height: 24px; background: transparent; border: 0; box-shadow: none; font-size: 16px;
+}
+.sp-mobile-subsb-btn .sp-tile svg { width: 20px; height: 20px; }
+.sp-mobile-subsb-btn > svg { width: 21px; height: 21px; }
+.sp-subsb-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+}
+/* The main sidebar drawer owns the screen while open; dialogs too. */
+.shell[data-mobile-open="true"] .sp-mobile-subsb-btn { display: none; }
+body.modal-open .sp-mobile-subsb-btn { display: none !important; }
+
+@media (max-width: 880px) {
+  /* Doubled class = higher specificity than the base 2-col rule, which sits
+     LATER in this file and was winning the tie — leaving a phantom first
+     column that squeezed the chat (and pushed the send button out of the
+     composer box). */
+  .project-page.sp-2col.sp-2col { grid-template-columns: 1fr; }
+  .project-page.sp-2col .sp-subsb {
+    position: fixed;
+    top: var(--nav-h, 56px); bottom: 0;
+    inset-inline-start: 0;
+    width: min(248px, calc(100vw - 40px));
+    height: auto;
+    max-height: none;
+    /* The back button + [X] live at the very TOP of the drawer now, so only
+       reserve the notch + a little breathing room (no floating-toggle strip). */
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-inline-start: max(12px, env(safe-area-inset-left));
+    border-inline-end: 1px solid var(--border);
+    background: var(--panel-solid);
+    /* Clear the drawer width AND the rail offset it's anchored past, else a
+       rail-width sliver of the project sub-sidebar peeks over the NavRail. */
+    transform: translateX(calc(-100% - var(--rail-w, 64px)));
+    /* visibility:hidden (delayed 0.22s so the slide-out still animates) is what
+       takes the CLOSED drawer out of the tab order and off the screen-reader /
+       swipe path — a transform alone leaves every control in it focusable while
+       invisible off-canvas, so a screen-reader user walked the whole hidden
+       sidebar before reaching the chat. Same pattern (and same reason) as
+       .sidebar in dashboard.css. */
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    z-index: 52;
+    /* WOW-35b — theme-aware directional drawer shadow (was a hardcoded black
+       plate that reads as a dirty smudge on light theme). */
+    box-shadow: 8px 0 24px color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  /* In drawer mode the desktop collapse pref must not hide the content (no
+     in-drawer un-collapse control) — force everything back visible. */
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] { align-items: stretch; padding-inline: 12px; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-title { display: flex; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-back { display: inline-flex; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-menu-wrap { display: block; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-panels { display: flex; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .project-threads { display: block; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-new span { display: inline; }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-new {
+    width: auto; height: auto; padding: 8px 12px; justify-content: center;
+  }
+  .project-page.sp-2col .sp-subsb[data-collapsed="true"] .sp-subsb-head {
+    flex-direction: row; justify-content: flex-start; padding: 2px 2px 0;
+  }
+  /* Drawer is a phone/tablet-primary surface; floor its "+ New chat" button to
+     the 44px touch target (base rule leaves it ~34px). Sibling config rows and
+     the back button already sit at ~40-44px — this was the one short control. */
+  .project-page.sp-2col .sp-subsb-new { min-height: 44px; }
+  [dir="rtl"] .project-page.sp-2col .sp-subsb {
+    transform: translateX(calc(100% + var(--rail-w, 64px)));
+    box-shadow: -8px 0 24px color-mix(in srgb, var(--ink) 22%, transparent);
+    /* Under RTL the drawer's inline-start edge is the physical RIGHT, so the
+       notch inset to clear is safe-area-inset-right (not -left). */
+    padding-inline-start: max(12px, env(safe-area-inset-right));
+  }
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-subsb {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.22s ease, visibility 0s;
+  }
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-subsb-backdrop { display: block; }
+  /* Sit the closed toggle at the inline-START (left) edge. The main app sidebar
+     is hidden on a project page, so there is no navbar hamburger to crowd. */
+  .sp-mobile-subsb-btn {
+    display: inline-flex; min-width: 44px; min-height: 44px;
+    inset-inline-end: 8px; inset-inline-start: auto;
+  }
+  /* Mirror under RTL: the opener rides the opposite (inline-end) edge, which
+     logical props already resolve — this keeps the top offset explicit and the
+     safe-area notch cleared on the mirrored side. */
+  [dir="rtl"] .sp-mobile-subsb-btn {
+    top: max(8px, env(safe-area-inset-top));
+    inset-inline-end: 8px; inset-inline-start: auto;
+  }
+  /* Open: hide the floating ⊟ opener — the in-drawer [X] in the topbar closes it. */
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-mobile-subsb-btn {
+    display: none;
+  }
+  /* Show the [X] close inside the open drawer's topbar (pushed to the end). */
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-subsb-mobile-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-inline-start: auto;
+    width: 44px; height: 44px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    cursor: pointer;
+  }
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-subsb-mobile-close:hover { color: var(--ink); border-color: var(--border-strong); }
+  .project-page.sp-2col[data-subsb-mobile-open="true"] .sp-subsb-mobile-close svg { width: 17px; height: 17px; }
+  /* Desktop-only affordance makes no sense in drawer mode. (Extra specificity:
+     the base .sp-subsb-collapse rule comes LATER in this file and would win
+     a same-specificity tie.) */
+  .project-page.sp-2col .sp-subsb-collapse { display: none; }
+
+  /* Project home on phones: DOCK the composer at the bottom (feature parity).
+     The desktop layout floats it mid-page under the hero, which on a phone
+     leaves a huge dead void below the box and fights the soft keyboard. The
+     scroll column becomes a full-height flex column: hero centers in the
+     leftover space, composer pins to the bottom edge.
+
+     `flex: 1 1 auto` is the LOAD-BEARING part, not the display/flex-direction
+     (which the feature.css base already sets). feature.css:757 gives the empty
+     state `flex: 0 0 auto; overflow: visible`, i.e. a content-sized box — so
+     .project-home below had no free space to grow into, its `min-height: 100%`
+     resolved against an indefinite parent, and justify-content:flex-end plus the
+     composer's safe-area padding were both no-ops. That left the dead void this
+     block claims to fix on every phone taller than 760px (feature.css's own
+     `@media (max-height: 760px)` reset was the only thing engaging it — which is
+     why the layout used to JUMP the moment the soft keyboard shrank the viewport
+     under that threshold). Scoped to [data-chat="false"]: the chatting branch
+     already scrolls correctly on the base `flex: 1` (basis 0), and widening the
+     basis there would let the negative free space of a long transcript squeeze
+     the composer. */
+  .project-page.sp-2col .sp-chat-col .feat-chat[data-chat="false"] .feat-chat-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+  /* Clear the fixed floating opener (.sp-mobile-subsb-btn: top max(8px,safe-area)
+     + 44px tall, opaque, z-index:60, inline-end edge) off the OPEN-THREAD
+     transcript only. A project thread opens with a right-aligned USER bubble whose
+     top-right corner otherwise sits under the button. Scoped to
+     [data-chat="true"] so the project-home hero/composer branch is untouched. */
+  .project-page.sp-2col .feat-chat[data-chat="true"] .feat-chat-scroll {
+    padding-top: calc(56px + env(safe-area-inset-top));
+  }
+  .project-page.sp-2col .project-home {
+    flex: 1;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .project-page.sp-2col .project-home .feat-chat-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .project-page.sp-2col .project-home-composer {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 768px) {
+  .sp-mobile-subsb-btn { min-width: 44px; min-height: 44px; }
+  /* Touch targets: thread rows + menu buttons inside the drawer. */
+  .sp-subsb .project-thread-row { min-height: 44px; }
+  .project-thread-menu-btn { min-width: 40px; min-height: 40px; }
+  /* Header overflow (3-dot) menu reaches the 44px touch floor. */
+  .sp-menu-btn { min-width: 44px; min-height: 44px; }
+  /* Drawer panel rows are comfortably tappable. Vertical padding is ZERO on
+     purpose: the row's (+) button is bumped to 44×44 by dashboard.css at this
+     breakpoint, so the old 10px padding-block stacked on top of it and made the
+     Instructions row 64px — visibly ragged next to its 44px Files & folders /
+     Memory siblings. min-height keeps the 44px floor for rows with no tall child.
+     Measured 46px vs 44px afterwards, and that 2px is expected: this row is a
+     <div> whose 44px (+) child drives its content box, while the sibling rows are
+     <button>s (UA border-box) whose min-height:44px INCLUDES their 1px borders.
+     Not worth shrinking the (+) below the 44px touch floor to close. */
+  .sp-subsb .feat-subsb-row { min-height: 44px; padding-block: 0; padding-inline: 12px; }
+  /* Instructions is the one row that is a plain <div>, not a button: its only
+     click targets are this label and the (+). The label is a ~26px control
+     centred in a 44px line, leaving ~9px dead bands above and below where taps
+     did nothing. Stretch it to own the full line height. Deliberately NOT
+     display:flex + align-items:center: a flex container drops the base rule's
+     `text-overflow: ellipsis` (the label's text becomes an anonymous flex item)
+     and a long translated label would hard-clip mid-word — a stretched <button>
+     already centres its own label vertically. .as-text labels are excluded: those
+     rows are buttons themselves (already fully live) and their label is a <span>,
+     which stretching would top-align. */
+  .sp-subsb .feat-subsb-row-label:not(.as-text) {
+    align-self: stretch;
+    padding-block: 0;
+  }
+}
+
+/* ── Project sub-sidebar: collapse/expand (mirrors the feature sub-sidebar) ── */
+.project-page.sp-2col { grid-template-columns: var(--spsb-w, 264px) minmax(0, 1fr); }
+.sp-subsb-collapse {
+  flex: 0 0 auto;
+  width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid transparent;
+  color: var(--muted); cursor: pointer;
+  transition: color 0.12s, background 0.12s;
+}
+.sp-subsb-collapse:hover { color: var(--ink); background: var(--panel); }
+.sp-subsb-collapse svg { width: 16px; height: 16px; }
+.sp-subsb[data-collapsed="true"] { align-items: center; padding-inline: 8px; gap: 8px; }
+.sp-subsb[data-collapsed="true"] .sp-subsb-head { flex-direction: column; gap: 8px; padding: 2px 0 0; }
+.sp-subsb[data-collapsed="true"] .sp-subsb-title,
+.sp-subsb[data-collapsed="true"] .sp-subsb-back,
+.sp-subsb[data-collapsed="true"] .sp-menu-wrap,
+.sp-subsb[data-collapsed="true"] .sp-subsb-panels,
+.sp-subsb[data-collapsed="true"] .sp-subsb-new span { display: none; }
+.sp-subsb[data-collapsed="true"] .sp-subsb-new {
+  width: 36px; height: 36px; padding: 0; justify-content: center;
+}
+
+/* ── Per-thread ⋮ menu in the project threads list ─────────────────────────── */
+.project-thread-li { position: relative; display: flex; align-items: center; gap: 4px; }
+.project-thread-li .project-thread-row { flex: 1; min-width: 0; }
+.project-thread-menu-btn {
+  flex: 0 0 auto;
+  width: 26px; height: 26px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid transparent;
+  color: var(--muted); cursor: pointer; opacity: 0;
+  transition: opacity 0.12s, color 0.12s, background 0.12s;
+}
+.project-thread-li:hover .project-thread-menu-btn,
+.project-thread-menu-btn[aria-expanded="true"] { opacity: 1; }
+.project-thread-menu-btn:hover { color: var(--ink); background: var(--panel); }
+.project-thread-menu-btn svg { width: 14px; height: 14px; }
+@media (hover: none) { .project-thread-menu-btn { opacity: 1; } }
+.project-thread-menu { top: calc(100% + 4px); inset-inline-end: 0; }
+
+/* ── History inside the project SUB-SIDEBAR (moved out of the main column) ── */
+.sp-subsb .project-threads { padding: 2px 2px 10px; }
+.sp-subsb .project-threads-label { padding: 8px 4px 4px; }
+.sp-subsb .project-threads-list { display: flex; flex-direction: column; gap: 2px; }
+/* Rows slim down to sidebar density. */
+.sp-subsb .project-thread-row { padding: 7px 10px; font-size: 12.5px; border-radius: 8px; }
+.sp-subsb[data-collapsed="true"] .project-threads { display: none; }
+
+/* Collapsed rail: the collapse/expand toggle comes FIRST (above the tile). */
+.sp-subsb[data-collapsed="true"] .sp-subsb-collapse { order: -1; }
+
+/* ── Project chat UX pass ──────────────────────────────────────────────────── */
+/* The OPEN thread is visibly marked in the History list. */
+.project-thread-row[data-active="true"] {
+  background: var(--indigo-soft);
+  border-color: var(--indigo-line);
+  color: var(--indigo);
+}
+.project-thread-row[data-active="true"] .project-thread-icon { color: var(--indigo); }
+/* Keyboard users can reach the per-thread ⋮ (it only revealed on mouse hover). */
+.project-thread-li:focus-within .project-thread-menu-btn { opacity: 1; }
+
+/* ── Deferred-pass additions ─────────────────────────────────────────────── */
+/* Message actions reuse the GLOBAL .msg-actions/.msg-act icon-row classes
+   from dashboard.css (a local text-button variant clashed with them). */
+/* Composer popovers must never clip at the column edge (the 2-col shell is
+   overflow:hidden) — cap them to the viewport and keep them end-aligned. */
+.sp-chat-col .feat-model-pop,
+.sp-chat-col .composer-add-pop {
+  max-width: min(340px, calc(100vw - 24px));
+}
+
+/* ── Narrow phone tiers (≤560 → ≤360) ─────────────────────────────────────
+ * Recover chat width, full-screen the modals, and tighten gutters as the
+ * viewport shrinks. Logical properties keep everything RTL-safe. Ordered
+ * largest→smallest so the tighter tier wins where ranges overlap. */
+@media (max-width: 560px) {
+  /* Let the chat composer/transcript fill the column instead of capping at 720. */
+  .sp-chat-col .feat-composer,
+  .sp-chat-col .feat-transcript { max-width: 100%; }
+
+  /* The project-HOME composer (.project-home-composer) is NOT a .feat-composer, so
+     feature.css's phone tuning skips it: its controls keep desktop touch sizing
+     and the model popover (min-width:280px) overflows the right edge at ~390px.
+     Mirror the .feat-composer mobile rules here. Drop the wrap's positioning
+     context so the popover anchors to the full-width .composer box (not the
+     right-aligned pill) and cap its width to the viewport. */
+  .project-home-composer .feat-model-pop {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    min-width: 0;
+    width: min(220px, calc(100vw - 24px));
+    max-width: none;
+    /* Shorter — show ~4 models and scroll the rest. */
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .project-home-composer .composer-add-pop,
+  .project-home-composer .popover {
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 28px);
+  }
+  /* Composer controls — uniform, comfortable hit area (matches .feat-composer). */
+  .project-home-composer .add-btn,
+  .project-home-composer .cmpr-icon {
+    width: 40px; height: 40px;
+    min-width: 40px; min-height: 40px;
+    border-radius: 12px;
+  }
+  .project-home-composer .add-btn svg,
+  .project-home-composer .cmpr-icon svg { width: 20px; height: 20px; }
+  .project-home-composer .model-pill {
+    font-size: 13px;
+    padding: 9px 12px;
+    max-width: 48vw;
+    min-height: 40px;
+    overflow: hidden;
+  }
+  .project-home-composer .model-pill > span:not(.brand-mark) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  /* iOS Safari auto-zooms a focused textarea below 16px. */
+  .project-home-composer textarea { font-size: 16px; }
+}
+
+@media (max-width: 430px) {
+  /* Config dialogs (Rename / Instructions / Files) are full-screened by the
+     shared dashboard.css ≤560px .modal-card rule, so no override is needed here. */
+  /* Bottom-docked composer on the project home gets a small edge gutter. */
+  .project-page.sp-2col .sp-chat-col > .composer,
+  .project-page.sp-2col .project-home-composer {
+    margin-inline: 8px;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  /* Shrink the drawer so the chat column keeps usable width behind it, and so
+     the tap-to-close scrim gutter GROWS as the screen narrows. Both terms must
+     stay tighter than the ≤880 base (min(248px, 100vw - 40px)): the old
+     min(260px, 100vw - 48px) was LOOSER on both, so the narrowest phones got the
+     widest drawer and the smallest gutter (60px at 320px vs 182px at 430px) —
+     scrim-dismiss was hardest exactly where the screen was smallest. Now 320px
+     leaves an 88px gutter. */
+  .project-page.sp-2col .sp-subsb {
+    width: min(232px, calc(100vw - 64px));
+  }
+  .projects-index { padding: 16px 12px 32px; }
+
+  /* Home composer: keep the model pill from shoving the send button off the
+     row, and tighten the control gap (mirrors feature.css's ≤380px tuning).
+     The 100% term is load-bearing and must stay: the pill is inline-flex, so
+     without it the pill floors at its own nowrap min-content, overflows its
+     shrinking .feat-model-wrap, and is painted UNDER the mic — measured, the
+     centre of the visible pill hit-tested to the mic button, so tapping the
+     model name started dictation instead of opening the picker. There is also
+     deliberately NO min-width here: a min-width BEATS max-width, which is
+     exactly what re-broke this after feature.css was fixed. */
+  .project-home-composer .model-pill { max-width: min(40vw, 124px, 100%); }
+  .project-home-composer .composer { gap: 6px; }
+
+  /* MOB-41: in the IN-CHAT composer both the web-search AND deep-research
+     chips can show at once. At ~360px the model SELECTOR pill (capped 124px
+     by dashboard.css) plus those two chips + mic + send exceeds the row and,
+     since .composer-bar is forced nowrap on phones, shoves the send button
+     off-screen. Cap the selector pill tighter (28vw ellipsizes the name) and
+     shrink the bar gap so the send button always stays visible. */
+  .composer-bar .composer-actions .model-pill { max-width: min(28vw, 100%); }
+  .composer-bar { gap: 5px; }
+}
+
+@media (max-width: 360px) {
+  /* Ultra-narrow: claw back horizontal width on the index. */
+  .projects-index { padding: 12px 8px 40px; }
+  /* Sub-sidebar header: tighten the gap; the collapse toggle is redundant in
+     drawer mode, so drop it to give the title room. */
+  .sp-subsb-head { gap: 6px; }
+  .sp-subsb-collapse { display: none; }
+}
+
+/* The floating sidebar toggle (.app-mobile-nav-btn — fixed top-left, 44px,
+   shown ≤880px) overlapped the "Projects" heading. Give the index top clearance so
+   the header sits BELOW it. Placed after the per-breakpoint index paddings so its
+   padding-top wins while their left/right/bottom values are preserved. */
+@media (max-width: 880px) {
+  .projects-index { padding-top: calc(60px + env(safe-area-inset-top)); }
+}
+

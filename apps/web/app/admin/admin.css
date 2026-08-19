@@ -1,0 +1,1711 @@
+/* =============================================================================
+   ADMIN DESIGN SYSTEM — "INSTRUMENT"
+   A precise operational console (Linear / Vercel / Stripe). Depth comes from a
+   luminance ladder + 1px hairlines — NO glow, NO blur/backdrop-filter on
+   content, NO drop-shadow on content, NO serif. ONE indigo accent carries
+   intent; a SEPARATE low-chroma semantic ramp carries status — the two are
+   never mixed. Every token is scoped to .admin-layout so the rest of the app is
+   untouched. RTL-safe (logical properties only — padding-inline / inset-inline-*
+   / border-inline / margin-inline). Responsive: the sidebar collapses to an
+   off-canvas drawer at <=900px; tables stack on phones. prefers-reduced-motion
+   fully respected.
+
+   Class map (all admin-* prefixed):
+     LAYOUT  .admin-layout .admin-sidebar .admin-brand(.mark/.text) .admin-nav
+             .admin-nav-item[data-active] .admin-nav-group(.label) .admin-nav-foot
+             .admin-main .admin-topbar(.title/.actions) .admin-me(.avatar)
+     BODY    .admin-content .admin-section(.head/.in) .admin-eyebrow
+             .admin-kpis .admin-card .admin-chart-card .admin-card-head/title/…
+             .admin-grid-2 .admin-grid-3
+     KPI     .admin-kpi(.head/.label/.value/.sub/.icon/.bar/.foot/.row)
+             .admin-badge-delta(.up/.down)
+     TABLE   .admin-table-wrap .admin-table(.mono/.clickable) .admin-pill(+mods)
+     CTRL    .admin-toolbar .admin-input(.search) .admin-select .admin-btn(+mods)
+             .admin-spacer .admin-count .admin-cmdk-hint/.admin-cmdk-btn
+     DRAWER  .admin-drawer(.backdrop/.head/.body/.foot/.close) .admin-dl
+     CHART   .admin-chart(.axis/.label/.value/.empty) .admin-donut(.label/.value/…)
+     STATE   .admin-empty .admin-blocked .admin-loading .admin-skel(+mods)
+             .admin-scroll-lock
+   ========================================================================== */
+
+/* ── Instrument tokens (scoped to .admin-layout) ──────────────────────────────
+   These OVERRIDE the global tokens.css values only inside the admin. The rest
+   of the app keeps its own palette. --panel-solid is aliased to --surface so any
+   lingering reference still resolves. */
+.admin-layout {
+  /* Surfaces — a luminance ladder (near-flat bg → three raised surfaces). */
+  --bg: #0b0b10;
+  --surface: #15151c;
+  --surface-2: #1c1c25;
+  --surface-3: #22222d;
+  --panel-solid: var(--surface); /* back-compat alias */
+
+  /* Hairlines. */
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Ink ramp. */
+  --ink: #f3f3f7;
+  --ink-2: #b6b6c6;
+  --muted: #848499;
+
+  /* ONE indigo accent for intent. */
+  --accent: #8b8cf8;
+  --accent-solid: #4f46e5;
+  --accent-hover: #5b52ea;
+  --accent-soft: rgba(124, 124, 248, 0.15);
+  --on-accent: #fff;
+
+  /* Semantic status ramp — SEPARATE from the accent, low chroma. */
+  --ok-bg: rgba(45, 190, 110, 0.15);   --ok-fg: #43d491;
+  --warn-bg: rgba(240, 170, 60, 0.15); --warn-fg: #f0b445;
+  --danger-bg: rgba(240, 80, 100, 0.16); --danger-fg: #fb7185;
+  --danger-solid: #fb6f92;
+  --info-bg: rgba(139, 140, 248, 0.16); --info-fg: #a5b4fc;
+  --neutral-bg: rgba(255, 255, 255, 0.08); --neutral-fg: #b6b6c6;
+
+  /* Chart series accents beyond the semantic ramp (dark values). */
+  --series-violet: #a78bfa;
+  --series-blue: #60a5fa;
+  --series-teal: #2dd4bf;
+
+  /* Elevation — content uses shadow-1 (or none); shadow-3 is reserved for
+     overlays (drawer, palette, menus) and always pairs with border-strong. */
+  --shadow-1: 0 1px 2px rgba(8, 8, 20, 0.20);
+  --shadow-2: 0 4px 12px -4px rgba(8, 8, 20, 0.30);
+  --shadow-3: 0 16px 48px -12px rgba(8, 8, 20, 0.55), 0 2px 8px -2px rgba(8, 8, 20, 0.35);
+
+  /* Type — sans everywhere (Geist via global --sans); mono for meta/code; a
+     dedicated Arabic sans. Serif is retired. */
+  --ar-sans: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+
+  /* Radii — a 4-step scale. */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* Motion. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 120ms; /* hover / focus / colour */
+  --dur-2: 180ms; /* cards / section-in / palette */
+  --dur-3: 240ms; /* drawer / backdrop / modal */
+
+  /* Layout rhythm (4 / 8 grid). */
+  --topbar-h: 64px;
+  --admin-gap: 24px;       /* card grid gutter */
+  --admin-gap-kpi: 16px;   /* KPI grid gutter */
+  --admin-gap-lg: 32px;    /* band gap */
+  --admin-pad-card: 24px;  /* card + KPI padding */
+  --admin-eyebrow-gap: 12px; /* eyebrow → its content */
+  --admin-chart-h: 156px;  /* compact chart plot height */
+
+  /* ---- Shell ---- */
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: var(--sans);
+  /* Static near-flat background with a single faint, motionless corner cast —
+     no aurora, no pulse, no drift. */
+  background:
+    radial-gradient(900px 520px at 100% -10%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%),
+    var(--bg);
+}
+
+/* Light Instrument overrides (the app toggles light via [data-theme="light"] on
+   :root — mirror that context and scope to .admin-layout). */
+[data-theme="light"] .admin-layout {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f3f4f7;
+  --surface-3: #ffffff;
+  --border: rgba(18, 18, 45, 0.09);
+  --border-strong: rgba(18, 18, 45, 0.16);
+  --ink: #15151d;
+  --ink-2: #3a3a48;
+  --muted: #63637a;
+  --accent: #4f46e5;
+  --accent-solid: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --on-accent: #fff;
+  --ok-bg: #e7f7ef;   --ok-fg: #04693f;
+  --warn-bg: #fbf1de; --warn-fg: #8a5a06;
+  --danger-bg: #fdeceb; --danger-fg: #b42318;
+  --danger-solid: #be123c;
+  --info-bg: #eeeffe; --info-fg: #3a34c0;
+  --neutral-bg: #f0f1f4; --neutral-fg: #4a4a5a;
+  /* Darker series accents so they hit AA on the white light-theme canvas. */
+  --series-violet: #7c3aed;
+  --series-blue: #2563eb;
+  --series-teal: #0d9488;
+  --shadow-1: 0 1px 2px rgba(30, 24, 70, 0.06);
+  --shadow-2: 0 4px 12px -4px rgba(30, 24, 70, 0.12);
+  --shadow-3: 0 16px 48px -12px rgba(30, 24, 70, 0.24), 0 2px 8px -2px rgba(30, 24, 70, 0.12);
+}
+
+/* Not a real element (only referenced in a loading.tsx comment) — kept as a
+   benign no-op so the selector still exists if the markup ever adopts it. */
+.admin-shell { min-width: 0; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────────
+   Solid rail, fixed full-height. Real wordmark; a solid gradient brand chip (no
+   halo); nav items that "wake" via fill/colour; the active item gets an
+   accent-soft fill + a solid 3px inset accent bar on the inline-start edge. */
+.admin-sidebar {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 12px 12px;
+  border-inline-end: 1px solid var(--border);
+  background: var(--surface);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.admin-brand-mark {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-solid));
+  box-shadow: var(--shadow-1);
+}
+.admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+  min-width: 0;
+}
+.admin-brand-text strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.admin-brand-text span {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 4px;
+}
+.admin-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 10px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.admin-nav-item svg { flex: 0 0 auto; opacity: 1; } /* idle icons at full opacity, --muted via currentColor */
+.admin-nav-item:hover {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.admin-nav-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* ACTIVE: accent-soft fill + near-white label + accent icon + solid inset bar. */
+.admin-nav-item[data-active="true"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.admin-nav-item[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent-solid);
+}
+[dir="rtl"] .admin-nav-item[data-active="true"]::before { border-radius: 3px 0 0 3px; }
+.admin-nav-item[data-active="true"] svg { color: var(--accent); opacity: 1; }
+
+/* Grouped nav clusters. */
+.admin-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-block-start: 14px;
+}
+.admin-nav-group-label {
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.admin-nav-spacer { flex: 1; }
+.admin-nav-foot {
+  margin-block-start: auto;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.admin-nav-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-md);
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.admin-nav-foot a:hover {
+  background: var(--surface-2);
+  color: var(--ink-2) !important;
+}
+
+/* ── Main column — THE ONLY SCROLLER ─────────────────────────────────────────── */
+.admin-main {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Topbar — glass is permitted here (sticky translucent bar) ─────────────────
+   h1 sans 22/600. Right controls all 34px tall. One flat 1px bottom edge, no
+   gradient. ⌘K + Refresh read as a matched neutral pair. */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--topbar-h);
+  box-sizing: border-box;
+  /* Bar spans full width; content aligns to the centered 1280px column. */
+  padding: 16px max(32px, calc((100% - 1280px) / 2 + 32px));
+  padding-top: max(16px, env(safe-area-inset-top)); /* clear the notch */
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.admin-topbar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.admin-topbar-title h1 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.admin-topbar-title span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.admin-topbar-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Identity chip — a neutral pill button with a solid gradient avatar. */
+.admin-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  max-width: 200px;
+  /* Static identity chip — no handler, so it must NOT look clickable. */
+  cursor: default;
+  box-sizing: border-box;
+}
+.admin-me span:not(.admin-me-avatar) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.admin-me-avatar {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-solid));
+}
+
+/* ⌘K palette trigger + hint — mono, subtle; keycap hides on the narrowest tier. */
+.admin-cmdk-btn { font-family: var(--mono); font-size: 11px; }
+.admin-cmdk-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+@media (max-width: 560px) { .admin-cmdk-hint { display: none; } }
+/* Narrowest phones: burger + ⌘K + a labelled Refresh + the identity chip can't fit
+   the topbar row, so the Refresh label overflowed and got clipped by .admin-main's
+   overflow-x:hidden. Collapse Refresh to an icon-only ~40px square here (mirrors the
+   ⌘K keycap hiding just above). Visually-hidden — not display:none — so the localized
+   "Refresh"/"تحديث" text stays in the a11y tree. :not(.admin-cmdk-btn) isolates the
+   Refresh button; desktop keeps the full label. */
+@media (max-width: 560px) {
+  .admin-topbar-actions .admin-btn:not(.admin-cmdk-btn) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ── Section body ────────────────────────────────────────────────────────────
+   Shared per-page wrapper — the centered, padded content column. The topbar
+   stays full-bleed; only this column is constrained. */
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-gap-lg);
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 32px 32px 48px;
+  box-sizing: border-box;
+  animation: admin-section-in var(--dur-2) var(--ease) both;
+}
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-gap-lg);
+}
+@keyframes admin-section-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  /* No margin — the .admin-section flex gap already spaces it from content;
+     a margin here stacked into a ~52px dead band (Revenue/Usage). */
+}
+/* The topbar already carries the page title + subtitle, so the in-section
+   title is a duplicate — hide it. A section head that ONLY holds the title
+   collapses entirely; one that also holds controls (Revenue refresh, Usage
+   window selector, etc.) keeps the controls and just drops the repeated text. */
+.admin-section-head h2,
+.admin-section-head p { display: none; }
+.admin-section-head:not(:has(button, .admin-toolbar, select, input, a)) {
+  display: none;
+}
+/* Section / card eyebrow — a neutral micro-label kicker (12/600 uppercase). */
+.admin-eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ── KPI grid + cards ─────────────────────────────────────────────────────────
+   Solid surface, 1px border, shadow-1 — no blur, no wash, no bar-glow. All KPIs
+   share the one accent; only the icon chip is accent-tinted. No hover-lift. */
+.admin-kpis {
+  display: grid;
+  /* Exactly 3 per row → the 6 headline KPIs read as two balanced rows of 3
+     (not 5 + an orphan). Drops to 2 on tablet and 1 on phone below. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--admin-gap-kpi);
+}
+@media (max-width: 1000px) {
+  .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Count-aware desktop columns. The shared 3-col track is correct for the 6-KPI
+   headline sections (two balanced rows of 3), but a section rendering exactly 4
+   KPIs (System, Usage) would fall to 3 + a lone orphan on row 2, and one rendering
+   exactly 5 (Revenue) leaves a trailing gap. A :has() quantity query rebalances
+   just those two cases — no JSX change, and 6-KPI sections are untouched. Class-
+   agnostic (> :nth-child…) so it applies to both the live KpiCards and the loading
+   .admin-skel placeholders. Scoped >1000px so the ≤1000 (2-col) and ≤520 (1-col)
+   tiers below are unaffected. */
+@media (min-width: 1001px) {
+  /* Exactly 4 KPIs → 2×2 (no orphan). */
+  .admin-kpis:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Exactly 5 KPIs → 6-track grid, each card spans 2, last two centered on row 2
+     (½-column gutters both sides) instead of 3 + a trailing empty cell. */
+  .admin-kpis:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .admin-kpis:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .admin-kpis:has(> :nth-child(5):last-child) > :nth-child(4) { grid-column: 2 / span 2; }
+  .admin-kpis:has(> :nth-child(5):last-child) > :nth-child(5) { grid-column: 4 / span 2; }
+}
+.admin-kpi {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--admin-pad-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur-1) var(--ease);
+}
+.admin-kpi:hover { border-color: var(--border-strong); }
+.admin-kpi-head,
+.admin-kpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.admin-kpi-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.admin-kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.admin-kpi-value {
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 560;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* (The old .admin-kpi-bar accent rail was removed from KpiCard and its rule
+   deleted — depth comes from the card border + luminance, not a rail.) */
+.admin-kpi-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.admin-badge-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  border: 1px solid transparent;
+}
+.admin-badge-delta.up,
+.admin-badge-delta[data-dir="up"] {
+  color: var(--ok-fg);
+  background: var(--ok-bg);
+}
+.admin-badge-delta.down,
+.admin-badge-delta[data-dir="down"] {
+  color: var(--danger-fg);
+  background: var(--danger-bg);
+}
+
+/* ── Cards / chart cards ──────────────────────────────────────────────────────
+   Solid surface, 1px hairline, shadow-1. Read-only cards "wake" via border-color
+   only (no lift). */
+.admin-card:not(.admin-kpi),
+.admin-chart-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--admin-pad-card);
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--dur-1) var(--ease);
+}
+.admin-card:not(.admin-kpi):hover,
+.admin-chart-card:hover { border-color: var(--border-strong); }
+.admin-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  margin-bottom: 16px;
+}
+.admin-chart-card .admin-card-head { margin-bottom: 0; }
+.admin-card-title {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.admin-card-title .admin-card-sub,
+.admin-card-sub {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.admin-card-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.admin-card-action {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ── Charts (SVG primitives) — flat strokes, no glow ─────────────────────────── */
+.admin-chart {
+  display: block;
+  width: 100%;
+  flex: 0 0 auto;
+  height: var(--admin-chart-h);
+  overflow: visible;
+}
+.admin-chart-empty {
+  flex: 0 0 auto;
+  height: var(--admin-chart-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.admin-chart-empty > svg { width: 56%; max-height: 26px; opacity: .5; }
+.admin-chart-empty > span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Horizontal-bar TRACK — the only classless rect WITHOUT a <title> child. */
+.admin-chart rect:not([class]):not(:has(> title)) {
+  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.admin-chart-axis {
+  font-family: var(--mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+.admin-chart-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+.admin-chart-value {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+  fill: var(--ink-2);
+}
+
+/* ── Donut + legend — flat ring, flat swatches ───────────────────────────────── */
+.admin-donut {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.admin-donut > svg { flex: 0 0 auto; }
+/* NOTE: the Donut center value/label and the ChartLegend are styled inline in
+   charts.tsx (self-contained), so the former .admin-donut-value/-label/-legend/
+   -swatch/-leg-* rules were dead and have been removed. */
+
+/* ── Grids ────────────────────────────────────────────────────────────────────
+   Stretch so side-by-side cards share a row baseline. */
+.admin-grid-2,
+.admin-grid-3 {
+  display: grid;
+  gap: var(--admin-gap);
+  align-items: stretch;
+}
+.admin-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Drop the 3-up grid to 2 columns at ≤1000px — the same tier as .admin-kpis. The
+   248px sidebar rail is still present until ≤900px, so a 3-up grid in the 901-1000
+   window squeezed three cards (e.g. System's Model registry) into ~180-200px each.
+   Aligning the collapse with the KPI grid keeps the two consistent. The ≤680 rule
+   further below (→ 1fr) still wins on phones; >1000px keeps the desktop 3-up. */
+@media (max-width: 1000px) {
+  .admin-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.admin-grid-2 > .admin-card:not(.admin-kpi),
+.admin-grid-3 > .admin-card:not(.admin-kpi),
+.admin-grid-2 > .admin-chart-card,
+.admin-grid-3 > .admin-chart-card,
+.admin-grid-2 > .admin-table-wrap,
+.admin-grid-3 > .admin-table-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.admin-grid-2 > .admin-card:not(.admin-kpi) > .admin-empty,
+.admin-grid-3 > .admin-card:not(.admin-kpi) > .admin-empty,
+.admin-grid-2 > .admin-table-wrap > .admin-empty,
+.admin-grid-3 > .admin-table-wrap > .admin-empty {
+  flex: 1 1 auto;
+  padding-block: 24px;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────────
+   Solid container, legible sans headers on an opaque surface-2, zebra body,
+   accent-soft hover (wins over zebra), sticky header offset below the topbar,
+   right-aligned mono numerics. */
+.admin-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-1);
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.admin-table th,
+.admin-table td {
+  text-align: start;
+  padding: 12px 16px;
+  height: 44px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-table tbody td { color: var(--ink-2); }
+/* The first cell is the row's identity — emphasise it, EXCEPT when it is a mono
+   id/time column (Jobs/Shares/Ledger lead with a mono id) which must keep its
+   muted mono treatment instead of being bolded to full ink. */
+.admin-table tbody td:first-child:not(.mono) {
+  color: var(--ink);
+  font-weight: 500;
+}
+.admin-table thead th {
+  /* Stick to the top of the table-wrap's own scroll context (overflow-x makes
+     it one). A --topbar-h offset here left a gap where rows peeked ABOVE the
+     header. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+}
+/* Sortable header affordance + caret. */
+.admin-table thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color var(--dur-1) var(--ease);
+}
+.admin-table thead th.sortable:hover { color: var(--ink); }
+.admin-table thead th.sortable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.admin-table thead th.sortable::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-inline-start: 7px;
+  vertical-align: middle;
+  border-inline: 4px solid transparent;
+  border-block-start: 5px solid currentColor;
+  opacity: .3;
+  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.admin-table thead th.sortable:hover::after { opacity: .6; }
+.admin-table thead th[aria-sort="ascending"] { color: var(--accent); }
+.admin-table thead th[aria-sort="ascending"]::after {
+  border-block-start: 0;
+  border-block-end: 5px solid var(--accent);
+  opacity: 1;
+}
+.admin-table thead th[aria-sort="descending"] { color: var(--accent); }
+.admin-table thead th[aria-sort="descending"]::after {
+  border-block-start: 5px solid var(--accent);
+  opacity: 1;
+}
+/* Zebra first, then hover — equal specificity, so source order lets hover win. */
+.admin-table tbody tr:nth-child(2n) {
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+.admin-table tbody tr { transition: background var(--dur-1) var(--ease); }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background: var(--accent-soft); }
+/* Mono identity/meta cells (ids, hashes, timestamps). */
+.admin-table .mono,
+.admin-table-mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--muted);
+}
+/* Numbers / amounts — right-aligned, mono, tabular. */
+.admin-table .num {
+  font-family: var(--mono);
+  text-align: end;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-2);
+}
+.admin-table thead th.num { text-align: end; }
+.admin-table .ellip {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Clickable rows behave as role=button — pointer + a real focus ring. */
+.admin-table-clickable tbody tr { cursor: pointer; }
+.admin-table-clickable tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--accent-soft);
+}
+/* In-table compact controls. */
+.admin-table .admin-select,
+.admin-table .admin-input {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  border-radius: var(--r-md);
+}
+.admin-table .admin-select { padding-inline: 9px 26px; }
+.admin-table .admin-btn {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+/* ── Pills — plan pills are NEUTRAL; colour signals STATE only ─────────────────
+   Existing modifier class names are kept but remapped to semantic tokens. */
+.admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  background: var(--neutral-bg);
+  color: var(--neutral-fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.admin-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor; /* solid dot, no glow */
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+/* Plans with no state stay neutral (free / go / plus / refunded's neutral base /
+   audit actions). */
+.admin-pill.free,
+.admin-pill.go,
+.admin-pill.plus,
+.admin-pill.action {
+  background: var(--neutral-bg);
+  color: var(--neutral-fg);
+  border-color: transparent;
+}
+/* Audit action codes (admin.user.update, …) read as code — mono, and clip
+   with an ellipsis inside their column instead of overflowing. */
+.admin-pill.action {
+  letter-spacing: 0.02em;
+  font-family: var(--mono);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* State ramp — success. */
+.admin-pill.ok,
+.admin-pill.pro,
+.admin-pill.paid,
+.admin-pill.ready,
+.admin-pill.operational,
+.admin-pill.connected {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+/* Warning. */
+.admin-pill.pending {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+/* Danger. */
+.admin-pill.failed,
+.admin-pill.refunded,
+.admin-pill.error,
+.admin-pill.down {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+/* Info. */
+.admin-pill.admin {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+/* Max — transparent with a 1px accent outline. */
+.admin-pill.max {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Toolbar + form controls ─────────────────────────────────────────────────── */
+.admin-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.admin-toolbar .admin-spacer,
+.admin-spacer { flex: 1; }
+.admin-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.admin-input,
+.admin-select {
+  height: 36px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.admin-input::placeholder { color: var(--muted); }
+.admin-input:hover,
+.admin-select:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.admin-input:focus-visible,
+.admin-select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* Select: strip native chrome + inline stroked chevron (mirrored in RTL). */
+.admin-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-inline-end: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8aa0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+[dir="rtl"] .admin-select { background-position: left 12px center; }
+/* Search input: leading magnifier via a background glyph + inset padding. */
+.admin-input.search {
+  min-width: 260px;
+  flex: 1;
+  padding-inline-start: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238a8aa0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 11px center;
+}
+[dir="rtl"] .admin-input.search { background-position: right 11px center; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────────
+   34px tall, r-md. Primary = accent-solid. Ghost = transparent. Danger = text
+   only until hover. Two-layer focus ring. Disabled = flat (never dimmed). */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--ease-spring);
+}
+.admin-btn svg { flex: 0 0 auto; }
+.admin-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.admin-btn:active { transform: translateY(1px); }
+.admin-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.admin-btn:disabled {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--muted);
+  opacity: 1;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.admin-btn.primary {
+  background: var(--accent-solid);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.admin-btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: transparent;
+  color: var(--on-accent);
+  box-shadow: var(--shadow-2);
+}
+.admin-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+  box-shadow: none;
+}
+.admin-btn.ghost:hover {
+  background: var(--surface-2);
+  border-color: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+.admin-btn.danger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--danger-fg);
+}
+.admin-btn.danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.admin-btn.danger:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--danger-fg) 70%, transparent);
+}
+/* Solid-danger for destructive confirms. */
+.admin-btn.danger.solid {
+  background: var(--danger-solid);
+  border-color: transparent;
+  color: var(--danger-fg-on-solid, #fff);
+}
+.admin-btn.danger.solid:hover {
+  background: color-mix(in srgb, var(--danger-solid) 85%, #000);
+  color: var(--danger-fg-on-solid, #fff);
+}
+.admin-btn.sm { height: 28px; padding: 0 10px; font-size: 12px; }
+
+/* Refresh button spin affordance. */
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+.admin-btn[data-busy="true"] svg { animation: admin-spin .8s linear infinite; }
+
+/* ── Drawer (slide-in from inline-end) ────────────────────────────────────────
+   Solid surface + shadow-3 + border-strong. A SINGLE transition driver on the
+   transform handles the exit (competing keyframe removed). The backdrop fades in
+   lockstep. ≤520px becomes a full-width bottom sheet. */
+.admin-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--scrim); /* tokens.css re-tunes the scrim per theme */
+  opacity: 1;
+  transition: opacity var(--dur-3) var(--ease);
+}
+.admin-drawer-backdrop[data-state="closing"] { opacity: 0; }
+.admin-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 61;
+  width: min(480px, 94vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-inline-start: 1px solid var(--border-strong);
+  border-radius: var(--r-lg) 0 0 var(--r-lg); /* round the inner (start) edge only */
+  box-shadow: var(--shadow-3);
+  transform: translateX(0);
+  transition: transform var(--dur-3) var(--ease);
+}
+[dir="rtl"] .admin-drawer { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.admin-drawer[data-state="closing"] { transform: translateX(100%); }
+[dir="rtl"] .admin-drawer[data-state="closing"] { transform: translateX(-100%); }
+/* Entrance: the drawer mounts at rest, so slide it in on mount (the close is
+   the transition above). Backdrop fades in lockstep. */
+.admin-drawer { animation: admin-drawer-in var(--dur-3) var(--ease); }
+[dir="rtl"] .admin-drawer { animation-name: admin-drawer-in-rtl; }
+.admin-drawer-backdrop { animation: admin-fade-in var(--dur-3) var(--ease); }
+@keyframes admin-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes admin-drawer-in-rtl { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes admin-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes admin-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* Body scroll lock — .admin-main is the scroller, so lock it too. */
+.admin-scroll-lock { overflow: hidden !important; }
+body.admin-scroll-lock .admin-main { overflow: hidden !important; }
+.admin-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.admin-drawer-head h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.admin-drawer-head .sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.admin-drawer-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease-spring);
+}
+.admin-drawer-close:hover { color: var(--ink); border-color: var(--border-strong); }
+.admin-drawer-close:active { transform: scale(.94); }
+.admin-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.admin-drawer-body > * { flex-shrink: 0; }
+.admin-drawer-foot {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* Key/value definition rows (drawer + detail panels). */
+.admin-dl {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+.admin-dl dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+.admin-dl dd {
+  margin: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.admin-dl dd.admin-table-mono {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Empty / blocked / loading ────────────────────────────────────────────────
+   Empty: a 24px accent glyph in a soft rounded tile, an ink title, a muted hint. */
+.admin-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.admin-empty svg {
+  width: 24px;
+  height: 24px;
+  padding: 10px;
+  border-radius: var(--r-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+  opacity: 1;
+}
+.admin-empty strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin-empty.compact { padding: 24px 16px; gap: 8px; }
+.admin-empty.compact svg { width: 18px; height: 18px; padding: 8px; }
+
+.admin-blocked {
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger-fg) 40%, transparent);
+  color: var(--danger-fg);
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+}
+
+.admin-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 40vh;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* ── Skeletons — ONE shimmer engine, ink-based, radius matches the component ──── */
+@keyframes admin-shimmer {
+  0%   { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+.admin-skel {
+  --skel-base: color-mix(in srgb, var(--ink) 8%, transparent);
+  --skel-hi: color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: var(--r-md);
+  background-color: var(--skel-base);
+  background-image: linear-gradient(110deg, transparent 32%, var(--skel-hi) 50%, transparent 68%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: admin-shimmer var(--dur-shimmer, 1.4s) linear infinite;
+}
+[dir="rtl"] .admin-skel { animation-direction: reverse; }
+.admin-skel.line { height: 12px; margin: 6px 0; border-radius: var(--r-sm); }
+.admin-skel.line.sm { height: 9px; width: 60%; }
+.admin-skel.kpi { height: 122px; border-radius: var(--r-lg); }
+.admin-skel.card { height: calc(var(--admin-chart-h) + 76px); border-radius: var(--r-lg); }
+.admin-skel.chart { height: var(--admin-chart-h); border-radius: var(--r-lg); }
+.admin-skel.row { height: 44px; border-radius: 0; margin: 0; }
+.admin-skel-rows { display: flex; flex-direction: column; gap: 1px; }
+@keyframes admin-skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* ── RTL / Arabic typography ───────────────────────────────────────────────────
+   Latin micro-labels lean on mono + tracking + UPPERCASE, which mis-set Arabic.
+   Inside an RTL admin, retype every label/heading to the Arabic sans, drop the
+   tracking + transform, and give Arabic the extra leading it needs. Numerals,
+   ids, code, timestamps and chart axes stay LTR + tabular (the components mark
+   those cells); only directional icons mirror. */
+[dir="rtl"] .admin-layout { font-feature-settings: "liga" 1, "calt" 1, "kern" 1; }
+/* Micro-labels: kill mono / tracking / uppercase. */
+[dir="rtl"] .admin-layout :is(
+  .admin-eyebrow,
+  .admin-card-eyebrow,
+  .admin-nav-group-label,
+  .admin-kpi-label,
+  .admin-brand-text span,
+  .admin-cmdk-hint,
+  .admin-table thead th
+) {
+  font-family: var(--ar-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+}
+/* Headings + values to the Arabic sans, neutral tracking. */
+[dir="rtl"] .admin-layout :is(
+  .admin-topbar-title h1,
+  .admin-section-head h2,
+  .admin-card-title,
+  .admin-drawer-head h3,
+  .admin-kpi-value
+) {
+  font-family: var(--ar-sans);
+  letter-spacing: 0;
+}
+/* Arabic needs more leading than Latin to clear ascenders/diacritics. */
+[dir="rtl"] .admin-layout :is(.admin-topbar-title h1, .admin-section-head h2) { line-height: 1.5; }
+[dir="rtl"] .admin-layout .admin-kpi-value { line-height: 1.3; }
+
+/* ── Mobile nav controls (hidden on desktop, shown ≤900px) ─────────────────────── */
+.admin-mobile-nav-btn,
+.admin-nav-close,
+.admin-nav-backdrop { display: none; }
+.admin-mobile-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+.admin-mobile-nav-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.admin-nav-close {
+  margin-inline-start: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.admin-nav-close:hover { color: var(--ink); border-color: var(--border-strong); }
+
+/* ── Responsive: sidebar → off-canvas drawer at ≤900px ────────────────────────── */
+@media (max-width: 900px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 60;
+    width: min(86vw, 300px);
+    height: 100%;
+    min-height: 0;
+    transform: translateX(-100%);
+    transition: transform var(--dur-3) var(--ease);
+    box-shadow: var(--shadow-3);
+    border-inline-end: 1px solid var(--border-strong);
+    padding-inline-start: max(12px, env(safe-area-inset-left));
+    /* As an off-canvas fixed drawer under viewportFit=cover, inset the brand/close
+       row and the '← Dashboard' foot for the notch + home indicator (the topbar
+       already does the same). Desktop (>900px static rail) never hits this. */
+    padding-block-start: max(16px, env(safe-area-inset-top));
+    padding-block-end: max(12px, env(safe-area-inset-bottom));
+    will-change: transform;
+  }
+  [dir="rtl"] .admin-sidebar { transform: translateX(100%); }
+  .admin-layout[data-nav-open] .admin-sidebar { transform: translateX(0); }
+
+  .admin-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: var(--scrim); /* same token as the drawer backdrop above */
+    animation: admin-fade var(--dur-2) var(--ease);
+  }
+  .admin-mobile-nav-btn { display: inline-flex; }
+  .admin-nav-close { display: inline-flex; }
+
+  .admin-nav-item { height: 44px; } /* comfortable tap target */
+  .admin-drawer-close { min-width: 44px; min-height: 44px; } /* WCAG 2.5.5 */
+  /* Same floor for the drawer's own [X]: it is only switched ON at this
+     breakpoint (display:inline-flex above) and its base size is 34×34, so
+     without this the one control that dismisses the off-canvas nav was the
+     smallest target on the page. */
+  .admin-nav-close { min-width: 44px; min-height: 44px; }
+  .admin-topbar {
+    padding: 14px 20px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    gap: 12px;
+  }
+  .admin-topbar-title { min-width: 0; }
+  .admin-topbar-title h1 { font-size: 20px; }
+  /* Touch targets: the ⌘K trigger (.admin-btn.sm, 28px) and Refresh (.admin-btn,
+     34px) live in the topbar and are never covered by the ≤768 table touch tier.
+     Bump both to ≥40px here; desktop keeps the 28/34px sizing. */
+  .admin-topbar .admin-btn { min-height: 40px; }
+  .admin-topbar .admin-cmdk-btn.sm { height: 40px; min-width: 40px; }
+  .admin-content { padding: 22px 20px 34px; }
+  .admin-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@keyframes admin-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 680px) {
+  .admin-topbar-title span { display: none; }
+  .admin-me span:not(.admin-me-avatar) { display: none; } /* keep avatar only */
+  .admin-grid-2,
+  .admin-grid-3 { grid-template-columns: 1fr; }
+  /* .admin-kpis stays at the 2-col rule from the ≤1000px block here; the ≤520
+     block below drops it to a single column on phones. */
+  .admin-input.search { min-width: 0; width: 100%; flex: 1 1 100%; }
+}
+
+/* ── Toolbar reflow + horizontal scrollers (tablet → phone) ─────────────────── */
+@media (max-width: 640px) {
+  .admin-toolbar { gap: 10px 8px; row-gap: 10px; }
+  .admin-toolbar .admin-input.search { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .admin-toolbar .admin-select,
+  .admin-toolbar .admin-input:not(.search) { flex: 1 1 160px; min-width: 0; }
+  .admin-toolbar .admin-spacer { flex-basis: 100%; }
+  .admin-toolbar > .admin-card-action,
+  .admin-toolbar > .admin-count,
+  .admin-toolbar > .count,
+  .admin-toolbar > small:last-child { flex: 1 1 100%; text-align: end; }
+
+  .admin-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .admin-table-wrap::-webkit-scrollbar { display: none; }
+}
+
+/* ── Phone tier: collapse tables into stacked label/value cards ──────────────── */
+@media (max-width: 520px) {
+  .admin-content { padding: 18px 18px 30px; }
+  .admin-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .admin-toolbar .admin-input.search,
+  .admin-toolbar .admin-input:not(.search),
+  .admin-toolbar .admin-select {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 44px;
+  }
+  /* Each filter is a nowrap flex <label> (inline display/align/gap only, no
+     flex-wrap). Forcing the width:100% select into it clips the select's chevron
+     edge past the label. Let the label wrap so the field-label span and the
+     full-width select stack instead of overflowing (body{overflow-x:hidden}). */
+  .admin-toolbar > label { flex-wrap: wrap; width: 100%; }
+  /* Ghost-sm buttons outside tables (Clear filter; error-card Retry) were left at
+     28px — the input/select and table touch tiers never cover them. */
+  .admin-toolbar .admin-btn,
+  .admin-empty .admin-btn { min-height: 44px; }
+  .admin-toolbar .admin-spacer { display: none; }
+  .admin-kpis { grid-template-columns: 1fr; }
+
+  .admin-card-action {
+    white-space: normal;
+    text-align: end;
+    flex-basis: 100%;
+  }
+
+  /* Drawer becomes a full-width bottom sheet. */
+  .admin-drawer {
+    inset-inline: 0;
+    inset-block-start: auto;
+    inset-block-end: 0;
+    width: auto;
+    max-height: 92dvh;
+    border-inline-start: 0;
+    border-top: 1px solid var(--border-strong);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    transform: translateY(0);
+    animation-name: admin-sheet-in;
+  }
+  .admin-drawer[data-state="closing"] { transform: translateY(100%); }
+  [dir="rtl"] .admin-drawer[data-state="closing"] { transform: translateY(100%); }
+
+  /* Tables → stacked cards (relies on data-label on each <td>). */
+  .admin-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .admin-table { display: block; }
+  .admin-table thead { display: none; }
+  .admin-table tbody { display: block; }
+  .admin-table tbody tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 4px 0;
+    margin-bottom: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  .admin-table tbody tr:nth-child(2n) { background: var(--surface); }
+  .admin-table tbody tr:hover { background: var(--surface); }
+  .admin-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    padding: 9px 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+  .admin-table tbody tr td:last-child { border-bottom: 0; }
+  .admin-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: start;
+  }
+  .admin-table td > *:last-child { min-width: 0; word-break: break-word; }
+  .admin-table .ellip { max-width: none; white-space: normal; }
+  .admin-table.admin-table-clickable tbody tr { min-height: 44px; }
+}
+
+/* ── Touch tier: 44px controls + 16px font to stop iOS focus-zoom ────────────── */
+@media (max-width: 768px) {
+  .admin-table .admin-btn,
+  .admin-table .admin-select,
+  .admin-table .admin-input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .admin-toolbar .admin-input,
+  .admin-toolbar .admin-select,
+  .admin-table select,
+  .admin-table .admin-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+
+/* ── Reduced motion — collapse to opacity-only; movement stops ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .admin-kpi,
+  .admin-card:not(.admin-kpi),
+  .admin-chart-card,
+  .admin-nav-item,
+  .admin-btn,
+  .admin-me,
+  .admin-table tbody tr,
+  .admin-input,
+  .admin-select,
+  .admin-drawer-close,
+  .admin-nav-foot a {
+    transition: none;
+  }
+  .admin-btn:active,
+  .admin-drawer-close:active { transform: none; }
+  .admin-btn[data-busy="true"] svg { animation: none; }
+  .admin-drawer, .admin-drawer-backdrop { animation: none; }
+  .admin-content { animation: none; }
+  .admin-drawer { transition: none; }
+  .admin-drawer-backdrop { transition: none; opacity: 1; }
+  .admin-table thead th.sortable,
+  .admin-table thead th.sortable::after { transition: none; }
+  /* Skeleton: solid tint + a gentle opacity pulse (never a frozen band). */
+  .admin-skel {
+    background-image: none;
+    background-color: var(--skel-base);
+    animation: admin-skel-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+/* ═══ Audit remediation — batch 1 (safe additive quick-wins) ══════════════ */
+
+/* Disabled buttons must READ disabled even with a modifier class — the
+   .primary/.ghost/.danger blocks otherwise win the cascade and render hot. */
+.admin-btn.primary:disabled,
+.admin-btn.ghost:disabled,
+.admin-btn.danger:disabled,
+.admin-btn.primary[disabled],
+.admin-btn.ghost[disabled],
+.admin-btn.danger[disabled] {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* A long currency value must never wrap and stretch the whole KPI grid row. */
+.admin-kpi-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Focus-ring parity: the icon-only chrome buttons had hover but no keyboard ring. */
+.admin-drawer-close:focus-visible,
+.admin-mobile-nav-btn:focus-visible,
+.admin-nav-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Refunded ≠ Failed: give it its own violet tone (matches the Refunded KPI),
+   not the danger-red it shared with Failed. */
+.admin-pill.refunded {
+  background: color-mix(in srgb, var(--series-violet) 16%, transparent);
+  color: var(--series-violet);
+}
+
+/* Static plan/category/theme/model tags shouldn't show a live-state dot. */
+.admin-pill.free::before,
+.admin-pill.go::before,
+.admin-pill.plus::before,
+.admin-pill.action::before,
+.admin-pill.max::before { display: none; }
+
+/* Shared pager: keep Prev / Page / Next on one centered row instead of three
+   stacked full-width strips. The pager reuses .admin-toolbar, so the generic
+   ≤640 toolbar reflow (.admin-spacer flex-basis:100%; .admin-card-action
+   flex:1 1 100% + text-align:end) would otherwise wrap it into a broken vertical
+   stack across the whole 521-640px window — hence this override spans the full
+   ≤640 range, not just ≤520. .admin-card-action is reset here too so the
+   'Page N' label stays centered rather than ballooning to a full-width,
+   end-aligned strip (from the ≤520 .admin-card-action rule). */
+@media (max-width: 640px) {
+  .admin-pager { flex-direction: row; justify-content: center; flex-wrap: nowrap; }
+  .admin-pager .admin-spacer { display: none; }
+  .admin-pager .admin-btn { flex: 1 1 0; min-height: 44px; }
+  .admin-pager .admin-card-action {
+    flex: 0 0 auto;
+    flex-basis: auto;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

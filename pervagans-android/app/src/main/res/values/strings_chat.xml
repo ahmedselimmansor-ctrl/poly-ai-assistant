@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top bar -->
+    <string name="chat_menu">Menu</string>
+    <string name="chat_new_chat">New chat</string>
+
+    <!-- Empty state -->
+    <string name="chat_greeting_morning">Good morning</string>
+    <string name="chat_greeting_afternoon">Good afternoon</string>
+    <string name="chat_greeting_evening">Good evening</string>
+    <string name="chat_greeting_named">%1$s, %2$s</string>
+    <string name="chat_empty_subtitle">How can I help you today?</string>
+    <string name="chat_starter_email">Draft an email</string>
+    <string name="chat_starter_explain">Explain simply</string>
+    <string name="chat_starter_brainstorm">Brainstorm ideas</string>
+    <string name="chat_starter_trip">Plan a trip</string>
+    <!-- Full prompts injected into the composer on chip tap (mirror web page.tsx) -->
+    <string name="chat_starter_email_prompt">Draft a professional follow-up email to a client after our meeting.</string>
+    <string name="chat_starter_brainstorm_prompt">Brainstorm 10 creative content ideas for my startup\'s launch.</string>
+    <string name="chat_starter_explain_prompt">Explain how large language models work, in simple terms.</string>
+    <string name="chat_starter_trip_prompt">Plan a 5-day itinerary for a mid-budget trip to Tokyo.</string>
+
+    <!-- Errors / retry -->
+    <string name="chat_retry">Retry</string>
+    <string name="chat_error_generic">Something went wrong. Please try again.</string>
+    <string name="chat_response_interrupted">Response interrupted.</string>
+
+    <!-- Composer -->
+    <string name="chat_composer_placeholder">Message Pervagans…</string>
+    <string name="chat_remove_image">Remove image</string>
+    <string name="chat_select_model_current">Select model, current: %1$s</string>
+    <string name="chat_attach_image">Attach image</string>
+    <string name="chat_web_search">Web search</string>
+    <string name="chat_voice">Voice</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_voice_prompt">Speak your message</string>
+
+    <!-- Message actions -->
+    <string name="chat_copy">Copy</string>
+    <string name="chat_edit">Edit</string>
+    <string name="chat_regenerate">Regenerate</string>
+    <string name="chat_reasoning">Reasoning</string>
+    <string name="chat_collapse">Collapse</string>
+    <string name="chat_expand">Expand</string>
+
+    <!-- Attachment count -->
+    <plurals name="chat_image_count">
+        <item quantity="one">%d image</item>
+        <item quantity="other">%d images</item>
+    </plurals>
+
+    <!-- Model picker -->
+    <string name="chat_choose_model">Choose a model</string>
+    <string name="chat_selected">Selected</string>
+
+    <!-- Drawer -->
+    <string name="chat_studios">Studios</string>
+    <string name="chat_studio_image">Image</string>
+    <string name="chat_studio_presentation">Presentation</string>
+    <string name="chat_recent">Recent</string>
+    <string name="chat_empty_history">Your conversations will appear here</string>
+    <string name="chat_signed_in">Signed in</string>
+    <string name="chat_plan_label">%1$s plan</string>
+    <string name="chat_settings">Settings</string>
+    <string name="chat_logout">Log out</string>
+    <string name="chat_more">More</string>
+    <string name="chat_delete">Delete</string>
+    <string name="chat_delete_confirm_title">Delete this chat?</string>
+    <string name="chat_cancel">Cancel</string>
+    <string name="chat_rename">Rename</string>
+    <string name="chat_rename_title">Rename chat</string>
+    <string name="chat_rename_hint">Chat name</string>
+    <string name="chat_save">Save</string>
+
+    <!--
+      Outcome of a drawer action. The row leaving the list is already feedback that
+      something happened; what the list cannot say is whether the SERVER agreed. The drawer
+      re-lists from the server straight after a delete, so a failed delete used to make the
+      row silently reappear with no explanation at all.
+
+      No Undo is offered. `chats.handleDelete` is a soft delete (it stamps `deleted_at`), but
+      the backend exposes no route that clears it again, so an Undo button would be a lie.
+    -->
+    <string name="chat_deleted">Chat deleted</string>
+    <string name="chat_delete_failed">Couldn\'t delete that chat — it\'s still here.</string>
+    <string name="chat_rename_failed">Couldn\'t rename that chat.</string>
+
+    <!-- Live status while a turn streams (SSE `status` phases). -->
+    <string name="chat_status_searching">Searching the web…</string>
+    <string name="chat_status_reading_files">Reading your files…</string>
+    <string name="chat_status_thinking">Thinking…</string>
+    <string name="chat_status_no_web_results">No web results found</string>
+
+    <!-- Turn failures. chat_error_generic above is the fallback. -->
+    <string name="chat_error_plan_or_credits">This model needs a higher plan, or you\'re out of credits.</string>
+    <string name="chat_error_session_expired">Your session expired. Please sign in again.</string>
+    <string name="chat_error_image_unreadable">Couldn\'t read that image.</string>
+
+    <!--
+      Edit / regenerate drop turns from the on-screen transcript only. The backend has no
+      delete-a-message route, so a turn that was already stored stays stored and comes back
+      when the chat is reopened. Neutral note, not an error.
+    -->
+    <string name="chat_history_kept">The earlier version stays in this chat\'s saved history and reappears when you reopen it.</string>
+
+    <!-- Placeholder bubble for a turn that carried only attachments and no text. -->
+    <plurals name="chat_image_only">
+        <item quantity="one">🖼️ Image</item>
+        <item quantity="other">🖼️ %d images</item>
+    </plurals>
+</resources>

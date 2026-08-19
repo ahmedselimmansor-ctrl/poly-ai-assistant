@@ -1,0 +1,140 @@
+.auth-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  /* `safe` keeps true centering while the card fits, but falls back to start
+     (top) alignment when the card is taller than the viewport, so the top of a
+     tall signup card stays reachable via `overflow-y: auto` instead of being
+     center-clipped. Closes the 561px-to-card-height gap the max-height:560px
+     rule below leaves open. */
+  place-items: safe center;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse 620px 420px at 50% 38%, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 70%);
+}
+/* Landscape / short viewports: top-align the card (compact padding) so a tall
+   signup card isn't center-clipped and the shell can scroll to reach it. */
+@media (max-height: 560px) {
+  .auth-shell { place-items: start center; padding-block: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-bottom)); }
+}
+.auth-brand { display: flex; justify-content: center; margin-bottom: 2px; }
+.auth-brand-icon { width: 44px; height: 44px; border-radius: var(--radius); }
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.auth-card h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.auth-card p.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.auth-field { display: flex; flex-direction: column; gap: 6px; }
+.auth-field label { font-size: 12px; letter-spacing: 0.01em; color: var(--ink-2); font-family: var(--sans); font-weight: 500; }
+.auth-field input {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px;
+  color: var(--ink);
+  font-family: inherit;
+  /* A text input carries a ~231px default intrinsic width. With no min-width to
+     kill it, that + 28px padding + 2px border set a 261px min-content floor on
+     every .auth-field, which floored .auth-card itself at 295px — the card never
+     reached its max-width:420px on a wide phone and OVERFLOWED the shell below
+     374px (39px of the controls clipped at 320px). min-width:0 lets the field
+     follow the card instead of dictating it; width:100% keeps it filling the
+     column (border-box, so the padding is already included). */
+  min-width: 0;
+  width: 100%;
+  /* 16px so iOS Safari doesn't auto-zoom the centered card on field focus. */
+  font-size: 16px;
+  outline: none;
+  transition: border-color .15s;
+}
+.auth-field input:focus { border-color: var(--cyan-line); background: var(--cyan-soft); }
+.auth-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 15px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.auth-btn:hover:not([disabled]) { opacity: 0.88; }
+.auth-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.auth-foot { color: var(--muted); font-size: 13px; text-align: center; }
+.auth-foot a { color: var(--cyan); }
+
+/* "or" separator between the password form and Google sign-in. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+/* Reserve the rendered button's height up front so the card doesn't jump
+   once the Google Identity Services script loads and paints its iframe. */
+.auth-google { min-height: 44px; display: flex; justify-content: center; }
+.auth-google > div { width: 100%; }
+
+@media (max-width: 430px) {
+  .auth-shell {
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: radial-gradient(ellipse 400px 300px at 50% 38%, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 70%);
+  }
+  .auth-card { padding: 16px; gap: 12px; }
+  .auth-card h1 { font-size: clamp(20px, 5vw, 34px); }
+  .auth-card p.lead { font-size: 14px; }
+  .auth-field { gap: 8px; }
+  .auth-field label { font-size: 14px; }
+  /* Stays in normal INLINE flow (text-align:center comes from the base rule).
+     `display: flex` here turned the paragraph `{noAccountYet} <Link>{createOne}</Link>`
+     into a two-item nowrap flex row: the sentence became one anonymous item
+     wrapping mid-phrase in its own column, the link a second item floating at
+     the row end, and the space between them was eaten as trailing whitespace —
+     one sentence read as two disconnected fragments in both EN and AR. The 44px
+     tap target comes from the anchor alone (below), which needs no flex parent. */
+  .auth-foot {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* Enlarge the anchor's own hit region to a 44px tap target; the inline link
+     was only ~20px tall at this font size. */
+  .auth-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+}

@@ -1,0 +1,44 @@
+node_modules/
+.next/
+dist/
+build/
+# The bare "build/" rule above matches a directory named "build" ANYWHERE in
+# the tree — including apps/desktop/build/, which is the electron-builder
+# buildResources dir holding the tracked app icon (icon.ico/icon.png). Without
+# this, `git add .` silently never picks up new/changed icon assets there.
+!apps/desktop/build/
+out/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+backend/bin/
+backend/tmp/
+backend/vendor/
+.pnpm-store/
+coverage/
+playwright-report/
+.playwright/
+__pycache__/
+.cache/
+.idea/
+.vscode/
+.claude/
+*.tsbuildinfo
+# Transient artefacts from the AKS test deploy session
+.acr-build*.json
+.acr-build*.log
+.backend-probe-patch.yaml
+.build-all*.ps1
+.build-worker.ps1
+.frontend-fail.log
+*-build*.log
+
+# Local audit/scratch artifacts
+.vid/
+scripts/robots-report.json
+scripts/robots-blocked.txt
+scripts/robots-errors.txt
+scripts/robots-purge-summary.json
+scripts/reaudit-report.json

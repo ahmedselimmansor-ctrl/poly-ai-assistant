@@ -1,0 +1,13 @@
+Noto Naskh Arabic — SIL Open Font License, Version 1.1
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://scripts.sil.org/OFL
+
+WHY THIS FILE IS HERE
+It is never DRAWN. deckExport.ts embeds it into the exported PDF solely to
+supply a /ToUnicode CMap and glyph widths for the INVISIBLE text layer, so that
+Arabic in a deck becomes searchable, copyable and readable by a screen reader.
+Every visible pixel of an exported page comes from the rasterised slide, not
+from this font. Its shapes therefore never reach a reader's eye, which is why
+coverage and licence — not design — were the selection criteria.

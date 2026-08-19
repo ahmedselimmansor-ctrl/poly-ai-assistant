@@ -1,0 +1,424 @@
+# Default values for the Pervagans AI Helm chart.
+# Override with --values myvalues.yaml or --set key=value.
+#
+# Quick start (any of GKE / AKS / EKS):
+#   helm install pervagans ./infra/helm/pervagans \
+#     --namespace pervagans --create-namespace \
+#     --set image.registry=ghcr.io/your-org \
+#     --set ingress.host=app.yourdomain.com \
+#     --set secrets.anthropicApiKey=sk-ant-...
+
+# ─── Image registry ───────────────────────────────────────────────────────
+# All images live under <registry>/<repo>:<tag>. Push them before installing.
+# See infra/k8s/build-and-push.sh for a helper.
+image:
+  registry: ghcr.io/ceo551                        # change to your registry
+  # pullPolicy: Always is the SAFE default here because the default tag below is
+  # the MUTABLE `latest`. With IfNotPresent, a node that already cached `latest`
+  # keeps running OLD code after a push — a silent split-brain deploy where some
+  # pods serve stale images (the rollout checksum only tracks the Secret, not the
+  # image digest, so nothing forces a re-pull). Cloud overlays SHOULD instead pin
+  # `tag` to an immutable per-release id (a git SHA / release version) and MAY
+  # then set pullPolicy: IfNotPresent — an immutable tag can be cached safely.
+  pullPolicy: Always
+  pullSecrets: []                                 # e.g. [ {name: regcred} ]
+  # Mutable default for quick-start only. Override with an immutable per-release
+  # tag (git SHA / semver) in production overlays so every rollout pulls exactly
+  # the intended build and pods can't diverge on a reused tag.
+  tag: latest
+
+# ─── Cloud target — picks sensible Ingress + StorageClass defaults ──────
+# Valid: "gke" | "aks" | "eks" | "generic"
+cloud: generic
+
+# ─── Frontend ─────────────────────────────────────────────────────────────
+frontend:
+  enabled: true
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits:   { cpu: 1000m, memory: 768Mi }
+  service:
+    type: ClusterIP
+    port: 3000
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+  # PodDisruptionBudget — protects against simultaneous eviction during
+  # node drain / autoscaler scale-down. minAvailable wins over
+  # maxUnavailable when both are set. Disable for single-replica dev
+  # installs (minAvailable:1 with 1 replica blocks all drains).
+  pdb:
+    enabled: true
+    maxUnavailable: "50%"
+    # minAvailable: 1
+
+# ─── Backend ──────────────────────────────────────────────────────────────
+backend:
+  enabled: true
+  replicas: 2
+  # Sized for the 262-MCP fan-out workload — the backend gathers from all
+  # selected MCPs in parallel per chat turn (8 concurrent goroutines per
+  # request, ~64 KB per HTTP response buffer). 256Mi requests OOM-killed
+  # the pod under modest load; 512Mi gives headroom for the streaming
+  # Anthropic response + Redis cache + MCP buffers without padding the
+  # cluster floor unnecessarily.
+  resources:
+    requests: { cpu: 500m, memory: 512Mi }
+    limits:   { cpu: 2000m, memory: 2Gi }
+  service:
+    type: ClusterIP
+    port: 8080
+  # MCP_HOST_OVERRIDE empty → backend uses mcp-<id> DNS names, which are the
+  # k8s Service names this chart creates. Leave alone.
+  mcpHostOverride: ""
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 20
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  # PodDisruptionBudget — see frontend.pdb for rationale. Backend is
+  # the critical path (chat-stream SSE), so we want at least one
+  # replica up at all times during a rolling node drain.
+  pdb:
+    enabled: true
+    maxUnavailable: "50%"
+    # minAvailable: 1
+
+# ─── Postgres ─────────────────────────────────────────────────────────────
+# Two modes:
+#   1) internal=true  — chart provisions a StatefulSet + PVC (fine for dev/test
+#                       and small prod). NOT recommended for serious prod —
+#                       use the cloud-managed one.
+#   2) internal=false — bring your own DSN via externalUrl. Recommended for
+#                       prod: Cloud SQL (GCP), Azure DB for PostgreSQL,
+#                       AWS RDS / Aurora.
+postgres:
+  internal: true
+  # When internal=true:
+  image: postgres:16-alpine
+  storage:
+    size: 20Gi
+    # storageClass: empty → cluster default (works on GKE/AKS/EKS).
+    # Override with: gp3 (EKS), standard-rwo (GKE), managed-premium (AKS), etc.
+    storageClass: ""
+  # Sized for production-style chat history workload. 512Mi was undersized
+  # for the working set; bumping shared_buffers + work_mem requires more
+  # memory headroom. For real prod, use postgres.internal=false and point
+  # externalUrl at Cloud SQL / RDS / managed Postgres — the in-cluster
+  # StatefulSet is a SPOF (single replica, no failover, no PITR).
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits:   { cpu: 2000m, memory: 4Gi }
+  # When internal=false, set externalUrl to the full DSN.
+  externalUrl: ""   # e.g. postgres://user:pass@10.0.0.5:5432/pervagans?sslmode=require
+  # sslmode used when internal=true. Default "disable" because the
+  # bundled StatefulSet doesn't ship a server certificate AND the
+  # NetworkPolicy (templates/networkpolicy.yaml) isolates backend↔
+  # postgres traffic to a single namespace pod-pod path. If you
+  # disable NetworkPolicy on a multi-tenant cluster, override to
+  # "require" and add a postgres-tls init container with cert-manager.
+  internalSslMode: disable
+
+# ─── Shared env Secret ────────────────────────────────────────────────────
+# Self-hosted MCP servers were removed; this block now only names the shared
+# Secret that backend / postgres / redis read their env from (kept under the
+# legacy `mcps` key so the existing template references stay valid).
+mcps:
+  envFromSecret: pervagans-env
+
+# ─── Tracing (OpenTelemetry) ──────────────────────────────────────────────
+# When enabled, every backend + MCP container gets OTEL_* env vars pointing
+# at the collector endpoint. The SDK is dormant unless these are present,
+# so off-by-default keeps cold-start fast.
+#
+# Typical setup: install the OpenTelemetry Collector (or Grafana Alloy /
+# Tempo Distributor) in the same cluster and point endpoint at its OTLP
+# service. Examples:
+#   GKE   → opentelemetry-collector.observability.svc.cluster.local:4317
+#   AKS   → otel-collector.monitoring.svc.cluster.local:4317
+#   EKS   → otel-collector.adot.svc.cluster.local:4317
+#   Grafana Tempo (distributor):
+#         tempo-distributor.monitoring.svc.cluster.local:4317
+tracing:
+  enabled: false
+  protocol: grpc          # "grpc" → :4317, "http/protobuf" → :4318
+  endpoint: ""            # e.g. otel-collector.observability.svc.cluster.local:4317
+  insecure: true          # in-cluster traffic; flip for cross-cluster TLS
+  samplingRate: "1.0"     # 0.0..1.0; 0.1 = 10% sampled
+  # When networkPolicy.enabled, the zero-trust egress rules block RFC-1918
+  # on 443/80, so the in-cluster OTLP collector (a ClusterIP, RFC-1918) is
+  # unreachable and spans are silently dropped. List the namespace hosting the
+  # collector here so the backend + MCP pods may egress to it on the OTLP port
+  # (4317 for grpc, 4318 for http/protobuf — derived from `protocol`).
+  collectorNamespace: ""   # e.g. observability | monitoring | adot
+  # Optional: extra CIDRs for an OUT-OF-CLUSTER collector (managed Tempo, etc.)
+  collectorEgressCidrs: []
+
+# ─── Logs (Loki via Promtail / Grafana Alloy) ─────────────────────────────
+# This chart doesn't install Loki — point your Promtail/Alloy at the same
+# cluster. The values below produce a ConfigMap with a ready-to-use
+# scrape-config snippet that parses the JSON logs the backend and MCPs
+# emit and extracts trace_id / span_id / mcp_id as Loki labels so logs
+# can be linked to traces in Grafana.
+logging:
+  promtailSnippet:
+    enabled: false
+    # ConfigMap name + key the snippet lands in. Mount it into your
+    # Promtail/Alloy deployment as needed.
+    configMap: pervagans-promtail-snippet
+
+# ─── Monitoring (Prometheus + Grafana) ────────────────────────────────────
+# Requires the prometheus-operator (kube-prometheus-stack) CRDs to be
+# installed for ServiceMonitor + PrometheusRule. The Grafana dashboard is
+# picked up by Grafana's sidecar via a configurable label.
+monitoring:
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    scrapeTimeout: 10s
+    # Extra labels Prometheus selects on (kube-prometheus-stack uses
+    # `release: kube-prometheus-stack` by default).
+    labels:
+      release: kube-prometheus-stack
+  prometheusRule:
+    enabled: false
+    labels:
+      release: kube-prometheus-stack
+  grafanaDashboard:
+    enabled: false
+    # kube-prometheus-stack expects { grafana_dashboard: "1" }; bitnami expects
+    # { grafana_dashboard: pervagans-overview }. Defaults to the former.
+    label: grafana_dashboard
+    labelValue: "1"
+
+# ─── NetworkPolicy ────────────────────────────────────────────────────────
+# Zero-trust namespace: default-deny + per-component allow rules.
+# Frontend ← ingress controller only; Backend ← frontend + ingress;
+# Postgres ← backend only; MCPs ← backend only (no MCP↔MCP traffic).
+# Requires a CNI that enforces NetworkPolicy (Calico, Cilium,
+# GKE Dataplane V2, Azure CNI Overlay+Calico, AWS VPC CNI with
+# enforcement enabled).
+networkPolicy:
+  # SECURE DEFAULT: on. A flat namespace let any compromised pod reach
+  # postgres:5432 / backend:8080 directly (bypassing app auth + rate limits) and
+  # sniff the plaintext-internal Postgres traffic. The zero-trust template
+  # (templates/networkpolicy.yaml) isolates those paths. Requires a CNI that
+  # enforces NetworkPolicy (see the list below); on a cluster without
+  # enforcement it is simply a no-op, never a breakage — so on is the safe default.
+  enabled: true
+  # Namespaces hosting the ingress controller (ingress-nginx, gce, alb…).
+  # The frontend and backend pods accept ingress from pods in these namespaces.
+  ingressFromNamespaces:
+    - ingress-nginx
+    - kube-system
+  # GKE/managed-LB topology only. With a GCE load balancer + NEGs the health
+  # checks and proxied traffic arrive from Google's ranges (NOT a namespace),
+  # so a namespace-only ingress rule would fail the health check and take the
+  # frontend OFFLINE. List the LB source ranges here to allow them to reach the
+  # frontend on its container port. GKE: 35.191.0.0/16 + 130.211.0.0/22.
+  # Leave empty for an in-cluster ingress controller (nginx/traefik).
+  gclbHealthCheckRanges: []
+  # Extra CIDRs the BACKEND is allowed to reach on the Postgres port. Needed
+  # when the database is NOT an in-cluster pod — e.g. a managed Cloud SQL /
+  # RDS / Azure DB reached over a private IP, which the default internet-egress
+  # rule deliberately excludes (RFC-1918 is blocked). Example: 10.5.32.3/32.
+  # Leave empty when postgres.internal is true.
+  backendEgressCidrs: []
+  # Namespaces hosting Prometheus (kube-prometheus-stack defaults to `monitoring`).
+  # When monitoring.serviceMonitor.enabled is set, Prometheus scrapes /metrics on
+  # the backend (8080) and MCP ports from this namespace; without an allow rule the
+  # default-deny black-holes the scrape (up==0) and fires a false critical BackendDown.
+  # Leave empty to disable. Requires the namespace to carry the
+  # kubernetes.io/metadata.name label (auto-set by k8s >=1.21).
+  monitoringNamespaces:
+    - monitoring
+
+# ─── Ingress ──────────────────────────────────────────────────────────────
+# className guidance:
+#   gke      → "gce"              (Google Cloud Load Balancer)
+#   aks      → "nginx" or "azure-application-gateway"
+#   eks      → "alb" (AWS Load Balancer Controller) or "nginx"
+#   generic  → "nginx" (assumes ingress-nginx is installed)
+ingress:
+  enabled: true
+  host: app.pervagans.local
+  className: ""                # filled in from cloud target if empty
+  annotations: {}              # filled in from cloud target if empty
+  tls:
+    enabled: true
+    # Pick ONE strategy:
+    issuer: ""                 # cert-manager ClusterIssuer name (e.g. letsencrypt-prod)
+    existingSecret: ""         # pre-existing TLS secret (mutually exclusive with issuer)
+
+# ─── Redis (MCP-search cache) ────────────────────────────────────────────
+# Tiny in-cluster Redis used to memoise MCP search results for ~5 minutes
+# (set in the backend cache wrapper). Opt-in: when disabled, the backend's
+# cache layer no-ops and every gather() hits upstream.
+redis:
+  enabled: false
+  maxmemory: "128mb"
+
+# ─── GCP / Vertex AI (Workload Identity Federation) ──────────────────────
+# Opt-in. When enabled, the backend pod is bound to pervagans-backend-sa,
+# mounts an OIDC-signed projected token, and exchanges it for an impersonated
+# bearer on vertexServiceAccount — no static SA JSON key in the cluster.
+# See infra/helm/pervagans/templates/gcp-wif.yaml for the external_account
+# config that the Go google.FindDefaultCredentials picks up.
+#
+# Set up on GCP side (one-time):
+#   1. gcloud iam workload-identity-pools create <wifPool> --location=global
+#   2. gcloud iam workload-identity-pools providers create-oidc <wifProvider>
+#      --workload-identity-pool=<wifPool>
+#      --issuer-uri=<AKS oidc issuer>
+#      --attribute-mapping="google.subject=assertion.sub,..."
+#      --attribute-condition="namespace == 'pervagans' && sa == 'pervagans-backend-sa'"
+#   3. gcloud iam service-accounts add-iam-policy-binding <vertexServiceAccount>
+#      --role=roles/iam.workloadIdentityUser
+#      --member="principal://iam.googleapis.com/projects/<num>/locations/global/workloadIdentityPools/<wifPool>/subject/system:serviceaccount:pervagans:pervagans-backend-sa"
+gcp:
+  enabled: false
+  project: ""
+  projectNumber: ""
+  location: "us-central1"
+  wifPool: "aks-pool"
+  wifProvider: "aks-provider"
+  vertexServiceAccount: ""
+
+# ─── Secrets ──────────────────────────────────────────────────────────────
+# In production, manage these with sealed-secrets, External Secrets Operator,
+# GCP Secret Manager, AWS Secrets Manager, or Azure Key Vault — not values.yaml.
+# For dev/test, set them here and the chart will create a Secret.
+#
+# If existingSecret is non-empty, the chart will NOT create one, and will
+# assume that secret contains the same keys (see templates/secret.yaml).
+secrets:
+  existingSecret: ""
+  # MFA secret encryption key (32 random bytes, base64-encoded).
+  # Leave empty → the secret template auto-generates one on first
+  # install and preserves it across upgrades via a `lookup` of the
+  # existing Secret. Set explicitly if you need cross-cluster
+  # portability (blue/green, disaster recovery). Rotating invalidates
+  # every existing TOTP enrolment so users must re-enrol.
+  mfaEncryptionKey: ""
+  # "Sign in with Google" — the OAuth 2.0 Web Client ID from Google Cloud
+  # Console (APIs & Services > Credentials > Create OAuth client ID > Web
+  # application). NOT a secret (Client IDs are meant to be embedded in
+  # client-side code) but kept in this block for consistency with how every
+  # other backend config value is injected. No Client Secret is needed —
+  # this flow verifies a Google-signed ID token server-side; it never
+  # exchanges an authorization code. Empty → the button is hidden.
+  googleLoginClientId: ""
+  # Core
+  anthropicApiKey: ""
+  googleApiKey: ""
+  openaiApiKey: ""
+  # xAI (Grok) — grok-4.5 chat + grok-imagine image/video. OpenAI-compatible API.
+  xaiApiKey: ""
+  # Alibaba Cloud Model Studio (DashScope) — Qwen/GLM/DeepSeek + image + video.
+  # Base URL optional; backend defaults to the Singapore intl endpoint.
+  dashscopeApiKey: ""
+  dashscopeBaseUrl: ""
+  # Postgres password (only used when postgres.internal=true)
+  postgresPassword: "change-me-in-prod"
+  postgresUser: "pervagans"
+  postgresDb: "pervagans"
+  # Optional MCP API keys
+  ncbiApiKey: ""
+  ncbiEmail: "ceo@babagemed.com"
+  openfdaApiKey: ""
+  socrataAppToken: ""
+  # Payments — Polar (polar.sh, Merchant of Record: collects payment + handles
+  # tax). Redirect-to-hosted-checkout flow; webhooks use Standard Webhooks.
+  # Leave empty → backend reports "not configured" until the owner fills them.
+  polarEnv: "sandbox"           # "sandbox" | "production"
+  polarAccessToken: ""          # organization access token (secret)
+  polarWebhookSecret: ""        # webhook signing secret (whsec_…)
+  polarSuccessUrl: ""           # optional override for the post-checkout return URL
+  # Two paid tiers as of the Free/Pro/Max tier collapse (Go was renamed to
+  # Pro — same product, same price — and Plus plus the old $70 Pro were
+  # retired, folded into Max).
+  polarProductProMonthly: ""    # Polar product UUID for Pro
+  polarProductMaxMonthly: ""    # …for Max
+  # Admin
+  bootstrapAdminEmail: ""
+  # Scraping
+  scraperUserAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  scraperRateRps: "1"
+  scraperProxyUrl: ""
+  # Transactional email (password reset / email verification) — leave HOST/FROM
+  # empty to keep the console driver (logs only, no delivery). Set HOST+FROM to
+  # enable real SMTP; USER/PASS optional for unauthenticated relays.
+  # SMTP_HOST must include the port, e.g. "smtp.example.com:587".
+  smtpHost: ""
+  smtpFrom: ""
+  smtpUser: ""
+  smtpPass: ""
+
+# ─── Service account ──────────────────────────────────────────────────────
+# ─── Object storage (generated media) ────────────────────────────────────
+# GCS bucket for image/video/audio blobs; Cloud SQL keeps only the object
+# path + metadata. Empty = store BYTEA in Postgres (legacy behavior).
+# WARNING: once assets have been written with a bucket configured, NEVER
+# unset it: rows with gcs_path set can only be served through GCS.
+#
+# LIFECYCLE POLICY (intended, must be enforced on the bucket itself — Helm
+# cannot set GCS lifecycle rules): the media bucket holds PERMANENT gallery
+# assets that outlive any TTL. It MUST NOT carry an age-based Delete lifecycle
+# rule: an age-delete would silently reap objects while their media_assets rows
+# survive, so every gallery serve of a reaped id would 502 "storage unavailable"
+# (handleServe → blob.Open fails). Verify with:
+#     gsutil lifecycle get gs://<storage.bucket>
+# and expect no Delete/SetStorageClass age rule on user media. If a temp/staging
+# reaper is ever wanted, scope it to a dedicated `temp/` object prefix (or a
+# separate bucket) that user gallery objects (media/<user>/…) never use — the
+# desktop-installer bucket is already kept separate for exactly this reason
+# (see internal/blob/gcs.go For()).
+storage:
+  bucket: ""
+
+serviceAccount:
+  create: true
+  name: ""        # auto-generated from release name when empty
+  # On GKE/AKS/EKS, annotate with the workload-identity mapping if you use it.
+  annotations: {}
+
+# ─── Pod scheduling ───────────────────────────────────────────────────────
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# ─── Misc ─────────────────────────────────────────────────────────────────
+# Pod-level security. runAsNonRoot is the real guarantee, but it is NOT
+# sufficient on its own: GKE Autopilot (Pod-Security "restricted") REJECTS
+# a container that sets runAsNonRoot:true when the image's USER is a
+# non-numeric NAME, because the kubelet can't resolve the name to a uid at
+# admission time → "container has runAsNonRoot and image has non-numeric
+# user (node/nonroot), cannot verify user is non-root" → CreateContainerConfigError.
+# Our images all use NAME-form USER directives:
+#   - frontend (apps/web/Dockerfile) → USER node       = uid 1000
+#   - mcps (mcps/*/Dockerfile)       → USER node        = uid 1000
+#   - backend (distroless/static)    → USER nonroot     = uid 65532 (overridden in backend.yaml)
+# So we MUST pin a NUMERIC runAsUser. The global default below is 1000
+# (matching `USER node`, so frontend + all MCPs verify cleanly and still
+# bind paths chmod'd for uid 1000 — the thing that broke when 65532 was
+# forced globally). The backend Deployment overrides runAsUser to 65532
+# to match its distroless nonroot uid. postgres/redis set their own (999).
+# seccompProfile RuntimeDefault is the restricted-PSS baseline; without it
+# the namespace silently downgrades to "baseline".
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: false   # Playwright needs to write to /tmp
+  allowPrivilegeEscalation: false
+  capabilities: { drop: ["ALL"] }
+  seccompProfile:
+    type: RuntimeDefault

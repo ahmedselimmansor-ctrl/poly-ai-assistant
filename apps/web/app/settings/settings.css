@@ -1,0 +1,307 @@
+/* Settings page — two-column shell (nav column, content column).
+ * Same column widths and gutters as the connector / spaces detail pages so
+ * the user gets a consistent "sub-page" feel.
+ *
+ * The page deliberately does NOT lock its direction. It used to force
+ * `direction: ltr` on the claim that "the labels and value formats are Latin
+ * script" — that was simply false: every label, heading and tab name here is
+ * translated (i18n.ts settingsFullName = "الاسم الكامل"), so on an Arabic UI the
+ * force-flip left-aligned the h1, all row labels, the stacked .control values
+ * and the General/Usage tab strip inside a right-to-left app, put Save on the
+ * wrong side, and gave mixed Arabic+Latin sentences an LTR paragraph direction
+ * (trailing links/punctuation landing on the wrong end). It now inherits the
+ * document dir; the one genuinely-LTR value format left on the page isolates
+ * its own bidi (see .usage-card .count). */
+.settings-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 24px 80px;
+  padding-bottom: max(80px, env(safe-area-inset-bottom));
+  /* width:100% + border-box: this shell is a flex item in .app-main
+   * (flex-column) and `margin: 0 auto` uses auto cross-margins, which disable
+   * align-items:stretch — without an explicit width it shrinks to content. */
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--ink);
+  text-align: start;
+}
+.settings-shell h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--text-4xl);
+}
+.settings-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 24px;
+}
+.settings-nav button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.settings-nav button:hover { background: var(--panel); }
+.settings-nav button[data-active="true"] {
+  background: var(--panel-solid);
+  border-color: var(--border);
+  font-weight: 600;
+}
+.settings-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.settings-section {
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* WOW-18 house elevation language (shared with .lib-card/.sp-card/billing
+     plan cards): a resting lit-card shadow that lifts on hover. */
+  box-shadow: var(--shadow-sm), var(--edge-hi);
+  transition: border-color .18s, box-shadow .22s var(--ease-out, ease);
+}
+.settings-section h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.settings-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.settings-row:first-of-type { border-top: 0; padding-top: 0; }
+.settings-row > .label { color: var(--ink); font-weight: 500; }
+.settings-row > .control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-row.col {
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+.settings-row.col > .hint { color: var(--muted); font-size: 13px; margin: -8px 0 4px; }
+.settings-row .input,
+.settings-row select,
+.settings-row textarea {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  /* Deliberately NO `outline: none` here: this selector is (0,2,0) and would
+     outrank the global `input:focus-visible` ring in tokens.css, leaving the
+     border-colour swap below (--border → --cyan-line, ~1.9:1) as the only
+     focus cue — under the 3:1 SC 1.4.11 floor. */
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+.settings-row textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+}
+/* The instructions textarea lives in the full-width stacked `.col` variant
+   (grid-template-columns:1fr), so it must fill the pane rather than inherit
+   the 420px cap shared with the profile name inputs/select. */
+.settings-row.col textarea { max-width: 100%; }
+.settings-row .input:focus,
+.settings-row select:focus,
+.settings-row textarea:focus { border-color: var(--cyan-line); background: var(--cyan-soft); }
+.settings-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid var(--cyan-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  /* Shorthand first, then the row override — `gap` resets row-gap, so the
+     tighter 8px wrap gap must come after it or it is dead. */
+  gap: 10px;
+  row-gap: 8px;
+  padding-top: 6px;
+}
+.settings-save {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid var(--cyan-line);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-save[disabled] { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.settings-saved {
+  color: var(--cyan);
+  font-size: 13px;
+}
+.settings-err {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--error-line);
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+/* Usage tab */
+.usage-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 18px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  align-items: center;
+}
+.usage-card .model-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The "used / limit" credit fraction is the one genuinely LTR value format on
+   this page, and the shell no longer forces LTR around it. Same bidi guard
+   .pst-slidepos / .dk-pagenum carry: in an RTL paragraph the neutral " / "
+   between the two number runs resolves to the paragraph direction (UBA N1/N2)
+   and the operands swap — measured, "12 / 200" renders as "200 / 12".
+   `unicode-bidi: plaintext` (not `direction: ltr`) picks the base direction
+   from the content like dir="auto", leaving `direction` and the row's logical
+   box metrics alone. The Latin MODEL NAME above needs no guard: UBA W7 folds a
+   trailing version number into the preceding Latin run, so "Claude Opus 4.5"
+   already orders correctly (verified in an RTL paragraph). */
+.usage-card .count { font-family: var(--mono); color: var(--ink-2); unicode-bidi: plaintext; }
+/* Physical `right` on purpose, and only under RTL: plaintext resolves
+   text-align:start/end against the CONTENT's direction (LTR here), so `start`
+   would shove the count to the left edge — visible at ≤480px where the card
+   collapses to one column and this item spans the full width. Right IS the
+   card's start edge in Arabic, matching the model name above it. */
+[dir="rtl"] .usage-card .count { text-align: right; }
+.usage-card .bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.usage-card .bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+/* The fill grows from the bar's inline-start edge, which is the physical RIGHT
+   once the shell stopped forcing LTR. Mirror the ramp so cyan still sits at the
+   origin of the fill instead of at its far end. */
+[dir="rtl"] .usage-card .bar > span { background: linear-gradient(270deg, var(--cyan), var(--purple)); }
+/* "N remaining" under the credit bar. Spans the full card like .bar does, so
+   it sits under both columns rather than being squeezed into the right one.
+   plaintext for the same reason .count needs it: the number is a Latin run
+   inside what may be an Arabic paragraph. */
+.usage-card .usage-note {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted);
+  unicode-bidi: plaintext;
+}
+.usage-empty {
+  color: var(--muted);
+  padding: 16px 18px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* ── Responsive (tablet → phone) ────────────────────────────────────────
+ * This block lives at the END of the file ON PURPOSE: the input-width
+ * override below (`min-width:0; width:100%`) has the same specificity as
+ * the base `.settings-row .input/select/textarea { min-width:240px }`
+ * rule, so source order decides the tie — it must come LAST to win on
+ * phones (otherwise the 240px floor overflows a ~228px container at 320px). */
+@media (max-width: 720px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  /* General/Usage become a horizontal 2-button segmented control at the top
+     (side by side), NOT sticky — the sticky vertical sidebar overlapped the
+     form content as it scrolled underneath on phones. */
+  .settings-nav {
+    flex-direction: row;
+    position: static;
+    top: auto;
+    gap: 4px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .settings-nav button { flex: 1; text-align: center; }
+  /* Stack each label/control row and let inputs shrink (min-width:240px
+     overflowed phones). */
+  .settings-row { grid-template-columns: 1fr; }
+  .settings-row .input, .settings-row select, .settings-row textarea { min-width: 0; width: 100%; }
+  /* Stacked layout: align values/avatar under their labels at the inline-START
+     edge instead of hugging the inline-end edge (which, once the row is a single
+     stacked column, reads as a value floating away from the label it belongs to).
+     flex-start/flex-end are main-axis relative, so this and .settings-actions
+     below both follow the document dir now that the shell no longer forces LTR
+     — no physical value to convert. */
+  .settings-row > .control { justify-content: flex-start; }
+  /* Touch targets: primary actions should clear the 44px guideline. */
+  .settings-nav button,
+  .settings-save { min-width: 44px; min-height: 44px; }
+  /* Match the same 44px touch height on the General-tab text inputs and the
+     profession <select> — without this they compute to ~41px (16px font +
+     20px vertical padding + 2px border), just under the floor the buttons get.
+     The textarea keeps its own taller min-height:96px, so it's left out. */
+  .settings-row .input,
+  .settings-row select { min-height: 44px; }
+}
+
+/* Phone tier: trim shell/section chrome so narrow fields keep usable width,
+   scale the big heading, and restack the usage card so the model name keeps
+   priority over the wide mono count. */
+@media (max-width: 480px) {
+  .settings-shell { padding: 24px 16px 80px; padding-bottom: max(80px, env(safe-area-inset-bottom)); }
+  .settings-section { padding: 16px; }
+  .usage-card { grid-template-columns: 1fr; }
+}

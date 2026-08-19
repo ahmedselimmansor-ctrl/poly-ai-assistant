@@ -1,0 +1,48 @@
+{
+  "name": "Pervagans",
+  "short_name": "Pervagans",
+  "description": "AI workspace in English and Arabic: chat with Claude and GPT, generate images, build presentations, and organize work in Projects.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#0b0a13",
+  "theme_color": "#0b0a13",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "business", "education"],
+  "icons": [
+    {
+      "src": "/pervagans-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pervagans-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New chat",
+      "short_name": "New chat",
+      "url": "/?new=1",
+      "description": "Start a new chat"
+    },
+    {
+      "name": "Settings",
+      "short_name": "Settings",
+      "url": "/settings"
+    }
+  ],
+  "edge_side_panel": { "preferred_width": 480 },
+  "launch_handler": { "client_mode": ["focus-existing", "auto"] },
+  "protocol_handlers": [
+    { "protocol": "web+pervagansspace", "url": "/?from=%s" }
+  ]
+}

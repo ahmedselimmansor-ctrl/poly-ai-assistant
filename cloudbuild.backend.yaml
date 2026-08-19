@@ -1,0 +1,23 @@
+# Backend-only build (compile + push, NO cluster deploy).
+# Mirrors the `backend` step of cloudbuild.deploy.yaml. Used to verify the Go
+# compiles and stage the image in Artifact Registry; the actual rollout is a
+# separate, explicit `kubectl set image` step.
+timeout: 1800s
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 100
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _REGION: us-central1
+  _REPO: pervagans
+  _TAG: v555
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/backend:${_TAG}"
+
+steps:
+  - id: backend
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["-"]
+    args: [build, -f, backend/Dockerfile, -t, "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/backend:${_TAG}", .]

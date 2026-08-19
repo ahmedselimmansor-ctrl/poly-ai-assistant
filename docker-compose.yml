@@ -1,0 +1,95 @@
+# Top-level local-dev compose: postgres + redis + backend + frontend.
+# Pair with `docker-compose.mcps.yml` (auto-generated) for the 262-MCP
+# fleet: `npm run compose:up` uses both files; running this one alone
+# is enough to bring up auth, persistence, and the chat UI without the
+# MCPs (the backend's /api/chat just gathers from zero connectors).
+#
+# All services share the `pervagans` network. We declare it as
+# external so the MCP file owns its lifecycle — `docker compose down`
+# on this file alone won't tear out from under the running MCPs.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pervagans}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pervagans}
+      POSTGRES_DB: ${POSTGRES_DB:-pervagans}
+    volumes:
+      - pervagans-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-pervagans}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks: [pervagans]
+
+  redis:
+    image: redis:7-alpine
+    # No password in compose-only dev; the helm chart auto-generates
+    # one for k8s prod. Override REDIS_URL in .env to set credentials.
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks: [pervagans]
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: pervagans/backend:latest
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://pervagans:pervagans@postgres:5432/pervagans?sslmode=disable}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      PORT: "8080"
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      # MCP_HOST_OVERRIDE empty → backend uses mcp-<id> DNS names,
+      # which the docker-compose.mcps.yml file provides on the same
+      # network.
+      MCP_HOST_OVERRIDE: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks: [pervagans]
+
+  frontend:
+    build:
+      # The Dockerfile COPYs apps/web's package.json and runs its `build`
+      # script, so the build context must be apps/web (matches CI's dir:apps/web).
+      # With context: . the root package.json (no "build" script) was copied and
+      # `npm run build` failed.
+      context: apps/web
+      dockerfile: Dockerfile
+    image: pervagans/frontend:latest
+    environment:
+      BACKEND_URL: http://backend:8080
+      NODE_ENV: production
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks: [pervagans]
+
+volumes:
+  pervagans-pgdata:
+
+networks:
+  pervagans:
+    name: pervagans
+    # external: true would require the MCP compose file to be up
+    # first; instead we let the first `docker compose up` create the
+    # network and the MCP file's `name: pervagans` reuses it.
+    driver: bridge

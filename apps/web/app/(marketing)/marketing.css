@@ -1,0 +1,1341 @@
+/* Pervagans public marketing pages — shared design system.
+ * Chrome-free (no app sidebar): rendered for /product, /pricing, /about.
+ * Reuses the global design tokens (tokens.css). Mobile-first + responsive. */
+
+.mkt {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, var(--cyan-soft), transparent 60%),
+    radial-gradient(900px 480px at 90% 10%, var(--purple-soft), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+/* Linear-style page-canvas texture: a whisper-quiet grid (theme-aware
+   --grid-line, 4-4.5% ink) masked to fade before mid-page content. */
+.mkt::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 900px;
+  z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask: radial-gradient(100% 100% at 50% 0%, #000 25%, transparent 95%);
+  mask: radial-gradient(100% 100% at 50% 0%, #000 25%, transparent 95%);
+}
+.mkt a { color: inherit; text-decoration: none; }
+/* Skip-to-content link (WCAG 2.4.1): off-screen until focused, then pinned to
+   the top-start corner. Logical inset-inline-start keeps it correct in RTL. */
+.mkt-skip-link {
+  position: absolute; top: 0; inset-inline-start: 0; z-index: 200;
+  margin: 8px; padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--cyan); color: var(--on-accent);
+  font-size: 14px; font-weight: 600; font-family: var(--sans);
+  transform: translateY(-150%); transition: transform .15s ease;
+}
+.mkt-skip-link:focus { transform: translateY(0); outline: 2px solid var(--on-accent); outline-offset: 2px; }
+/* Global guards (additive, help small screens; no desktop layout change):
+ * media never exceeds its column, and long unbreakable strings (URLs, emails,
+ * tokens in prose/FAQ — common in mixed AR/EN content) wrap instead of
+ * forcing horizontal scroll. */
+.mkt img, .mkt svg, .mkt video, .mkt iframe { max-width: 100%; }
+.mkt img, .mkt video, .mkt iframe { height: auto; }
+.mkt p, .mkt li, .mkt h1, .mkt h2, .mkt h3, .mkt summary, .mkt a { overflow-wrap: anywhere; }
+
+/* ── Scroll-reveal motion (DES-5) ──────────────────────────────────────────
+ * Elements tagged [data-reveal] start faded + nudged down; a small runtime
+ * observer flips [data-in-view] when they enter the viewport. Children of a
+ * grid/stat band get a nth-child stagger so a row settles in sequence, not all
+ * at once. The global prefers-reduced-motion neutraliser (tokens.css) already
+ * zeroes these transitions; the explicit block below also removes the initial
+ * offset so reduced-motion users see the final state immediately (no stuck
+ * invisible content if the observer is slow). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
+}
+[data-reveal][data-in-view] { opacity: 1; transform: none; }
+/* Stagger: when a container itself is the reveal target, delay its grid/stat
+   children in sequence. */
+[data-reveal] .mkt-grid > *,
+[data-reveal] .mkt-stats > * { transition-delay: 0s; }
+[data-reveal][data-in-view] .mkt-grid > *:nth-child(1),
+[data-reveal][data-in-view] .mkt-stats > *:nth-child(1) { transition-delay: .04s; }
+[data-reveal][data-in-view] .mkt-grid > *:nth-child(2),
+[data-reveal][data-in-view] .mkt-stats > *:nth-child(2) { transition-delay: .10s; }
+[data-reveal][data-in-view] .mkt-grid > *:nth-child(3),
+[data-reveal][data-in-view] .mkt-stats > *:nth-child(3) { transition-delay: .16s; }
+[data-reveal][data-in-view] .mkt-grid > *:nth-child(4),
+[data-reveal][data-in-view] .mkt-stats > *:nth-child(4) { transition-delay: .22s; }
+[data-reveal][data-in-view] .mkt-grid > *:nth-child(n+5) { transition-delay: .28s; }
+/* Also stagger direct [data-reveal] children (per-item reveal pattern). */
+[data-reveal][data-in-view] ~ [data-reveal][data-in-view] { transition-delay: .06s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Top nav ─────────────────────────────────────────────────────────────── */
+.mkt-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: max(14px, env(safe-area-inset-top)) 14px;
+  /* env() has no inline-* variants; use physical left/right + [dir=rtl] swap. */
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(12px);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+/* DES-11: once the page scrolls, the nav lifts — stronger border + a soft
+   shadow + denser backdrop tint — so it detaches cleanly from the content. */
+.mkt-nav[data-scrolled] {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: var(--shadow-nav);
+}
+/* Mirror the physical safe-area padding for RTL (/ar). Scoped to the marketing
+   wrapper's own dir (see the RTL typography block below) so an <html dir="rtl">
+   left over from the saved-locale bootstrap can't mirror the ENGLISH nav. */
+.mkt[dir="rtl"] .mkt-nav {
+  padding-left: max(16px, env(safe-area-inset-right));
+  padding-right: max(16px, env(safe-area-inset-left));
+}
+.mkt-nav-inner {
+  width: 100%;
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mkt-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; color: var(--ink); }
+.mkt-brand img { width: 26px; height: 26px; border-radius: 7px; }
+.mkt-nav-links { display: flex; align-items: center; gap: 4px; margin-inline-start: 12px; }
+.mkt-nav-links a {
+  padding: 8px 12px; border-radius: 9px; font-size: 14px; color: var(--ink-2);
+  min-height: 40px; display: inline-flex; align-items: center;
+  transition: color .15s ease, background-color .15s ease;
+}
+.mkt-nav-links a:hover { color: var(--ink); background: var(--panel); }
+/* DES-11: active route — brighten to --ink + a short gradient underline that
+   sits under the label (no layout shift, uses the reserved brand gradient as a
+   deliberate wayfinding accent). */
+.mkt-nav-links a[aria-current="page"] {
+  color: var(--ink); position: relative;
+}
+.mkt-nav-links a[aria-current="page"]::after {
+  content: ""; position: absolute; inset-inline: 12px; bottom: 5px; height: 2px;
+  border-radius: 2px; background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+.mkt-nav-spacer { flex: 1; }
+.mkt-nav-cta { display: flex; align-items: center; gap: 8px; }
+
+/* Theme toggle / hamburger (square icon button) + language switch (text). */
+.mkt-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: transparent; border: 1px solid var(--border-strong); color: var(--ink-2);
+  cursor: pointer; transition: color .15s, background .15s, border-color .15s;
+}
+.mkt-icon-btn:hover { color: var(--ink); background: var(--panel); border-color: var(--cyan-line); }
+.mkt-lang-btn {
+  min-height: 40px; padding: 8px 14px; border-radius: 10px;
+  background: transparent; border: 1px solid var(--border-strong); color: var(--ink-2);
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.mkt-lang-btn:hover { color: var(--ink); background: var(--panel); border-color: var(--cyan-line); }
+/* Nav "Log in" text link — pill hit-area matching the flanking controls. */
+.mkt-nav-login {
+  display: inline-flex; align-items: center; min-height: 40px;
+  padding: 8px 12px; border-radius: 9px;
+  font-size: 14px; font-weight: 600; color: var(--ink-2);
+  transition: color .15s, background .15s;
+}
+.mkt-nav-login:hover { color: var(--ink); background: var(--panel); }
+.mkt-nav-burger { display: none; }
+
+/* Mobile slide-in drawer (opened by the hamburger ≤640px). */
+.mkt-drawer-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--scrim);
+  animation: mkt-fade 0.15s ease;
+}
+.mkt-drawer {
+  position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 61;
+  width: min(320px, 86vw); box-sizing: border-box;
+  display: flex; flex-direction: column;
+  /* env() has no inline-* variants; use physical left/right + [dir=rtl] swap. */
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-block: max(14px, env(safe-area-inset-top)) calc(16px + env(safe-area-inset-bottom));
+  background: var(--panel-solid);
+  border-inline-start: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: mkt-drawer-in 0.2s ease;
+  overflow-y: auto;
+}
+/* Mirror the asymmetric physical safe-area padding for RTL (/ar).
+ * Keyed off the drawer's OWN dir attribute, not an ancestor's: the drawer is
+ * portaled to <body> (outside `.mkt`) and MarketingNav stamps dir on it, so an
+ * ancestor `[dir="rtl"]` selector also matched ENGLISH drawers whenever <html>
+ * was left dir="rtl" by the saved-locale bootstrap (see the leak note at the
+ * RTL typography block below). */
+.mkt-drawer[dir="rtl"] {
+  padding-left: max(16px, env(safe-area-inset-right));
+  padding-right: max(14px, env(safe-area-inset-left));
+}
+@keyframes mkt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mkt-drawer-in { from { opacity: 0; transform: translateX(10%); } to { opacity: 1; transform: translateX(0); } }
+/* In RTL (/ar) the drawer docks on the left (inset-inline-end), so slide it in
+ * from the left instead of the right for a direction-correct animation. */
+.mkt-drawer[dir="rtl"] { animation-name: mkt-drawer-in-rtl; }
+@keyframes mkt-drawer-in-rtl { from { opacity: 0; transform: translateX(-10%); } to { opacity: 1; transform: translateX(0); } }
+/* Exit animation. MarketingNav sets data-closing on both layers, which swaps them
+ * onto DIFFERENT keyframe names — that is the load-bearing part. The close path
+ * used to set `animation-direction: reverse` inline on the already-finished
+ * mkt-drawer-in animation instead; changing anything but animation-name does not
+ * restart a finished (fill-mode:none) animation, so nothing played, no second
+ * animationend arrived, and the component's animationend-only teardown never ran:
+ * the menu could not be closed on ANY viewport ≤1024px and the page stayed
+ * scroll-locked. `forwards` holds the faded-out frame for the tick between
+ * animationend and React unmounting the portal. Keep these .2s durations in sync
+ * with the fallback timer in MarketingNav.requestClose(). */
+@keyframes mkt-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes mkt-drawer-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(10%); } }
+@keyframes mkt-drawer-out-rtl { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-10%); } }
+.mkt-drawer-backdrop[data-closing] { animation: mkt-fade-out .2s ease forwards; }
+.mkt-drawer[data-closing] { animation: mkt-drawer-out .2s ease forwards; }
+/* One attribute more specific than the rule above, so the RTL exit wins no matter
+ * how these rules are ordered. */
+.mkt-drawer[dir="rtl"][data-closing] { animation-name: mkt-drawer-out-rtl; }
+.mkt-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.mkt-drawer-links { display: flex; flex-direction: column; gap: 2px; }
+.mkt-drawer-link {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px;
+  border-radius: 10px; font-size: 16px; color: var(--ink-2);
+  background: transparent; border: 0; text-align: start; width: 100%; cursor: pointer;
+  transition: color .15s ease, background-color .15s ease;
+}
+.mkt-drawer-link:hover { color: var(--ink); background: var(--panel); }
+.mkt-drawer-theme { color: var(--ink); }
+.mkt-drawer-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; }
+.mkt-drawer-foot .mkt-btn { width: 100%; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.mkt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 11px 20px; border-radius: 11px;
+  font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--border-strong); background: var(--panel); color: var(--ink);
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.mkt-btn:hover { border-color: var(--cyan-line); transform: translateY(-1px); }
+/* DES-5: tactile press. */
+.mkt-btn:active { transform: translateY(0) scale(.98); }
+/* WOW-1 — unified with the app .btn-primary: the shared 3-stop --grad-brand
+   ramp (was a bespoke 2-stop cyan→purple sweep, missing the #9a86fb midpoint),
+   snapped radius to the 12 grid, and the same brand-hued cast + inset highlight
+   so the marketing and in-app primaries read as one component. */
+.mkt-btn-primary {
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--grad-brand);
+  color: var(--on-accent);
+  box-shadow: 0 8px 22px -10px var(--cyan), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.mkt-btn-primary:hover { filter: brightness(1.06); border-color: transparent; box-shadow: 0 10px 26px -10px var(--cyan), inset 0 1px 0 rgba(255, 255, 255, .28); }
+/* reconcile press direction with app .btn-primary — settles DOWN, not up. */
+.mkt-btn-primary:active { transform: translateY(1px) scale(.98); }
+/* ELT-26: .mkt-btn-ghost is the lowest-emphasis, minimal action — no fill, no
+   border, muted ink; it reads as a quiet text link with a button hit-area. It is
+   now the ONLY non-primary variant (.mkt-btn-secondary was retired — see below). */
+.mkt-btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.mkt-btn-ghost:hover { background: var(--panel); border-color: transparent; color: var(--ink); }
+.mkt-btn-sm { min-height: 38px; padding: 8px 14px; font-size: 14px; border-radius: 9px; }
+
+/* ── Page container + sections ───────────────────────────────────────────── */
+.mkt-main { flex: 1; }
+.mkt-wrap { width: 100%; max-width: var(--content-wide); margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); box-sizing: border-box; }
+/* DES-2: fluid section rhythm — a single clamp replaces the 72px + abrupt
+   860/640/500/480 breakpoint cliffs (those overrides are removed below). --sm
+   / --lg variants shift the same curve without new magic numbers. */
+.mkt-section { padding: clamp(40px, 8vw, 80px) 0; }
+.mkt-section--sm { padding: clamp(28px, 5vw, 52px) 0; }
+.mkt-section--lg { padding: clamp(56px, 11vw, 120px) 0; }
+.mkt-section--tight { padding: clamp(24px, 4vw, 40px) 0; }
+/* DES-2: vertical stack spacing utilities on the --space-* scale. */
+.mkt-stack-sm { display: flex; flex-direction: column; gap: var(--space-3); }
+.mkt-stack-md { display: flex; flex-direction: column; gap: var(--space-5); }
+.mkt-stack-lg { display: flex; flex-direction: column; gap: var(--space-7); }
+.mkt-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  text-transform: none; color: var(--cyan);
+  padding: 5px 12px 5px 11px; border-radius: 999px; line-height: 1.2;
+  border: 1px solid var(--cyan-line);
+  background: linear-gradient(180deg, var(--cyan-soft), color-mix(in srgb, var(--purple-soft) 40%, transparent));
+}
+.mkt-eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--cyan) 60%, transparent);
+}
+/* DES-3: gradient discipline. The glowing .mkt-eyebrow pill is reserved for the
+   hero + one conversion moment; routine section labels use this plain kicker —
+   uppercase, muted, no pill, no dot, no gradient — so the accent stays scarce. */
+.mkt-kicker {
+  display: inline-block; font-family: var(--sans);
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.4;
+  text-transform: uppercase; color: var(--muted-2); margin: 0 0 10px;
+}
+/* DES-1: serif display headings — the #1 premium signal. Instrument Serif at a
+   book weight with a whisper of negative tracking; the serif sets wider than
+   the old sans so the h1 clamp is retuned down a touch. Body/eyebrow/h3 keep
+   the sans (see below). */
+/* ELT-3: Instrument Serif / Amiri ship only 400 + 700 — a 500 request faux-bolds
+   (synthetic weight), muddying the display type. Set the true book weight (400)
+   and disable synthesis so the browser never fakes a weight; heft is recovered
+   via the existing large size + tight tracking, not a synthetic stroke. */
+.mkt-h1 { font-family: var(--serif); font-weight: 400; font-synthesis: none; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.05; letter-spacing: -0.01em; margin: 18px 0 0; max-width: 18ch; }
+.mkt-h2 { font-family: var(--serif); font-weight: 400; font-synthesis: none; font-size: clamp(26px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 12px; }
+/* ── Arabic (RTL) typography ───────────────────────────────────────────────────
+ * SCOPING RULE — every rule below is keyed to `.mkt[dir="rtl"]`, the wrapper the
+ * Arabic layout renders (ar/layout.tsx: <div class="mkt" dir="rtl" lang="ar">),
+ * NOT to a bare ancestor `[dir="rtl"]`. app/layout.tsx's pre-paint script stamps
+ * dir="rtl" on <html> whenever the saved locale is "ar" on ANY path, and never
+ * forces it back to ltr, so a descendant selector also matched the ENGLISH pages
+ * (which set dir="ltr" on their own .mkt wrapper — one tap away via the AR nav's
+ * /pricing, /features/*, /download links). Measured on an EN page under
+ * html[dir=rtl]: h1 went Amiri at 54.6px/71px leading, .mkt-kicker lost its
+ * uppercase + tracking, and the card "→" was mirrored to point backwards. The
+ * portaled drawer carries its own dir attribute instead (see .mkt-drawer[dir]).
+ * Arabic display: the Amiri serif needs neutral tracking (letter-spacing breaks
+ * Arabic joins), ~112% optical size compensation (Amiri's loop/tooth height
+ * sits well below Instrument Serif's x-height, so equal px reads smaller), and
+ * more leading to clear its tall ascenders + shadda/fatha diacritic stacks.
+ * The 18ch Latin measure is re-tuned (Amiri's '0' is narrow). */
+.mkt[dir="rtl"] .mkt-h1 {
+  font-family: var(--ar-serif); font-weight: 400; letter-spacing: 0;
+  font-size: clamp(42px, 7vw, 72px); line-height: 1.3; max-width: 24ch;
+}
+.mkt[dir="rtl"] .mkt-h2 {
+  font-family: var(--ar-serif); font-weight: 400; letter-spacing: 0;
+  font-size: clamp(29px, 5.5vw, 50px); line-height: 1.3;
+}
+/* ELT-12: Arabic prose pass. Arabic needs more leading than Latin to clear its
+   ascenders/diacritics, letter-spacing breaks the joins, and shaping wants the
+   ligature/kern features on. Applied to the marketing prose surfaces on /ar. */
+.mkt[dir="rtl"] .mkt-lede,
+.mkt[dir="rtl"] .mkt-sub,
+.mkt[dir="rtl"] .mkt-card p,
+.mkt[dir="rtl"] .mkt-legal p,
+.mkt[dir="rtl"] .mkt-legal li,
+.mkt[dir="rtl"] .mkt-faq-item > div { line-height: 1.85; }
+/* Three selectors, all needed: the RTL wrapper itself; a nested RTL island
+   inside an otherwise-LTR marketing page (e.g. the EN footer's Arabic column
+   heading); and the mobile drawer, which is PORTALED to document.body — so it
+   is not a `.mkt` descendant and carries its own dir attribute. The drawer
+   matched the original unscoped `[dir="rtl"]` directly and would silently lose
+   Arabic letter-spacing/joins without the third selector. */
+.mkt[dir="rtl"],
+.mkt [dir="rtl"],
+.mkt-drawer[dir="rtl"] { letter-spacing: 0; font-feature-settings: "liga" 1, "calt" 1, "kern" 1; }
+.mkt[dir="rtl"] .mkt-facts dt { letter-spacing: 0; text-transform: none; font-weight: 700; }
+/* Tracked label classes set their own letter-spacing, which beats the inherited
+   0 above — positive tracking breaks Arabic letter joins, so every tracked
+   label gets an explicit RTL reset (tokens.css documents the same rule for
+   chat prose). text-transform:none is a no-op for Arabic but stops mixed
+   Latin tokens (e.g. "Spaces") from shouting. */
+.mkt[dir="rtl"] .mkt-kicker,
+.mkt[dir="rtl"] .mkt-foot-col h2,
+.mkt[dir="rtl"] .mkt-eyebrow,
+.mkt[dir="rtl"] .mkt-plan-divider,
+.mkt[dir="rtl"] .mkt-spec-strip dt { letter-spacing: 0; text-transform: none; font-weight: 700; }
+/* The sans-set heading/label classes below hard-set font-family:var(--sans)
+   (Latin-only Geist) with no RTL override, so Arabic /ar headings, eyebrows and
+   footer titles fall to the OS font while body prose uses IBM Plex Arabic. Route
+   them to the Arabic sans so display type matches the prose. */
+.mkt[dir="rtl"] .mkt-h3,
+.mkt[dir="rtl"] .mkt-eyebrow,
+.mkt[dir="rtl"] .mkt-kicker,
+.mkt[dir="rtl"] .mkt-row-title,
+.mkt[dir="rtl"] .mkt-foot-col h2 { font-family: var(--ar-sans); }
+/* Same trap for the FIGURE classes, which were missed by both lists above: they
+   hard-set the Latin-only var(--sans) plus -0.02/-0.03em display tracking, so the
+   Arabic "عربي/EN" stat fell back to the OS UI font with -0.9px crowding its
+   cursive joins, right beside correctly-set Arabic labels. Kept out of the label
+   rule above because that rule also forces font-weight:700 and these are 800 by
+   design. (.mkt-stat-n is the live case; the pricing/spec figures are covered for
+   when an Arabic page renders them.) */
+.mkt[dir="rtl"] .mkt-stat-n,
+.mkt[dir="rtl"] .mkt-price,
+.mkt[dir="rtl"] .mkt-plan-name,
+.mkt[dir="rtl"] .mkt-spec-n { font-family: var(--ar-sans); letter-spacing: 0; }
+.mkt[dir="rtl"] .mkt-legal { max-width: 700px; line-height: 1.85; }
+/* Latin restoration for the ENGLISH marketing pages. Scoping the rules above is
+   only half the fix: tokens.css (not owned here) still matches through <html> with
+   `[dir="rtl"] body { font-family: var(--ar-sans) }` and `[dir="rtl"] h1 {
+   font-family: var(--ar-serif) }`, and the latter outranks `.mkt-h1`. Re-assert the
+   Latin faces on the wrapper that declares itself LTR so an English page can never
+   render in Arabic type. */
+.mkt[dir="ltr"] { font-family: var(--sans); }
+.mkt[dir="ltr"] .mkt-h1,
+.mkt[dir="ltr"] .mkt-h2 { font-family: var(--serif); }
+/* The RTL mirror is equally load-bearing, and for a subtler reason: the Arabic
+   body face otherwise arrives ONLY from tokens.css's `[dir="rtl"] body`, which
+   needs <html dir="rtl"> — and that is set by the pre-paint script in
+   app/layout.tsx, which runs on full document load but NOT on a client-side
+   route change. So a SPA navigation from an EN page to /ar/* left html at "ltr"
+   and rendered the whole Arabic page in the Latin face. Asserting the Arabic
+   faces on the wrapper (which always carries its own dir) makes it correct
+   regardless of how the user arrived. */
+.mkt[dir="rtl"] { font-family: var(--ar-sans); }
+.mkt[dir="rtl"] .mkt-h1,
+.mkt[dir="rtl"] .mkt-h2 { font-family: var(--ar-serif); }
+.mkt-h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; color: var(--ink); }
+/* The missing scale step between h3 (18px) and h2 (26-44px) — for feature-row
+   headings, replacing the per-page inline fontSize clamps. Two spellings:
+   .mkt-h3--lg modifies an .mkt-h3; .mkt-row-title is the standalone slot. */
+.mkt-h3--lg { font-size: clamp(20px, 2.6vw, 26px); letter-spacing: -0.015em; }
+.mkt-row-title {
+  font-family: var(--sans); font-size: clamp(20px, 3vw, 26px); font-weight: 700;
+  letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 6px; color: var(--ink);
+}
+/* Orphan control: balance multi-line display headings, avoid stranded last
+   words in prose. Progressive — engines without support ignore both. */
+.mkt-h1, .mkt-h2, .mkt-card h3 { text-wrap: balance; }
+.mkt-lede, .mkt-sub, .mkt-plan-anchor { text-wrap: pretty; }
+.mkt-lede { font-size: clamp(16px, 2.4vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 60ch; margin: 18px 0 0; }
+.mkt-sub { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 64ch; margin: 10px 0 0; }
+/* Inline links in .mkt-sub get a comfortable touch target without disrupting flow. */
+.mkt-sub a { display: inline-flex; align-items: center; min-height: 32px; padding-block: 4px; }
+/* Inline PROSE links — .mkt a strips all affordance, so restore a visible,
+   underlined treatment on the prose surfaces only (never cards-as-links,
+   buttons or nav): subs/ledes, trust lines, card body copy, FAQ answers,
+   CTA-band paragraphs, facts values and plan anchor notes. */
+.mkt-sub a, .mkt-lede a, .mkt-trust a, .mkt-card p a,
+.mkt-faq-item > div a, .mkt-cta-band p a, .mkt-facts dd a, .mkt-plan-anchor a {
+  color: var(--cyan); text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s ease;
+}
+.mkt-sub a:hover, .mkt-lede a:hover, .mkt-trust a:hover, .mkt-card p a:hover,
+.mkt-faq-item > div a:hover, .mkt-cta-band p a:hover, .mkt-facts dd a:hover, .mkt-plan-anchor a:hover {
+  text-decoration-color: var(--cyan);
+}
+.mkt-center { text-align: center; }
+.mkt-center .mkt-h1, .mkt-center .mkt-lede, .mkt-center .mkt-sub { margin-inline: auto; }
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.mkt-hero { padding: clamp(56px, 9vw, 110px) 0 clamp(40px, 6vw, 72px); }
+.mkt-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.mkt-center .mkt-cta-row { justify-content: center; }
+/* `mkt-center` set on the CTA row itself (not just an ancestor) — center its
+   buttons too. The descendant rule above only matches when an ANCESTOR carries
+   `.mkt-center`; about/pricing put the class on the flex row directly. */
+.mkt-cta-row.mkt-center { justify-content: center; }
+.mkt-trust { margin-top: 22px; font-size: 13px; color: var(--muted-2); }
+
+/* ── Card grid ───────────────────────────────────────────────────────────── */
+.mkt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.mkt-grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+/* auto-FILL variant: unlike the base auto-fit, empty tracks are preserved rather
+   than collapsed, so an under-filled group (e.g. the /models Image/Video type
+   groups with a single card, or a filtered result below the column count) keeps
+   its ~1/3 column width and stays left-aligned instead of stretching full-width.
+   A full row (e.g. the 9-item Text group) is identical to auto-fit. Consumers add
+   `.mkt-grid--fill` alongside `.mkt-grid` (ModelsDirectory.tsx). */
+.mkt-grid--fill { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.mkt-card {
+  position: relative; background: var(--panel-solid); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column; gap: 4px;
+  /* Per-card accent hook (DES-6): pages may set --card-accent to a feature hue;
+     it defaults to the brand cyan and tints the icon tile. */
+  --card-accent: var(--cyan);
+  transition: transform .22s cubic-bezier(.16,1,.3,1), border-color .22s cubic-bezier(.16,1,.3,1), box-shadow .22s cubic-bezier(.16,1,.3,1);
+}
+/* DES-3/DES-6: restrained hover — a clean lift + border-color shift, no
+   gradient ring. The full masked gradient ring is reserved for
+   the pricing cards (see .mkt-plan). */
+.mkt-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+.mkt-card-ic { width: 44px; height: 44px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--card-accent) 34%, transparent); }
+.mkt-card-ic svg { width: 22px; height: 22px; display: block; }
+.mkt-card p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
+/* DES-21: clamp title/body lines + reserve min-height so cards in a row share
+   an aligned silhouette regardless of copy length. Desktop/tablet only — the
+   ≤480px block releases the clamp, because a one-column phone grid has nothing
+   to align to and the clamp was truncating the copy (see there). */
+.mkt-card h3 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 2.6em;
+}
+.mkt-card p {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 4.65em;
+}
+/* About "What we believe" cards carry long-form conviction copy that the shared
+   3-line silhouette clamp truncates. Exempt just those cards (the grid must carry
+   `mkt-beliefs` — about/page.tsx) so product/company nav cards keep the clamp. */
+.mkt-beliefs .mkt-card h3,
+.mkt-beliefs .mkt-card p {
+  -webkit-line-clamp: unset; min-height: 0; overflow: visible;
+}
+
+/* DES-6: card variants.
+ *  --feature  roomy hero-grid card (28px pad, 52px icon tile)
+ *  --tile     compact dense-grid card
+ *  --link     no icon; a trailing → is pushed to the inline-end edge */
+.mkt-card--feature { padding: 28px; }
+.mkt-card--feature .mkt-card-ic { width: 52px; height: 52px; border-radius: 13px; }
+.mkt-card--feature .mkt-card-ic svg { width: 26px; height: 26px; }
+.mkt-card--tile { padding: 16px; border-radius: 13px; }
+.mkt-card--tile .mkt-card-ic { width: 36px; height: 36px; border-radius: 9px; margin-bottom: 8px; }
+.mkt-card--tile .mkt-card-ic svg { width: 18px; height: 18px; }
+/* No line-clamp reservation on compact tiles (short copy). */
+.mkt-card--tile h3, .mkt-card--tile p { min-height: 0; }
+.mkt-card--link { flex-direction: row; align-items: center; gap: 12px; }
+.mkt-card--link h3, .mkt-card--link p { min-height: 0; -webkit-line-clamp: unset; }
+.mkt-card--link .mkt-card-arrow { margin-inline-start: auto; color: var(--card-accent); flex-shrink: 0; transition: transform .22s cubic-bezier(.16,1,.3,1); }
+.mkt-card--link:hover .mkt-card-arrow { transform: translateX(3px); }
+/* RTL: the trailing arrow points/moves the other way. Scoped to the Arabic .mkt
+   wrapper — as an ancestor selector it also mirrored the arrow on the ENGLISH
+   cards whenever <html> was left dir="rtl" (see the RTL typography block). */
+.mkt[dir="rtl"] .mkt-card--link .mkt-card-arrow { transform: scaleX(-1); }
+.mkt[dir="rtl"] .mkt-card--link:hover .mkt-card-arrow { transform: scaleX(-1) translateX(3px); }
+
+/* ── Alternating feature rows ────────────────────────────────────────────── */
+/* DES-2: widen the gap BETWEEN feature rows (breathing room) while the gap
+   WITHIN a row (media ↔ text) stays a tighter 40px, so paired content reads as
+   one unit. */
+.mkt-rows { display: flex; flex-direction: column; gap: clamp(64px, 10vw, 112px); }
+.mkt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+/* Grid children can shrink below their content size so a long word/list item
+ * in the text column can't push the track past the viewport. */
+.mkt-row > * { min-width: 0; }
+.mkt-rows > .mkt-row:nth-child(even) .mkt-row-media { order: -1; }
+.mkt-row-media {
+  position: relative; isolation: isolate;
+  border: 1px solid var(--border); border-radius: 18px;
+  min-height: 240px; padding: 24px; display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2); overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--cyan-soft), transparent 55%),
+    radial-gradient(120% 90% at 100% 100%, var(--purple-soft), transparent 55%),
+    var(--panel-solid);
+}
+/* Subtle grid texture + inner highlight so the panel reads as a polished
+ * surface even before a mockup is dropped in. */
+.mkt-row-media::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask: radial-gradient(120% 100% at 50% 0%, #000, transparent 75%);
+  mask: radial-gradient(120% 100% at 50% 0%, #000, transparent 75%);
+}
+.mkt-row-media::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  box-shadow: var(--edge-hi),
+              inset 0 0 0 1px color-mix(in srgb, var(--cyan) 8%, transparent);
+}
+.mkt-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mkt-list li { position: relative; padding-inline-start: 26px; color: var(--ink-2); line-height: 1.5; }
+.mkt-list li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; color: var(--cyan); font-weight: 700; }
+
+/* ── Stats band ──────────────────────────────────────────────────────────── */
+.mkt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 16px; }
+/* DES-17: frame each stat in a light container so the numbers read as measured
+   figures, not loose text floating on the page. */
+.mkt-stat { text-align: center; padding: 20px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+/* DES-3: flat solid accent — the gradient number is dropped so the accent stays
+   reserved for the hero glow + primary button. */
+.mkt-stat-n {
+  font-family: var(--sans); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(30px, 5vw, 48px); line-height: 1; color: var(--cyan);
+  /* ELT-4: lock glyph widths so counting/animated figures don't jitter. */
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+}
+.mkt-stat-l { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* ── Pricing ─────────────────────────────────────────────────────────────── */
+/* ELT-24: the legacy 4-tier `.mkt-pricing` grid + its purple-weighted
+   `.mkt-plan--featured` were removed — the `.mkt-plan-grid` block below
+   supersedes them (grep confirms `.mkt-pricing` had no consumer). `.mkt-plan`
+   and its parts stay: they're shared by the 3-tier grid. */
+.mkt-plan { position: relative; background: var(--panel-solid); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 6px; height: 100%; min-width: 0; transition: transform .18s ease, box-shadow .18s ease; }
+/* Hover KEEPS the brand glow and layers a lift on top — it must not replace it.
+   `box-shadow: var(--shadow)` alone here used to win over the cyan glow set on
+   `.mkt-plan` further down (this selector is (0,2,0) vs that rule's (0,1,0)), so
+   hovering a pricing card cancelled the exact treatment the card is styled for. */
+.mkt-plan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--cyan) 30%, transparent), var(--shadow);
+}
+.mkt-plan-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+/* `.mkt-plan-badge` was removed with the "Most popular" badge — the pricing cards
+   are now styled identically and nothing ranks them. Its RTL companion rule was
+   dropped too. Re-add both if a plan badge is ever reintroduced. */
+/* ELT-4: tabular figures + a 3ch floor so prices stay aligned across the plan
+   row. */
+.mkt-price { font-family: var(--sans); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(32px, 8vw, 44px); line-height: 1; margin: 12px 0 2px; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; min-width: 3ch; }
+.mkt-price small { font-family: var(--sans); font-size: 14px; color: var(--muted); font-weight: 500; }
+.mkt-plan .mkt-btn { width: 100%; margin: 16px 0 4px; }
+.mkt-plan-features { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.mkt-plan-features li { position: relative; padding-inline-start: 24px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.mkt-plan-features li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--green); font-weight: 700; }
+/* "Everything in X, plus:" is a divider label, not a checked feature — render
+   it as an unchecked small-caps break (Stripe/Linear idiom). */
+.mkt-plan-features li.mkt-plan-divider {
+  padding-inline-start: 0; margin-block-start: 6px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted-2);
+}
+.mkt-plan-features li.mkt-plan-divider::before { content: none; }
+
+/* ── FAQ (native details/summary) ────────────────────────────────────────── */
+.mkt-faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.mkt-faq-item { background: var(--panel-solid); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .15s ease; }
+.mkt-faq-item:hover { border-color: var(--cyan-line); }
+.mkt-faq-item[open] { border-color: var(--cyan-line); }
+.mkt-faq-item > summary { list-style: none; cursor: pointer; padding: 18px 20px; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; min-width: 0; }
+.mkt-faq-item > summary::-webkit-details-marker { display: none; }
+/* ELT-25: one persistent "+" that rotates 45° into an "×" on open (a smooth
+   transform, not a glyph swap). */
+.mkt-faq-item > summary::after {
+  content: "+"; color: var(--cyan); font-size: 22px; line-height: 1; flex-shrink: 0;
+  transition: transform .28s cubic-bezier(.16,1,.3,1), color .15s ease;
+}
+.mkt-faq-item[open] > summary::after { transform: rotate(45deg); }
+/* ELT-25: animate the answer panel open via a 0fr→1fr grid row so the height
+   eases instead of snapping. The inner wrapper needs min-height:0 + overflow
+   hidden for the collapse to clip cleanly. */
+.mkt-faq-item > div {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .28s cubic-bezier(.16,1,.3,1);
+}
+.mkt-faq-item[open] > div { grid-template-rows: 1fr; }
+.mkt-faq-item > div > * { min-height: 0; overflow: hidden; }
+.mkt-faq-item > div { padding: 0 20px; color: var(--muted); line-height: 1.6; font-size: 15px; }
+.mkt-faq-item[open] > div { padding-bottom: 18px; }
+
+/* ── Measure presets (DES-21) ─────────────────────────────────────────────
+ * Reusable line-length caps so any prose block lands in the comfortable
+ * 60–75ch reading band. .mkt-prose for body copy, .mkt-prose-lg for lede-scale
+ * intros. Centre by default; consumers can override margin-inline. */
+.mkt-prose { max-width: 68ch; }
+.mkt-prose-lg { max-width: 46ch; }
+.mkt-center .mkt-prose, .mkt-center .mkt-prose-lg { margin-inline: auto; }
+
+/* Editorial pull-quote — the brand display serif at true 400 (never Georgia /
+   synthetic 500; see ELT-3), with an accent rule on the inline-start edge. */
+.mkt-quote {
+  margin: 0; font-family: var(--serif); font-weight: 400; font-synthesis: none;
+  font-size: clamp(24px, 4vw, 40px); line-height: 1.25; letter-spacing: -0.01em;
+  color: var(--ink);
+  border-inline-start: 3px solid var(--cyan);
+  padding-inline-start: clamp(20px, 4vw, 40px);
+  max-width: 24ch; text-wrap: balance;
+}
+.mkt[dir="rtl"] .mkt-quote { font-family: var(--ar-serif); letter-spacing: 0; line-height: 1.4; }
+
+/* ── Long-form legal / prose (privacy, terms) ────────────────────────────── */
+.mkt-legal { max-width: 760px; margin: 0 auto; color: var(--ink-2); }
+.mkt-legal > *:first-child { margin-top: 0; }
+.mkt-legal .mkt-h2 { font-size: clamp(22px, 3.4vw, 30px); margin: 44px 0 14px; scroll-margin-top: 84px; }
+.mkt-legal .mkt-h3 { font-size: 18px; margin: 26px 0 8px; }
+.mkt-legal p { font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0 0 14px; }
+.mkt-legal ul { margin: 0 0 16px; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+.mkt-legal li { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.mkt-legal li::marker { color: var(--cyan); }
+.mkt-legal a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; transition: filter .15s ease; }
+.mkt-legal a:hover { filter: brightness(1.1); }
+.mkt-legal strong { color: var(--ink-2); font-weight: 650; }
+
+/* ── CTA band ────────────────────────────────────────────────────────────── */
+/* ELT-14: the closing CTA reads as a "moment" — it reuses the pricing-card
+   idiom (a masked gradient-border ring via padding-box/border-box) plus a soft
+   radial brand glow behind the copy, so the page lands on an accent instead of a
+   flat panel. isolation + a -1 z-index layer keep the glow behind content. */
+.mkt-cta-band {
+  position: relative; isolation: isolate; text-align: center;
+  border: 1px solid transparent; border-radius: 22px;
+  background:
+    linear-gradient(var(--panel-solid), var(--panel-solid)) padding-box,
+    linear-gradient(135deg, var(--cyan), var(--purple)) border-box;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--purple) 20%, transparent);
+  /* env() has no inline-* variants; physical left/right insets are symmetric so
+     no [dir=rtl] swap is needed. The ≤640/≤480 overrides below still apply. */
+  padding-block: clamp(36px, 6vw, 64px);
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
+}
+.mkt-cta-band::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at 50% -10%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 60%),
+    radial-gradient(90% 120% at 90% 110%, color-mix(in srgb, var(--purple) 14%, transparent), transparent 55%);
+}
+.mkt-cta-band .mkt-cta-row { justify-content: center; }
+/* Slim closing-CTA variant for secondary pages (h2 + one button, no ring) so
+   the full gradient band stays reserved for the conversion pages. */
+.mkt-cta-simple { text-align: center; padding: clamp(28px, 5vw, 48px) 0; }
+.mkt-cta-simple .mkt-cta-row { justify-content: center; }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+/* DES-16: the footer grounds the page — a subtle raised surface, a 2px gradient
+   top rule (the reserved brand gradient as a closing flourish), a larger brand,
+   roomier columns, and a divider above the legal line. */
+.mkt-footer {
+  position: relative; margin-top: 24px;
+  padding: clamp(40px, 6vw, 56px) 0 calc(40px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-solid) 55%, transparent), transparent 60%);
+}
+.mkt-footer::before {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  opacity: .8;
+}
+/* env() has no inline-* variants; use physical left/right + [dir=rtl] swap. */
+.mkt-footer-inner { width: 100%; max-width: var(--content-wide); margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start; justify-content: flex-start; box-sizing: border-box; }
+/* A slightly larger footer brand than the inline text links. */
+.mkt-footer .mkt-brand { font-size: 19px; }
+.mkt-foot-col { display: flex; flex-direction: column; gap: 13px; }
+/* Brand/description column caps its width on wide viewports; the ≤480px
+   reset below (.mkt-foot-col{max-width:100%}) can override this because both
+   selectors have equal specificity and the reset wins by later source order —
+   which an inline style could not allow. */
+.mkt-foot-col--brand { max-width: 280px; }
+.mkt-foot-col h2 { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); margin: 0 0 4px; font-family: var(--sans); }
+.mkt-foot-col a { font-size: 14px; color: var(--ink-2); transition: color .15s ease; }
+.mkt-foot-col a:hover { color: var(--cyan); }
+/* Divider above the legal line separates it from the link columns. */
+.mkt-foot-legal { width: 100%; max-width: var(--content-wide); margin: 28px auto 0; padding-block-start: 20px; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); border-top: 1px solid var(--border); font-size: 13px; color: var(--muted-2); box-sizing: border-box; }
+/* Mirror the physical safe-area padding for RTL (/ar) so the notch inset lands
+   on the correct edge; the 18px floor is symmetric either way. */
+.mkt[dir="rtl"] .mkt-footer-inner,
+.mkt[dir="rtl"] .mkt-foot-legal {
+  padding-left: max(18px, env(safe-area-inset-right));
+  padding-right: max(18px, env(safe-area-inset-left));
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+/* ELT-24: the max-width:1000px / 560px .mkt-pricing grid overrides were removed
+   with the orphaned 4-tier block; the live 3-tier .mkt-plan-grid has its own
+   responsive rules further below. */
+@media (max-width: 860px) {
+  .mkt-row { grid-template-columns: 1fr; gap: 22px; }
+  .mkt-rows > .mkt-row:nth-child(even) .mkt-row-media { order: 0; }
+  /* DES-2: .mkt-section now uses a single fluid clamp — the abrupt per-breakpoint
+     padding cliffs (48/40/32/28) were removed here and in the 640/500/480 blocks. */
+}
+/* Tablet / narrow-desktop: the full inline nav (brand + 7 links + Log in +
+   Start free + controls) runs out of room well before 640px — worst in RTL/AR
+   where the labels are wider — crushing the links onto two lines. Collapse the
+   desktop links + Log in + Start-free into the existing hamburger drawer from
+   1024px down; only theme/lang/burger stay in the bar. Desktop >=1280px is
+   untouched. (The <=640px block below still layers on its touch-target tweaks.) */
+@media (max-width: 1024px) {
+  .mkt-nav-links--desktop { display: none !important; }
+  .mkt-nav-burger { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  /* The desktop-links/burger swap is NOT repeated here: every ≤640px viewport is
+   * also ≤1024px, so the block above has already applied it. This block only
+   * layers on the phone-specific touch-target + spacing tweaks. */
+  /* Theme + language toggles stay in the bar; trim the language pill so the
+   * brand + 3 controls fit on narrow phones. */
+  .mkt-nav-cta { gap: 6px; }
+  .mkt-lang-btn { padding: 8px 9px; font-size: 13px; }
+  /* Touch targets: bump the primary mobile controls (theme toggle, hamburger,
+   * small buttons) to ≥44px and loosen nav-link spacing for reliable tapping. */
+  .mkt-icon-btn { width: 44px; height: 44px; }
+  .mkt-btn-sm { min-height: 44px; }
+  .mkt-nav-links { gap: 8px; }
+  /* Let the brand shrink + clip instead of pushing the bar wider than the
+   * viewport when brand text + controls are tight on small phones. */
+  .mkt-nav-inner { gap: 8px; }
+  .mkt-brand { min-width: 0; overflow: hidden; }
+  .mkt-brand img { flex-shrink: 0; }
+  .mkt-cta-row .mkt-btn { width: 100%; }
+  .mkt-cta-row { flex-direction: column; }
+  .mkt-center .mkt-cta-row { align-items: stretch; }
+  /* CTA band: tighter horizontal padding so buttons/text aren't cramped. */
+  .mkt-cta-band { padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 28px); }
+  /* Footer columns stack vertically on phones. */
+  .mkt-footer-inner { flex-direction: column; gap: 16px; }
+  /* Legal prose: tighten heading spacing + list indent on mobile. */
+  .mkt-legal .mkt-h2 { margin: 28px 0 12px; }
+  .mkt-legal ul { padding-inline-start: 14px; }
+  /* Lift small caption/label copy to the 14px readable floor on phones only. */
+  .mkt-trust { font-size: 14px; }
+  .mkt-stat-l { font-size: 14px; }
+  .mkt-plan-anchor { font-size: 14px; }
+  /* Extend the .mkt-sub inline-link tap affordance to the other prose-link
+     surfaces (trust lines, card body copy, ledes) on phones. */
+  .mkt-lede a, .mkt-card p a, .mkt-trust a {
+    display: inline-flex; align-items: center; min-height: 32px; padding-block: 4px;
+  }
+  /* Let the mock titlebar wrap so a long model-name chip drops to its own line
+     instead of being clipped by the panel's overflow:hidden on notched phones. */
+  .mkt-mock-bar { flex-wrap: wrap; }
+}
+@media (max-width: 500px) {
+  /* Allow 2-up grids to persist a bit longer with tighter cells + gap. */
+  .mkt-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  .mkt-grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+}
+/* Contain horizontal overflow across the tablet / large-Android band too — `clip`
+   (not `hidden`) keeps the sticky nav working. The ≤480px block repeats this. */
+@media (max-width: 900px) { .mkt { overflow-x: clip; } }
+/* Tablet portrait / large phones: the 4-item stats band's auto-fit track count
+   drops to 3 across ~518-700px, stranding the 4th stat alone in a ragged 3+1
+   row. Force a clean 2+2 here. Must precede the ≤480px `1fr` rule below so the
+   phone single-column override still wins (equal specificity, later source). */
+@media (max-width: 700px) {
+  .mkt-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  /* Phone safety net: contain any residual horizontal overflow without
+   * breaking the sticky nav. `clip` (unlike `hidden`) does not create a
+   * scroll container, so position: sticky keeps working. No-op on engines
+   * that lack `overflow: clip`, where the per-element guards already apply. */
+  .mkt { overflow-x: clip; }
+  /* Single-column grids on phones. */
+  .mkt-grid--3 { grid-template-columns: 1fr; }
+  .mkt-stats { grid-template-columns: 1fr; }
+  /* Release the DES-21 silhouette clamp on phones. It exists only to align cards
+     across a multi-column desktop row; down here the grid is one (or at most two
+     ~200px) columns, where the 3-line clamp simply ate 40-50% of the body copy
+     mid-sentence (measured /product at 320px: 67px of 135px shown) and the row
+     height still equalises via grid stretch. .mkt-beliefs above stays exempt
+     everywhere. */
+  .mkt-card h3, .mkt-card p { -webkit-line-clamp: unset; min-height: 0; overflow: visible; }
+  /* Feature rows: tighter media box + gap on narrow phones. */
+  .mkt-row-media { min-height: 160px; }
+  .mkt-row { gap: 16px; }
+  /* Hero heading wraps freely instead of being constrained. */
+  .mkt-h1 { max-width: 100%; }
+  /* CTA band: tighten horizontal padding further on phones. */
+  .mkt-cta-band { padding: clamp(32px, 5vw, 64px) 18px; }
+  /* Footer columns full-width when stacked. */
+  .mkt-foot-col { max-width: 100%; }
+  /* Trim nav controls so brand + controls fit. */
+  .mkt-nav-cta { gap: 4px; }
+  .mkt-lang-btn { padding: 8px 7px; font-size: 12px; }
+}
+@media (max-width: 430px) {
+  /* Feature rows: reduce media placeholder padding on ultra-narrow phones. */
+  .mkt-row-media { padding: 18px; }
+}
+@media (max-width: 360px) {
+  /* Reduce card interior padding to reclaim content width. */
+  .mkt-card { padding: 16px; }
+}
+
+/* Defensive long-token / overflow guards for dynamic catalog data (model
+ * names, makers, slugs, plan labels) rendered in eyebrow pills + cards. The
+ * global text guard covers p/li/h1-3/summary/a but not the inline-block pills;
+ * these are additive and only affect overflow of long unbreakable strings on
+ * narrow phones — no desktop change. */
+.mkt-eyebrow { overflow-wrap: anywhere; max-width: 100%; }
+.mkt-card { min-width: 0; }
+
+/* ── Feature mockups (reusable inside .mkt-row-media) ─────────────────────────
+ * Small, composable primitives so page agents can build a tasteful faux-UI of
+ * each feature on the premium gradient panel — never leave it empty.
+ *
+ * Helper vocabulary (all RTL-safe, logical props):
+ *   .mkt-mock         a floating "app window" card to sit on the panel
+ *   .mkt-mock-bar     a faux titlebar row (use .mkt-dot ×3 for traffic lights)
+ *   .mkt-mock-row     a flex row inside a mock (e.g. a chat line, a file row)
+ *   .mkt-bubble       a chat bubble (+ .mkt-bubble--me for the user/brand side)
+ *   .mkt-chip         a small model/feature pill (+ .mkt-chip--on = active)
+ *   .mkt-chip-row     a wrapping row of chips
+ *   .mkt-line         a skeleton text line (width via inline style, e.g. 80%)
+ *   .mkt-mini-table   a 2-col faux table (cells are direct children)
+ *   .mkt-thumb        a slide/image thumbnail tile (+ .mkt-thumb-grid wrapper)
+ *   .mkt-mock-file    a file/RAG row with a leading icon dot
+ */
+.mkt-mock {
+  width: 100%; max-width: 380px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--panel-solid) 88%, transparent);
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-sm), var(--edge-hi);
+  backdrop-filter: blur(6px);
+}
+.mkt-mock-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.mkt-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--border-strong); flex-shrink: 0; }
+.mkt-mock-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.mkt-bubble {
+  max-width: 80%; padding: 9px 12px; border-radius: 13px; font-size: 13px; line-height: 1.45;
+  background: var(--panel); border: 1px solid var(--border); color: var(--ink-2);
+  border-start-start-radius: 4px;
+}
+/* DES-3: flat solid-accent brand bubble (gradient reserved for hero + primary). */
+.mkt-bubble--me {
+  margin-inline-start: auto; color: var(--on-accent); border: 0;
+  background: var(--cyan);
+  border-start-start-radius: 13px; border-start-end-radius: 4px;
+}
+
+.mkt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mkt-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink-2);
+  padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--panel);
+}
+.mkt-chip--on {
+  color: var(--cyan); border-color: var(--cyan-line);
+  background: var(--cyan-soft);
+}
+.mkt-chip::before {
+  content: ""; width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0;
+  background: var(--muted-2);
+}
+/* DES-3: flat solid-cyan active dot. */
+.mkt-chip--on::before { background: var(--cyan); }
+/* Plan-availability chip (model cards): green identity, borderless fill. */
+.mkt-chip--plan { color: var(--green); border-color: var(--green-line); background: transparent; }
+.mkt-chip--plan::before { background: var(--green); }
+
+/* display:block is load-bearing: the lines are authored as <span>s and inline
+   non-replaced elements ignore width/height — they painted nothing inside
+   .mkt-bubble (the hero mock's answer bubbles rendered empty). */
+.mkt-line { display: block; height: 9px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+/* Stacked-lines rhythm, scoped to bubbles: inside horizontal .mkt-mock-row
+   flex rows sibling lines sit side by side and must NOT pick up a top margin
+   (e.g. the models/[slug] mock pairs two lines in one row). */
+.mkt-bubble .mkt-line + .mkt-line { margin-block-start: 7px; }
+.mkt-line--accent { background: linear-gradient(90deg, var(--cyan), var(--purple)); opacity: .55; }
+/* Vertical stack of skeleton lines (replaces inline flexDirection hacks). Gap
+   owns the rhythm here, so the sibling margin above is neutralised. */
+.mkt-mock-stack { display: flex; flex-direction: column; gap: 7px; }
+.mkt-mock-stack > .mkt-line + .mkt-line { margin-block-start: 0; }
+
+.mkt-mini-table {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.mkt-mini-table > * {
+  background: var(--panel-solid); padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); min-width: 0;
+}
+.mkt-mini-table > :nth-child(-n+2) { background: var(--panel); font-weight: 650; color: var(--ink); }
+
+.mkt-thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 360px; }
+.mkt-thumb {
+  aspect-ratio: 16 / 10; border-radius: 10px; border: 1px solid var(--border-strong);
+  display: flex; align-items: flex-end; padding: 8px; font-size: 11px; color: var(--ink-2);
+  background:
+    radial-gradient(90% 80% at 20% 10%, var(--cyan-soft), transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, var(--purple-soft), transparent 60%),
+    var(--panel);
+}
+
+.mkt-mock-file { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); font-size: 13px; color: var(--ink-2); }
+.mkt-mock-file::before {
+  content: ""; width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--cyan-soft), var(--purple-soft));
+  border: 1px solid var(--cyan-line);
+}
+
+/* ── Hero stage + media frame (PREMIUM) ────────────────────────────────────
+ * The hero reads as an elevated "stage": an intensified brand radial glow,
+ * masked to fade out toward the hero's bottom edge so downstream sections stay
+ * flat/calm (gradient discipline — the strong glow lives here, not everywhere).
+ * .mkt-hero-visual is the media slot; .mkt-frame is the browser/device chrome. */
+.mkt-hero { position: relative; isolation: isolate; }
+.mkt-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 460px at 50% -6%, color-mix(in srgb, var(--cyan) 22%, transparent), transparent 60%),
+    radial-gradient(760px 420px at 82% 6%, color-mix(in srgb, var(--purple) 18%, transparent), transparent 58%);
+  /* Fade the stage glow out toward the bottom so it doesn't bleed into the
+     next (deliberately flat) section. */
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+/* Cap the hero text stack to a comfortable measure and centre it.
+   Selector matches the rendered wrapper — product/page.tsx + ar/product/page.tsx
+   emit `.mkt-hero-text`; the former `.mkt-hero-stack` name was never in markup. */
+.mkt-hero-text { max-width: 760px; margin-inline: auto; }
+/* Media slot: a centred wrapper the frame sits inside. */
+.mkt-hero-visual { margin-top: clamp(28px, 5vw, 52px); display: flex; justify-content: center; }
+/* Browser/device frame: soft radius, hairline border, a TWO-layer shadow
+   (tight contact shadow + a broad lifted ambient one) and a subtle top
+   highlight so it reads as a real floating surface. */
+.mkt-frame {
+  position: relative; width: 100%; max-width: 960px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 15px; border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(120% 90% at 0% 0%, var(--cyan-soft), transparent 55%),
+    radial-gradient(120% 90% at 100% 100%, var(--purple-soft), transparent 55%),
+    var(--panel-solid);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.mkt-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-radius: inherit;
+  box-shadow: var(--edge-hi);
+}
+/* Grid texture on the stage floor (same idiom as .mkt-row-media::before) so
+   the frame reads as a deliberate premium panel, not an empty screenshot. */
+.mkt-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask: radial-gradient(120% 100% at 50% 0%, #000, transparent 75%);
+  mask: radial-gradient(120% 100% at 50% 0%, #000, transparent 75%);
+}
+.mkt-frame .mkt-mock { position: relative; z-index: 1; }
+
+/* ── Trust: logo wall + security row ───────────────────────────────────────── */
+.mkt-logo-wall {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+/* ELT-7: the dim treatment lives on the marks only — NOT the container (element
+   opacity multiplies onto every descendant, so a container .6 would fade the
+   metric too and no child opacity:1 could undo it). */
+.mkt-logo-wall > img,
+.mkt-logo-wall > svg {
+  filter: grayscale(1); opacity: .6; color: var(--ink-2);
+  transition: filter .2s ease, opacity .2s ease;
+}
+.mkt-logo-wall img { max-height: 30px; width: auto; }
+.mkt-logo-wall > img:hover,
+.mkt-logo-wall > svg:hover { filter: grayscale(0); opacity: 1; }
+/* Named maker marks (text or svg+text spans) in the wall. */
+.mkt-logo-mark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600; color: var(--ink-2);
+  opacity: .75; transition: opacity .2s ease;
+}
+.mkt-logo-mark svg { width: 20px; height: 20px; flex-shrink: 0; }
+.mkt-logo-mark:hover { opacity: 1; }
+/* A crisp inline metric that opts out of the logo dim/desaturate. */
+.mkt-logo-wall-metric { color: var(--muted); font-weight: 700; }
+.mkt-security-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mkt-center .mkt-security-row { justify-content: center; }
+/* Hero trust bands: give the logo wall + pill row real rhythm below the frame
+   instead of sitting flush against it. */
+.mkt-hero .mkt-logo-wall { margin-block-start: clamp(28px, 5vw, 44px); }
+.mkt-hero .mkt-security-row { margin-block-start: 16px; justify-content: center; }
+/* Same rhythm for the pricing conversion block: trust pills breathe under the
+   plan grid and centre themselves. */
+.mkt-plan-grid + .mkt-security-row { margin-block-start: 28px; justify-content: center; }
+/* ELT-6: .mkt-security-item is an alias so either class name resolves to the
+   same pill (guards against markup that shipped the -item variant). */
+.mkt-security-pill,
+.mkt-security-item {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 600; line-height: 1; color: var(--ink-2);
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--panel);
+}
+.mkt-security-pill svg,
+.mkt-security-item svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--green); }
+.mkt-security-pill::before,
+.mkt-security-item::before {
+  /* Fallback check glyph when no inline <svg> icon is supplied. */
+  content: "✓"; color: var(--green); font-weight: 700; font-size: 13px; line-height: 1;
+}
+.mkt-security-pill:has(svg)::before,
+.mkt-security-item:has(svg)::before { content: none; }
+/* When a pill is a link (e.g. "14-day refund guarantee" → /refund) it needs a
+   visible interactive affordance like every other actionable pill. */
+a.mkt-security-pill { transition: color .15s ease, border-color .15s ease, background .15s ease; }
+a.mkt-security-pill:hover { color: var(--ink); border-color: var(--cyan-line); background: var(--panel-solid); }
+
+/* ── Pricing: 3-plan grid, featured ring, anchors ──────────────────────────── */
+/* Three tiers (Free/Pro/Max) in one even row instead of the stale 5-column
+   track this grid used before the tier collapse. Capped narrower than the
+   full 1120px .mkt-wrap width (three cards spanning the whole wrap read as
+   too wide — reported live) and centered, reflowing to 1-up on narrow
+   screens (see the max-width: 860px breakpoint below). Uses the --space-*
+   scale for gaps. */
+.mkt-plan-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  max-width: 980px; margin-inline: auto;
+  gap: var(--space-4); align-items: stretch;
+}
+.mkt-plan-anchor {
+  font-size: 13px; color: var(--muted); line-height: 1.5; margin: 2px 0 0;
+}
+/* EVERY plan card carries the masked gradient ring + brand glow. This used to be
+   reserved for `.mkt-plan--featured` (Pro), which left Free and Max looking flat
+   and unfinished beside it — so the treatment is now on `.mkt-plan` itself and
+   all three read as equally considered. The "Most popular" badge and the -8px
+   box-model lift that singled Pro out are both gone with it; Pro keeps only its
+   primary-gradient CTA as the remaining recommendation cue. Ring is drawn with
+   the padding-box/border-box mask idiom (same one .mkt-cta-band reuses) so the
+   border can be a gradient without a wrapper element. */
+.mkt-plan {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--panel-solid), var(--panel-solid)) padding-box,
+    linear-gradient(160deg, var(--cyan), color-mix(in srgb, var(--cyan) 40%, var(--purple))) border-box;
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--cyan) 24%, transparent);
+}
+/* .mkt-btn-secondary was removed with the pricing-card levelling: its only
+   consumer was the Free/Max CTA, and all three plan cards now use
+   .mkt-btn-primary. Re-add it here if a genuine mid-emphasis CTA appears
+   (.mkt-btn-ghost remains the low-emphasis option). */
+
+/* ELT-5: keyboard focus rings for the marketing interactive surfaces. The
+   global :focus-visible (tokens.css) covers generic controls, but these larger
+   composite elements want a rounded ring that traces their own radius and uses
+   the local card accent where one is set. */
+.mkt-btn:focus-visible,
+.mkt-card:focus-visible,
+.mkt-plan:focus-visible,
+.mkt-filter-chip:focus-visible,
+.mkt-faq-item > summary:focus-visible {
+  outline: 2px solid var(--card-accent, var(--cyan));
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+/* On the gradient primary CTA a cyan ring vanishes into the fill — use the
+   on-accent tone plus a soft violet halo so it reads on any surface. */
+.mkt-btn-primary:focus-visible {
+  outline-color: var(--on-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--purple) 30%, transparent);
+}
+
+/* ── Legal: sidebar shell + sticky TOC + doc card + callout ─────────────────── */
+.mkt-legal-shell {
+  display: grid; grid-template-columns: 220px 1fr;
+  gap: clamp(24px, 4vw, 48px); align-items: start;
+}
+/* Sticky table-of-contents rail. */
+.mkt-toc {
+  position: sticky; top: 84px; align-self: start;
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 14px; max-height: calc(100dvh - 108px); overflow-y: auto;
+}
+.mkt-toc a,
+.mkt-toc-details nav a {
+  display: block; padding: 7px 10px; border-radius: 8px;
+  color: var(--muted); line-height: 1.4;
+  border-inline-start: 2px solid transparent;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.mkt-toc a:hover,
+.mkt-toc-details nav a:hover { color: var(--ink); background: var(--panel); }
+.mkt-toc a[aria-current="true"],
+.mkt-toc a.is-active {
+  color: var(--cyan); border-inline-start-color: var(--cyan);
+}
+/* ELT-9: the TOC ships as a <details class="mkt-toc-details"> so it can collapse
+   on mobile. On desktop the rail stays a plain always-open index — no card
+   chrome, no chevron, marker hidden — and the sticky .mkt-toc behaviour above
+   drives it. The disclosure UI only activates ≤900px (see the media query). */
+.mkt-toc-details { display: contents; }
+.mkt-toc-title { display: none; }
+.mkt-toc-details > nav > ol,
+.mkt-toc-details > nav > ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+/* Solid panel document card. */
+.mkt-doc-card {
+  background: var(--panel-solid); border: 1px solid var(--border);
+  border-radius: 20px; padding: clamp(24px, 4vw, 44px); min-width: 0;
+}
+.mkt-doc-card > *:first-child { margin-top: 0; }
+/* Anchor jumps: give in-card headings scroll-margin so they clear the nav. */
+.mkt-doc-card h2, .mkt-legal-shell h2 { scroll-margin-top: 84px; }
+/* Tinted, bordered callout for AI-disclaimer / liability notices. */
+.mkt-legal-callout {
+  margin: 20px 0; padding: 16px 18px; border-radius: 14px;
+  border: 1px solid var(--cyan-line);
+  background: linear-gradient(180deg, var(--cyan-soft), color-mix(in srgb, var(--purple-soft) 35%, transparent));
+  color: var(--ink-2); font-size: 15px; line-height: 1.6;
+}
+.mkt-legal-callout > *:first-child { margin-top: 0; }
+.mkt-legal-callout > *:last-child { margin-bottom: 0; }
+.mkt-legal-callout strong { color: var(--ink); }
+/* A lighter hero variant for legal/doc pages (no heavy stage glow). */
+.mkt-hero--legal { padding: clamp(40px, 6vw, 72px) 0 clamp(24px, 4vw, 40px); }
+.mkt-hero--legal::before { display: none; }
+
+/* ── Models: maker mark, filter bar, spec strip ────────────────────────────── */
+.mkt-maker-mark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 26px; min-width: 26px; padding: 0 8px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; line-height: 1;
+  /* grayscale(1) is a no-op on currentColor SVGs — mute via color instead. */
+  color: var(--muted); background: var(--panel); border: 1px solid var(--border-strong);
+}
+.mkt-maker-mark img { max-height: 16px; width: auto; }
+/* Inline maker SVGs ship with only a viewBox — without an explicit size they
+   fall back to the 300px default object size and blow out the 26px pill. */
+.mkt-maker-mark svg { width: 14px; height: 14px; display: block; flex-shrink: 0; }
+.mkt-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Touch: floor the filter / billing-toggle chips at a 44px tap height. */
+@media (pointer: coarse) { .mkt-filter-chip, .mkt-billing-toggle-opt { min-height: 44px; } }
+/* Touch: floor the remaining interactive pills/inline links that otherwise sit
+   below ~40px on phones. Scoped to coarse pointers so the mouse/desktop layout
+   is untouched. .mkt-security-pill is inline-flex + align-items:center already,
+   so min-height vertically centres the label. */
+@media (pointer: coarse) {
+  /* 44px, not the 40px this used to floor at: the pill is a real link on
+     /pricing + /product ("14-day refund guarantee" → /refund) and measured under
+     the 44px target. */
+  .mkt-security-pill { min-height: 44px; padding-block: 10px; }
+  .mkt-sub a { min-height: 40px; }
+  .mkt-legal-links a, .mkt-legal-links > li > a { min-height: 44px; }
+  /* The controls this block used to miss. The nav EN/AR switch measured 43px
+     tall; the inline prose links were left on the 32px floor from the ≤640px
+     block above — real targets: the refund link on /pricing + /product, the
+     LinkedIn/X links in /ar/company's CTA band, the in-card link on
+     /ar/use-cases. padding-block is what actually grows the inline-flex box. */
+  .mkt-lang-btn { min-height: 44px; }
+  /* display:inline-flex is repeated (not just inherited from the ≤640px block) so
+     the floor also holds on coarse-pointer tablets >640px, where min-height on a
+     plain inline box would be ignored. */
+  .mkt-trust a, .mkt-lede a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px;
+  }
+}
+/* .mkt-card p a gets the same floor but ONLY where the 3-line clamp on
+   `.mkt-card p` has been released (≤480px, see the clamp-release block above).
+   Growing the link to 44px + 20px of padding INSIDE a still-clamped 3-line box
+   consumes the lines the copy needs — on a coarse-pointer tablet >480px it left
+   roughly one line of the card body visible. */
+@media (pointer: coarse) and (max-width: 480px) {
+  .mkt-card p a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px;
+  }
+  /* Footer column links are the primary secondary-nav on mobile; floor them at
+     the 44px touch target the rest of the site enforces (harmless on the brand
+     link / Start-free CTA which already carry their own sizing). */
+  .mkt-foot-col a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.mkt-center .mkt-filter-bar { justify-content: center; }
+/* Reuse the .mkt-chip look; make it an interactive control. */
+.mkt-filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink-2);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--panel);
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.mkt-filter-chip:hover { color: var(--ink); border-color: var(--cyan-line); }
+.mkt-filter-chip[aria-pressed="true"],
+.mkt-filter-chip[data-active],
+.mkt-filter-chip.is-active {
+  color: var(--cyan); border-color: var(--cyan-line); background: var(--cyan-soft);
+}
+/* Model spec strip — a compact .mkt-stats-like row (context, params, price…). */
+.mkt-spec-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+}
+.mkt-spec-strip > * {
+  background: var(--panel-solid); padding: 14px 16px; text-align: center; min-width: 0;
+}
+/* ELT-8: the spec strip is authored as <dl><div><dt>label</dt><dd>value</dd></div>
+   but the dt/dd shipped unstyled. Give dt the small-caps label treatment and dd
+   the emphasised value, mirroring .mkt-spec-l / .mkt-spec-n. */
+.mkt-spec-strip dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.mkt-spec-strip dd { font-size: 15px; font-weight: 650; color: var(--ink); margin: 0; }
+.mkt-spec-n { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(18px, 3vw, 24px); line-height: 1; color: var(--ink); }
+.mkt-spec-l { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+/* ── Company: facts strip + light legal links row ──────────────────────────── */
+.mkt-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-4);
+}
+.mkt-facts > * { min-width: 0; }
+.mkt-facts dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); margin: 0; }
+.mkt-facts dd { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+/* Light row of legal/footer links rendered as subtle pills — NOT full cards. */
+.mkt-legal-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.mkt-center .mkt-legal-links { justify-content: center; }
+.mkt-legal-links a, .mkt-legal-links > li > a {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 7px 14px; border-radius: 999px; font-size: 14px; color: var(--ink-2);
+  border: 1px solid var(--border); background: var(--panel);
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.mkt-legal-links a:hover, .mkt-legal-links > li > a:hover {
+  color: var(--ink); border-color: var(--cyan-line); background: var(--panel-solid);
+}
+
+/* ── Responsive: new premium components ────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Legal shell collapses: TOC drops above the doc as a non-sticky index. */
+  .mkt-legal-shell { grid-template-columns: 1fr; }
+  .mkt-toc { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; overflow: visible; }
+  /* Floor the collapsed-TOC section links at a full 40px touch target (they
+     flow as a dense wrapping row below). */
+  .mkt-toc a { border-inline-start: 0; min-height: 40px; display: flex; align-items: center; }
+  /* ELT-9: below 900px the TOC becomes a real collapsible disclosure card. */
+  .mkt-toc-details {
+    display: block; width: 100%;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--panel-solid); overflow: hidden;
+  }
+  .mkt-toc-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    list-style: none; cursor: pointer;
+    padding: 14px 16px; min-height: 44px;
+    font-size: 14px; font-weight: 700; color: var(--ink);
+  }
+  .mkt-toc-title::-webkit-details-marker { display: none; }
+  /* Custom chevron drawn from two borders of an empty box, rotated 45°. The
+     BORDERS must be physical: "down" is a physical direction, so the logical
+     border-inline-end/-block-end pair flipped which two edges were drawn under
+     RTL (measured: borderLeftWidth 2px / borderRightWidth 0), rendering "<" and
+     ">" instead of "v" and "^" — the collapsed Arabic TOC read as a back-link, so
+     users never found the section index. Only the PLACEMENT is logical
+     (margin-inline-start: auto), which is correct: that should mirror. */
+  .mkt-toc-title::after {
+    content: ""; flex-shrink: 0;
+    width: 8px; height: 8px; margin-inline-start: auto;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transform-origin: center;
+    transition: transform .2s ease;
+  }
+  .mkt-toc-details[open] .mkt-toc-title::after { transform: rotate(-135deg); }
+  .mkt-toc-details > nav { padding: 0 12px 12px; }
+  .mkt-toc-details > nav > ol,
+  .mkt-toc-details > nav > ul { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+}
+/* 3 columns stay comfortable down to tablet width; below that a card needs
+   more room than 1/3 of the row gives it (price, blurb, CTA, feature list),
+   so drop straight to 1-up rather than an intermediate 2-column step (which
+   only made sense for the old 5-tier grid — see the removed max-width:1100px
+   block above). */
+@media (max-width: 860px) {
+  .mkt-plan-grid { grid-template-columns: 1fr; }
+  /* No featured-lift reset needed here any more: the -8px lift was removed when
+     every card got the ring/glow, so nothing sticks out of the single column. */
+}

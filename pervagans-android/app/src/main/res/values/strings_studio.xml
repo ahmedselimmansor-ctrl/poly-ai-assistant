@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared across studios -->
+    <string name="studio_back">Back</string>
+    <string name="studio_save_to_gallery">Save to gallery</string>
+    <string name="studio_share">Share</string>
+    <string name="studio_saved_to_gallery">Saved to gallery</string>
+    <string name="studio_save_failed">Couldn\'t save to gallery</string>
+    <string name="studio_share_failed">Couldn\'t share</string>
+    <string name="studio_close">Close</string>
+    <string name="studio_retry">Retry</string>
+    <string name="studio_play">Play</string>
+    <string name="studio_rendering_status">Rendering… (%1$s)</string>
+
+    <!-- Shared friendly errors -->
+    <string name="studio_error_unauthorized">Your session expired — please sign in again.</string>
+    <string name="studio_error_model_locked">This needs a higher plan to unlock.</string>
+    <string name="studio_error_quota">You\'re out of credits — upgrade or try again later.</string>
+    <string name="studio_error_rate_limited">Too many requests — try again in a moment.</string>
+    <string name="studio_error_server">Something went wrong on our end — try again.</string>
+    <string name="studio_error_generic">Generation failed</string>
+
+    <!-- Image studio -->
+    <string name="image_title">Image studio</string>
+    <string name="image_prompt_hint">Describe the image you want to create…</string>
+    <string name="image_aspect">Aspect</string>
+    <string name="image_generate">Generate</string>
+    <string name="image_creating">Creating…</string>
+    <string name="image_creating_status">Creating your image…</string>
+    <string name="image_placeholder">Your image will appear here</string>
+    <string name="image_result_cd">Generated image</string>
+    <string name="image_recent">Recent creations</string>
+    <string name="image_use_prompt">Use this prompt</string>
+    <string name="image_none_returned">No image was returned — try a different prompt.</string>
+
+    <!-- Presentation studio -->
+    <string name="pres_title">Presentation studio</string>
+    <string name="pres_prompt_hint">What is your presentation about?</string>
+    <string name="pres_slides">Slides</string>
+    <string name="pres_lang_en">English</string>
+    <string name="pres_lang_ar">العربية</string>
+    <string name="pres_generate">Generate deck</string>
+    <string name="pres_phase_structure">Writing slides…</string>
+    <string name="pres_phase_images">Creating visuals…</string>
+    <string name="pres_phase_saving">Finishing…</string>
+    <string name="pres_phase_generating">Generating…</string>
+    <string name="pres_your_decks">Your decks</string>
+    <string name="pres_untitled_deck">Untitled deck</string>
+    <string name="pres_slide_count">%1$d slides</string>
+    <string name="pres_deck_fallback">Deck</string>
+    <string name="pres_export_pdf">Export PDF</string>
+    <string name="pres_export_failed">Couldn\'t export the deck</string>
+    <string name="pres_slide_image_cd">Slide image</string>
+    <string name="pres_error_plan">Presentations need a higher plan, or you\'re out of credits.</string>
+    <string name="pres_error_timeout">This is taking too long — try again.</string>
+    <string name="pres_error_generic">Something went wrong</string>
+    <!--
+      Tapping a deck in "Your decks" used to be a coin flip: on failure the fetch was
+      swallowed by runCatching and nothing at all happened, which is indistinguishable from
+      the app having frozen. A tap that does nothing must say why.
+    -->
+    <string name="pres_open_failed">Couldn\'t open that deck. Try again.</string>
+
+    <!-- Reporting AI-generated output (Play generative-AI policy). The body is one
+         resource with positional args so translations can reorder the prose above the
+         reference block; the block itself must keep every field. -->
+    <string name="report_action">Report</string>
+    <string name="report_title">Report this content</string>
+    <string name="report_subtitle">Tell us what is wrong with this AI-generated result. Your report goes to our safety team with a reference to the item.</string>
+    <string name="report_reason_sexual">Sexual or adult content</string>
+    <string name="report_reason_violent">Violent or graphic content</string>
+    <string name="report_reason_hate">Hate speech or harassment</string>
+    <string name="report_reason_child_safety">Child safety</string>
+    <string name="report_reason_deceptive">Misleading or deceptive</string>
+    <string name="report_reason_illegal">Illegal or dangerous</string>
+    <string name="report_reason_other">Something else</string>
+    <string name="report_details_hint">Anything else we should know? (optional)</string>
+    <string name="report_submit">Send report</string>
+    <string name="report_cancel">Cancel</string>
+    <string name="report_kind_image">image</string>
+    <string name="report_kind_presentation">presentation</string>
+    <string name="report_details_none">(none)</string>
+    <string name="report_value_unknown">(not available)</string>
+    <string name="report_no_mail_app">No app can send the report. Please email support@pervagans.com.</string>
+    <string name="report_email_subject">Report: AI-generated %1$s</string>
+    <string name="report_email_body">I am reporting AI-generated content produced in the Pervagans Android app.\n\nReason: %1$s\nDetails: %2$s\n\n--- Content reference, please keep ---\nType: %3$s\nContent ID: %4$s\nModel: %5$s\nPrompt: %6$s\nLink: %7$s</string>
+
+    <!-- Settings plan badge (single formatted resource so RTL orders correctly) -->
+    <string name="settings_plan_badge">%1$s plan</string>
+</resources>

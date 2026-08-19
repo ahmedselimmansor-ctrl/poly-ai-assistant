@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Pervagans offline</title>
+  <link rel="icon" href="/pervagans-icon.png" />
+  <!-- Match the app's saved language + theme BEFORE first paint (no flash).
+       Keys mirror ui-context.tsx: "pervagans:locale" / "pervagans:theme". A
+       static offline page can't reach React state, so read them directly. -->
+  <script>
+    (function () {
+      try {
+        var de = document.documentElement;
+        var loc = localStorage.getItem("pervagans:locale");
+        var ar = loc === "ar";
+        de.lang = ar ? "ar" : "en";
+        de.dir = ar ? "rtl" : "ltr";
+        de.setAttribute("data-lang", ar ? "ar" : "en");
+        var th = localStorage.getItem("pervagans:theme");
+        var dark = th === "dark" ? true
+          : th === "light" ? false
+          : !matchMedia("(prefers-color-scheme: light)").matches; // system/unset → follow OS, default dark
+        de.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) { /* storage blocked → English + dark defaults */ }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-tint: rgba(109, 107, 246, 0.10);
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #7c7af8;
+      --accent-ink: #ffffff;
+      --badge-bg: rgba(255, 255, 255, 0.04);
+      --badge-ring: rgba(255, 255, 255, 0.10);
+      --btn-ghost: rgba(255, 255, 255, 0.06);
+      --btn-ghost-ink: #e4e4e7;
+      --btn-ghost-ring: rgba(255, 255, 255, 0.14);
+    }
+    :root[data-theme="light"] {
+      --bg: #fbfbfd;
+      --bg-tint: rgba(109, 107, 246, 0.08);
+      --ink: #18181b;
+      --muted: #52525b;
+      --accent: #6d6bf6;
+      --accent-ink: #ffffff;
+      --badge-bg: rgba(20, 16, 38, 0.03);
+      --badge-ring: rgba(20, 16, 38, 0.08);
+      --btn-ghost: rgba(20, 16, 38, 0.04);
+      --btn-ghost-ink: #27272a;
+      --btn-ghost-ring: rgba(20, 16, 38, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      background:
+        radial-gradient(120% 90% at 50% -10%, var(--bg-tint), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Arabic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100%; padding: 32px 24px; text-align: center;
+    }
+    .badge {
+      position: relative; width: 84px; height: 84px; border-radius: 50%;
+      display: grid; place-items: center; margin-bottom: 26px;
+      background: var(--badge-bg);
+      box-shadow: inset 0 0 0 1px var(--badge-ring);
+    }
+    /* Soft accent halo behind the icon — replaces the old hard red dot with a
+       calm, professional glow that gently breathes. */
+    .badge::before {
+      content: ""; position: absolute; inset: -14px; border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), transparent 62%);
+      opacity: 0.22; filter: blur(6px);
+      animation: breathe 3.6s ease-in-out infinite;
+    }
+    .badge svg { position: relative; width: 38px; height: 38px; color: var(--accent); }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.16; transform: scale(0.96); }
+      50%      { opacity: 0.30; transform: scale(1.06); }
+    }
+
+    h1 { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 10px; }
+    p { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 384px; margin: 0 0 28px; }
+
+    .btn {
+      appearance: none; font: inherit; cursor: pointer; border: 0;
+      padding: 11px 24px; border-radius: 999px; font-weight: 600; font-size: 14.5px;
+      background: var(--accent); color: var(--accent-ink);
+      transition: transform .12s ease, filter .16s ease, box-shadow .16s ease;
+      box-shadow: 0 6px 20px -8px var(--accent);
+    }
+    .btn:hover { filter: brightness(1.06); box-shadow: 0 10px 26px -8px var(--accent); }
+    .btn:active { transform: translateY(1px) scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .status {
+      margin-top: 22px; font-size: 12.5px; color: var(--muted); opacity: 0.8;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .status .pip {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      animation: breathe 3.6s ease-in-out infinite;
+    }
+
+    /* Show only the active language's text (set before paint). */
+    [data-ar] { display: none; }
+    :root[data-lang="ar"] [data-ar] { display: revert; }
+    :root[data-lang="ar"] [data-en] { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge::before, .status .pip { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 1l22 22" />
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+        <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <path d="M12 20h.01" />
+      </svg>
+    </div>
+
+    <h1>
+      <span data-en>You're offline</span>
+      <span data-ar>لا يوجد اتصال بالإنترنت</span>
+    </h1>
+    <p>
+      <span data-en>It looks like your connection dropped. Pervagans will reconnect automatically the moment you're back online.</span>
+      <span data-ar>يبدو أن اتصالك بالإنترنت قد انقطع. سيعيد Pervagans الاتصال تلقائيًا بمجرد عودتك إلى الإنترنت.</span>
+    </p>
+
+    <button class="btn" type="button" onclick="location.reload()">
+      <span data-en>Try again</span>
+      <span data-ar>إعادة المحاولة</span>
+    </button>
+
+    <div class="status">
+      <span class="pip" aria-hidden="true"></span>
+      <span data-en>Waiting for a connection…</span>
+      <span data-ar>في انتظار الاتصال…</span>
+    </div>
+  </div>
+
+  <script>
+    // Reconnect on its own the instant the network returns — no tap needed.
+    addEventListener("online", function () { location.reload(); });
+  </script>
+</body>
+</html>

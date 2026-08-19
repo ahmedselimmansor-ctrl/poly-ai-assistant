@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand star inset into the adaptive/splash safe zone. The art's own dark
+     background blends with @color/ic_launcher_background (#0B0A13) seamlessly. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/brand_icon"
+    android:inset="18%" />

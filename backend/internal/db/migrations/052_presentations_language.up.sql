@@ -1,0 +1,29 @@
+-- 052: persist the human language a deck was AUTHORED in.
+--
+-- presentations.locale is only ever 'en' or 'ar' (it drives RTL and the UI
+-- chrome), but the studio lets a user name ANY free-text language for the prose
+-- ("French", "日本語", "Português"). That choice was previously only ever passed
+-- to the model at generate time and then thrown away, so every LATER AI edit
+-- re-derived the language from locale and silently rewrote a French deck into
+-- English. This column is where decks.deckLang now reads it back from.
+--
+-- Additive and backward compatible on purpose:
+--   * NULLABLE, no NOT NULL. Old code that never names the column in its INSERT
+--     column list keeps inserting rows exactly as before.
+--   * DEFAULT '' rather than a bare TEXT, so pre-052 rows read as the empty
+--     string instead of NULL. decks.deckRow.Language is a plain Go string and
+--     pgx cannot scan a SQL NULL into one — a bare nullable column would 500
+--     every existing deck on open. Empty is also the value deckLang already
+--     treats as "not set", where it correctly falls back to locale.
+--   * On PG 11+ (prod is 16) ADD COLUMN with a non-volatile DEFAULT is a
+--     catalog-only change: the default is stored as a missing-value and no
+--     existing row is touched, so there is no rewrite and no backfill holding
+--     a lock over the whole table.
+--
+-- 40 chars is the cap decks.go already applies to the value before it gets
+-- here; TEXT (not VARCHAR(40)) keeps that limit owned by one place, the Go
+-- side, so tightening it later is not a migration.
+--
+-- Idempotent via ADD COLUMN IF NOT EXISTS.
+
+ALTER TABLE presentations ADD COLUMN IF NOT EXISTS language TEXT DEFAULT '';

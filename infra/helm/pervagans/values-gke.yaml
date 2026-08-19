@@ -1,0 +1,96 @@
+# GKE-specific values overlay. Use with:
+#   helm install pervagans ./infra/helm/pervagans \
+#     -n pervagans --create-namespace \
+#     -f infra/helm/pervagans/values-gke.yaml \
+#     --set image.registry=gcr.io/your-project \
+#     --set ingress.host=app.yourdomain.com \
+#     --set ingress.tls.issuer=letsencrypt-prod \
+#     --set secrets.anthropicApiKey=sk-ant-…
+cloud: gke
+
+# ── Frontend / backend runtime shape ──────────────────────────────────────
+# CAPTURED FROM THE LIVE RELEASE so `helm upgrade -f values-gke.yaml` REPRODUCES
+# production instead of silently reverting it. The base values.yaml ships
+# autoscaling.enabled: false; without these blocks a helm upgrade with only this
+# overlay would DELETE both HPAs, drop the PodDisruptionBudgets, and reset pod
+# resources — undoing the deployed autoscaling + the perf tuning. Keep in sync
+# with `helm get values pervagans -n pervagans` after any live change.
+frontend:
+  replicas: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  pdb:
+    enabled: true
+    maxUnavailable: 50%
+  resources:
+    requests:
+      cpu: 150m
+      memory: 384Mi
+    limits:
+      cpu: 1000m
+      memory: 768Mi
+
+backend:
+  # ── Cloud SQL connection budget ──────────────────────────────────────────
+  # This overlay uses EXTERNAL Cloud SQL (postgres.internal: false below), NOT
+  # the in-cluster StatefulSet (max_connections 200). A small Cloud SQL tier
+  # caps far lower — db-g1-small allows ~50, and a chunk of that is reserved
+  # for superuser + Cloud SQL's own agents. Sizing the pool against 200 means
+  # an HPA burst (dbMaxConns × maxReplicas) blows past the real ceiling and the
+  # newest pods CrashLoop on "sorry, too many clients already".
+  #   10 conns/pod × maxReplicas 8 = 80 peak. Set this UNDER your instance's
+  #   actual max_connections (leave headroom for admin/replication). Bump both
+  #   this and the tier together if you raise maxReplicas.
+  dbMaxConns: 10
+  # Keep the idle floor tiny so 8 replicas don't hold 8×N idle connections open
+  # against a small instance even at zero load.
+  dbMinConns: 1
+  replicas: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+    # Memory target DISABLED (explicit null overrides the base values.yaml's 80;
+    # omitting it here would NOT unset the inherited value). Go returns freed
+    # heap to the OS lazily, so backend RSS lingers near the target after a
+    # burst; since HPA takes the MAX across metrics, a memory target pins
+    # replicas at maxReplicas and they never scale back down. CPU-only (like the
+    # frontend) scales cleanly; GOMEMLIMIT (set on the pod) bounds heap instead.
+    targetMemoryUtilizationPercentage: null
+  pdb:
+    enabled: true
+    maxUnavailable: 50%
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1500m
+      memory: 1Gi
+
+ingress:
+  className: "gce"
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.global-static-ip-name: ""    # set to a reserved IP for stable HTTPS LB
+    networking.gke.io/managed-certificates: ""         # alt to cert-manager: ManagedCertificate
+
+postgres:
+  internal: false
+  externalUrl: ""   # paste your Cloud SQL DSN here: postgres://USER:PASS@10.x.x.x:5432/pervagans?sslmode=disable
+
+# GCE LB + NEGs: health checks and proxied traffic arrive from Google's
+# source ranges, not a namespace. On a Dataplane-V2 (enforcing) cluster the
+# default-deny black-holes them and the frontend/backend NEGs go UNHEALTHY
+# → services OFFLINE. Allow Google's published health-check ranges.
+networkPolicy:
+  gclbHealthCheckRanges:
+    - 35.191.0.0/16
+    - 130.211.0.0/22
+
+# StorageClass defaults to standard-rwo on GKE — keep blank to use it.
+# Use premium-rwo for SSD.

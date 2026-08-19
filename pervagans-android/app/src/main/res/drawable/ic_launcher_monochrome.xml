@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (Android 13+) layer for the launcher.
+
+     The adaptive foreground is @drawable/brand_icon, a full-colour raster whose
+     alpha is a fully opaque 1024×1024 square. The themed pipeline keeps only the
+     alpha and tints it, so reusing that drawable here renders a solid featureless
+     tile. This is the brand star redrawn as a real single-colour silhouette.
+
+     Geometry: the Rub-el-Hizb octagram is the union of a 46.67×46.67 square and
+     the same square rotated 45°, both on a 33-unit circumradius centred at
+     (54,54) — i.e. a 66×66 footprint, exactly the adaptive-icon safe zone, so
+     nothing is clipped by any launcher mask. The eight square holes are the
+     artwork's eight facet cut-outs; each is rotated onto its own spoke (diamonds
+     on the axes, upright squares on the diagonals) as in brand_icon.png. They are
+     sized so they survive the themed icon's real display size — checked by
+     rasterising this path at 24/36/48/72 px: legible from 36 px up, which covers
+     every launcher grid density.
+
+     fillColor is irrelevant to the rendered result (the system replaces it with
+     the theme tint); white is used so the shape is visible in previews. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M87,54L77.33,44.33L77.33,30.67L63.67,30.67L54,21L44.33,30.67L30.67,30.67L30.67,44.33L21,54L30.67,63.67L30.67,77.33L44.33,77.33L54,87L63.67,77.33L77.33,77.33L77.33,63.67Z M80.2,54L75,48.8L69.8,54L75,59.2Z M72.53,35.47L65.17,35.47L65.17,42.83L72.53,42.83Z M54,27.8L48.8,33L54,38.2L59.2,33Z M35.47,35.47L35.47,42.83L42.83,42.83L42.83,35.47Z M27.8,54L33,59.2L38.2,54L33,48.8Z M35.47,72.53L42.83,72.53L42.83,65.17L35.47,65.17Z M54,80.2L59.2,75L54,69.8L48.8,75Z M72.53,72.53L72.53,65.17L65.17,65.17L65.17,72.53Z" />
+</vector>

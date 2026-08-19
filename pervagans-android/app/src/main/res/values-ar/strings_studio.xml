@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared across studios -->
+    <string name="studio_back">رجوع</string>
+    <string name="studio_save_to_gallery">حفظ في المعرض</string>
+    <string name="studio_share">مشاركة</string>
+    <string name="studio_saved_to_gallery">تم الحفظ في المعرض</string>
+    <string name="studio_save_failed">تعذّر الحفظ في المعرض</string>
+    <string name="studio_share_failed">تعذّرت المشاركة</string>
+    <string name="studio_close">إغلاق</string>
+    <string name="studio_retry">إعادة المحاولة</string>
+    <string name="studio_play">تشغيل</string>
+    <string name="studio_rendering_status">جارٍ التصيير… (%1$s)</string>
+
+    <!-- Shared friendly errors -->
+    <string name="studio_error_unauthorized">انتهت جلستك — يرجى تسجيل الدخول مرة أخرى.</string>
+    <string name="studio_error_model_locked">يتطلب هذا خطة أعلى لفتحه.</string>
+    <string name="studio_error_quota">نفد رصيدك — قم بالترقية أو حاول لاحقًا.</string>
+    <string name="studio_error_rate_limited">طلبات كثيرة جدًا — حاول بعد قليل.</string>
+    <string name="studio_error_server">حدث خطأ لدينا — حاول مرة أخرى.</string>
+    <string name="studio_error_generic">فشل الإنشاء</string>
+
+    <!-- Image studio -->
+    <string name="image_title">استوديو الصور</string>
+    <string name="image_prompt_hint">صِف الصورة التي تريد إنشاءها…</string>
+    <string name="image_aspect">نسبة الأبعاد</string>
+    <string name="image_generate">إنشاء</string>
+    <string name="image_creating">جارٍ الإنشاء…</string>
+    <string name="image_creating_status">جارٍ إنشاء صورتك…</string>
+    <string name="image_placeholder">ستظهر صورتك هنا</string>
+    <string name="image_result_cd">الصورة المُنشأة</string>
+    <string name="image_recent">أحدث الإبداعات</string>
+    <string name="image_use_prompt">استخدم هذا الوصف</string>
+    <string name="image_none_returned">لم تُرجَع أي صورة — جرّب وصفًا مختلفًا.</string>
+
+    <!-- Presentation studio -->
+    <string name="pres_title">استوديو العروض التقديمية</string>
+    <string name="pres_prompt_hint">ما موضوع عرضك التقديمي؟</string>
+    <string name="pres_slides">الشرائح</string>
+    <string name="pres_lang_en">English</string>
+    <string name="pres_lang_ar">العربية</string>
+    <string name="pres_generate">إنشاء العرض</string>
+    <string name="pres_phase_structure">جارٍ كتابة الشرائح…</string>
+    <string name="pres_phase_images">جارٍ إنشاء الصور…</string>
+    <string name="pres_phase_saving">جارٍ الإنهاء…</string>
+    <string name="pres_phase_generating">جارٍ الإنشاء…</string>
+    <string name="pres_your_decks">عروضك التقديمية</string>
+    <string name="pres_untitled_deck">عرض بدون عنوان</string>
+    <string name="pres_slide_count">%1$d شرائح</string>
+    <string name="pres_deck_fallback">عرض</string>
+    <string name="pres_export_pdf">تصدير PDF</string>
+    <string name="pres_export_failed">تعذّر تصدير العرض</string>
+    <string name="pres_slide_image_cd">صورة الشريحة</string>
+    <string name="pres_error_plan">تتطلب العروض التقديمية خطة أعلى، أو نفد رصيدك.</string>
+    <string name="pres_error_timeout">يستغرق هذا وقتًا طويلاً — حاول مرة أخرى.</string>
+    <string name="pres_error_generic">حدث خطأ ما</string>
+    <!-- انظر التعليق في values/strings_studio.xml -->
+    <string name="pres_open_failed">تعذّر فتح هذا العرض. أعد المحاولة.</string>
+
+    <!-- الإبلاغ عن المحتوى المُنشأ بالذكاء الاصطناعي (سياسة Google Play) -->
+    <string name="report_action">إبلاغ</string>
+    <string name="report_title">الإبلاغ عن هذا المحتوى</string>
+    <string name="report_subtitle">أخبرنا بما هو خاطئ في هذه النتيجة المُنشأة بالذكاء الاصطناعي. سيصل بلاغك إلى فريق السلامة لدينا مع مرجع العنصر.</string>
+    <string name="report_reason_sexual">محتوى جنسي أو للبالغين</string>
+    <string name="report_reason_violent">محتوى عنيف أو صادم</string>
+    <string name="report_reason_hate">خطاب كراهية أو مضايقة</string>
+    <string name="report_reason_child_safety">سلامة الأطفال</string>
+    <string name="report_reason_deceptive">مضلِّل أو خادع</string>
+    <string name="report_reason_illegal">غير قانوني أو خطير</string>
+    <string name="report_reason_other">شيء آخر</string>
+    <string name="report_details_hint">هل من شيء آخر ينبغي أن نعرفه؟ (اختياري)</string>
+    <string name="report_submit">إرسال البلاغ</string>
+    <string name="report_cancel">إلغاء</string>
+    <string name="report_kind_image">صورة</string>
+    <string name="report_kind_presentation">عرض تقديمي</string>
+    <string name="report_details_none">(لا يوجد)</string>
+    <string name="report_value_unknown">(غير متوفر)</string>
+    <string name="report_no_mail_app">لا يوجد تطبيق يمكنه إرسال البلاغ. يرجى مراسلتنا على support@pervagans.com.</string>
+    <string name="report_email_subject">بلاغ: %1$s مُنشأة بالذكاء الاصطناعي</string>
+    <string name="report_email_body">أُبلغ عن محتوى مُنشأ بالذكاء الاصطناعي في تطبيق Pervagans لأندرويد.\n\nالسبب: %1$s\nالتفاصيل: %2$s\n\n--- مرجع المحتوى، يرجى إبقاؤه ---\nالنوع: %3$s\nمعرّف المحتوى: %4$s\nالنموذج: %5$s\nالوصف: %6$s\nالرابط: %7$s</string>
+
+    <!-- Settings plan badge (single formatted resource so RTL orders correctly) -->
+    <string name="settings_plan_badge">خطة %1$s</string>
+</resources>

@@ -1,0 +1,737 @@
+/* Library (/gallery): dedicated stylesheet for the redesigned media library.
+   Design language matches the feature-page media cards (dashboard.css) and the
+   Aurora tokens; everything uses logical properties so RTL is free. Motion is
+   neutralized globally by the tokens.css reduced-motion kill-switch. */
+
+.lib-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+  box-sizing: border-box;
+  color: var(--ink);
+  /* .app-main is a fixed-height flex column scroller: without flex-shrink:0
+   * the page compresses to the viewport and the grid overflows past the
+   * bottom padding (same trap as .mcps-shell). */
+  flex-shrink: 0;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.lib-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
+.lib-title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lib-title-row h1 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 400; color: var(--ink); }
+/* WOW-8b — gradient-clip the flat Library title with the brand ramp
+   (RTL-mirrored per spec: 118deg → 242deg), guarded so unsupported browsers
+   keep the solid --ink fallback set above. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .lib-title-row h1 {
+    background: linear-gradient(118deg, var(--ink), var(--cyan) 60%, var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  [dir="rtl"] .lib-title-row h1 { background: linear-gradient(242deg, var(--ink), var(--cyan) 60%, var(--purple)); -webkit-background-clip: text; background-clip: text; }
+}
+[dir="rtl"] .lib-title-row h1 { font-family: var(--ar-serif); }
+.lib-total { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+
+.lib-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lib-search {
+  position: relative; flex: 1; min-width: 200px; max-width: 380px;
+}
+.lib-search-ico {
+  position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; color: var(--muted-2); pointer-events: none;
+}
+.lib-search-ico svg { width: 15px; height: 15px; }
+.lib-search input {
+  width: 100%; height: 38px; box-sizing: border-box;
+  padding-inline: 36px 32px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--ink); font: inherit; font-size: 13.5px;
+  transition: border-color 0.12s, background 0.12s;
+}
+/* The custom clear button replaces WebKit's native cancel control. */
+.lib-search input::-webkit-search-cancel-button,
+.lib-search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.lib-search input:focus { border-color: var(--indigo-line); background: var(--indigo-soft); }
+.lib-search input::placeholder { color: var(--muted-2); }
+.lib-search-clear {
+  position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border: 0; border-radius: 7px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted);
+}
+.lib-search-clear:hover { color: var(--ink); background: var(--bg-2); }
+.lib-search-clear svg { width: 13px; height: 13px; }
+
+.lib-sort {
+  display: inline-flex; padding: 3px; gap: 2px; min-height: 38px; box-sizing: border-box;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+}
+.lib-sort button {
+  border: 0; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 6px 12px; border-radius: 7px; background: transparent; color: var(--muted);
+  transition: background 0.12s, color 0.12s;
+}
+.lib-sort button[data-active="true"] { background: var(--surface-2); color: var(--ink); }
+.lib-sort button:hover:not([data-active="true"]) { color: var(--ink); }
+/* Touch: floor the toolbar Sort / Select / Tab controls at 44px. */
+@media (pointer: coarse) { .lib-sort button, .lib-select-btn, .lib-tab { min-height: 44px; } }
+
+.lib-select-btn {
+  height: 38px; padding-inline: 14px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; color: var(--ink-2);
+  transition: border-color 0.12s, color 0.12s;
+}
+.lib-select-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+.lib-select-btn[data-on="true"] { border-color: var(--indigo-line); background: var(--indigo-soft); color: var(--indigo); }
+
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+.lib-tabs {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 6px; align-items: center;
+  overflow-x: auto; scrollbar-width: none;
+  /* Translucent wash + blur so the aurora background reads through the stuck
+     bar instead of a flat dead band. */
+  background: color-mix(in srgb, var(--page-bg) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding-block: 10px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+/* /gallery is a data-no-sidebar route (AppShell), so it renders NO floating
+   hamburger — keep the tab bar sticky on phones too so Images/Videos/
+   Presentations stay reachable while scrolling a long grid. A right-edge mask
+   hints that the row scrolls when the tabs overflow a narrow viewport. */
+@media (max-width: 560px) {
+  .lib-tabs { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  [dir="rtl"] .lib-tabs { -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }
+}
+.lib-tabs::-webkit-scrollbar { display: none; }
+.lib-tab {
+  display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto;
+  height: 36px; padding-inline: 13px; border-radius: 999px;
+  border: 1px solid transparent; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+  background: transparent; color: var(--muted);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.lib-tab:hover { color: var(--ink); background: var(--panel); }
+/* WOW-19 — per-tab hue (Files=indigo, Images=fuchsia, Videos=purple,
+   Presentations=orange), fed via --tab-hue/-soft/-line inline styles so each
+   shelf self-labels instead of the whole bar reading one flat indigo. */
+.lib-tab[data-active="true"] { background: var(--tab-soft, var(--indigo-soft)); border-color: var(--tab-line, var(--indigo-line)); color: var(--tab-hue, var(--indigo)); }
+.lib-tab-ico { display: inline-flex; width: 15px; }
+.lib-tab-ico svg { width: 15px; height: 15px; }
+.lib-tab-count {
+  font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 700;
+  padding: 1px 7px; border-radius: 999px; background: var(--bg-2); color: var(--muted);
+}
+.lib-tab[data-active="true"] .lib-tab-count {
+  background: color-mix(in srgb, var(--tab-hue, var(--indigo)) 18%, transparent); color: var(--tab-hue, var(--indigo));
+}
+
+/* ── Grid + card ────────────────────────────────────────────────────────── */
+.lib-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+}
+/* WOW-18 — staggered diagonal reveal: each tile fades/rises in with a small
+   per-index delay (capped so a 100-tile grid doesn't take forever) instead of
+   the old blanket lib-in fade-as-one-block. `--i` is set inline per card. */
+.lib-grid > .lib-card {
+  opacity: 0;
+  animation: lib-tile-in 0.5s var(--ease-out, ease) forwards;
+  animation-delay: calc(min(var(--i, 0), 16) * 28ms);
+}
+@keyframes lib-tile-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes lib-in { from { opacity: 0; transform: translateY(6px); } }
+.lib-card {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-2); border: 1px solid var(--border);
+  cursor: zoom-in; padding: 0; display: block; width: 100%;
+  content-visibility: auto; contain-intrinsic-size: 210px 210px;
+  /* WOW-18 house elevation language: rest shadow + lifted hover, shared with
+     .lib-deck-card/.sp-card/.settings-section/billing plan cards. */
+  box-shadow: var(--shadow-sm), var(--edge-hi);
+  transition: border-color 0.18s, box-shadow 0.22s var(--ease-out, ease), transform 0.22s var(--ease-out, ease);
+  font: inherit; text-align: start; color: inherit;
+}
+.lib-card:hover { border-color: var(--border-strong); }
+@media (hover: hover) {
+  .lib-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .lib-card:active { transform: translateY(-1px); }
+}
+.lib-card:focus-visible { outline: 2px solid var(--indigo-line); outline-offset: 2px; }
+.lib-frame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+.lib-frame[data-wide="true"] { aspect-ratio: 16 / 9; }
+.lib-card:has(.lib-frame[data-wide="true"]) { contain-intrinsic-size: 210px 118px; }
+.lib-media {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .lib-card:hover .lib-media, .lib-card:focus-within .lib-media { transform: scale(1.04); }
+}
+.lib-card[data-selected="true"] { outline: 2px solid var(--indigo); outline-offset: -2px; }
+.lib-card[data-selected="true"] .lib-media { transform: scale(0.94); }
+
+.lib-play {
+  position: absolute; inset-inline-start: 8px; bottom: 8px; z-index: 2;
+  width: 24px; height: 24px; border-radius: 999px; pointer-events: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); color: #fff;
+  transition: opacity .14s;
+}
+/* Fade the resting play badge while the hover action bar is up so the two don't
+   stack on top of each other (reads as a glitch). */
+.lib-card:hover .lib-play, .lib-card:focus-within .lib-play { opacity: 0; }
+.lib-play svg { width: 11px; height: 11px; }
+
+/* Hover scrim + meta + actions (hover-capable devices only). */
+.lib-scrim {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 38%, transparent 65%);
+  transition: opacity 0.2s;
+}
+.lib-overlay {
+  position: absolute; inset-inline: 10px; bottom: 10px; z-index: 2;
+  display: flex; flex-direction: column; gap: 8px;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 0.18s, transform 0.18s; transition-delay: 40ms;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .lib-card:hover .lib-scrim, .lib-card:focus-within .lib-scrim { opacity: 1; }
+  .lib-card:hover .lib-overlay, .lib-card:focus-within .lib-overlay { opacity: 1; transform: none; pointer-events: auto; }
+}
+.lib-grid[data-select="true"] .lib-overlay, .lib-grid[data-select="true"] .lib-scrim { display: none; }
+.lib-chiprow { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.lib-chip {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; color: #fff;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+  max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lib-when { color: rgba(255, 255, 255, 0.75); font-size: 11px; flex: 0 0 auto; }
+.lib-actions { display: flex; gap: 6px; }
+/* Touch (tablets/large phones too, not just ≤560px): tile action + check
+   buttons need a 44px target. */
+@media (pointer: coarse) { .lib-act, .lib-check { min-width: 44px; min-height: 44px; } }
+.lib-act {
+  width: 30px; height: 30px; border: 0; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); color: #fff;
+  /* WOW-27 — the snap-back fix: `color` was missing from the transition list,
+     so the green "done" recolor popped with no ease. */
+  transition: background 0.12s, transform 0.1s, color 0.2s, box-shadow 0.2s;
+}
+.lib-act:hover { background: rgba(255, 255, 255, 0.24); }
+.lib-act:active { transform: scale(0.94); }
+.lib-act:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lib-act svg { width: 15px; height: 15px; }
+.lib-act[data-danger]:hover { background: var(--rose); }
+/* Lingering wash on the confirmed "done" state (copy success) instead of a
+   bare recolor, plus a spring pop on the icon itself (shared keyframe). */
+.lib-act[data-done="true"] { color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-line); }
+.lib-act[data-done="true"] svg { animation: copy-pop var(--dur-4, .32s) var(--ease-spring, ease) both; }
+@keyframes copy-pop {
+  0%   { transform: scale(.5); opacity: 0; }
+  55%  { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Selection checkbox */
+.lib-check {
+  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 3;
+  width: 22px; height: 22px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.9); background: rgba(0, 0, 0, 0.35);
+  color: transparent; padding: 0;
+  opacity: 0; transition: opacity 0.15s, background 0.15s, transform 0.16s;
+}
+.lib-check svg { width: 13px; height: 13px; }
+/* The check glyph is the ONLY differentiator from the unchecked state (which
+   sets color:transparent above), so it has to clear SC 1.4.11's 3:1 floor.
+   #fff on dark --indigo (#8b93ff) was 2.72:1 — var(--on-accent) is the
+   theme-aware ink that stays legible on an accent fill in both themes. */
+.lib-check[data-checked="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--on-accent); transform: scale(1); }
+.lib-grid[data-select="true"] .lib-check { opacity: 1; }
+@media (hover: hover) { .lib-card:hover .lib-check { opacity: 1; } }
+/* Touch devices have no hover — reveal the hover-gated tile scrim/actions and
+   the select checkbox permanently so they stay reachable without a pointer. */
+@media (pointer: coarse) {
+  .lib-scrim, .lib-overlay { opacity: 1; transform: none; pointer-events: auto; }
+  .lib-check { opacity: 1; }
+}
+
+/* ── Bulk bar + undo toast ──────────────────────────────────────────────── */
+.lib-bulkbar {
+  position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; width: fit-content; z-index: 50;
+  display: flex; gap: 10px; align-items: center; padding: 10px 14px;
+  background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 14px;
+  box-shadow: var(--shadow); animation: lib-rise 0.2s ease;
+}
+@keyframes lib-rise { from { opacity: 0; transform: translateY(12px); } }
+.lib-bulk-count { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.lib-bulk-all { border: 0; background: none; cursor: pointer; font: inherit; font-size: 12.5px; color: var(--indigo); font-weight: 600; padding: 4px 6px; }
+.lib-bulk-all:hover { text-decoration: underline; }
+.lib-bulk-sep { width: 1px; height: 22px; background: var(--border); }
+/* var(--on-accent), not #fff: the destructive confirm label must clear AA, and
+   white on the dark theme's --rose (#fb6f92) is only 2.70:1. */
+.lib-bulk-del {
+  border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+  padding: 8px 16px; border-radius: 10px; background: var(--rose); color: var(--on-accent);
+  transition: filter 0.12s;
+}
+.lib-bulk-del:hover { filter: brightness(1.08); }
+.lib-bulk-cancel {
+  border: 1px solid var(--border); cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+  padding: 7px 14px; border-radius: 10px; background: transparent; color: var(--muted);
+}
+.lib-bulk-cancel:hover { color: var(--ink); border-color: var(--border-strong); }
+/* Phones: the fit-content row (esp. with the armed "Are you sure? Delete N"
+   label) overflows a ~360px viewport — clamp to the viewport and let it wrap. */
+@media (max-width: 560px) {
+  .lib-bulkbar { inset-inline: 8px; width: auto; max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  /* Text buttons in the fixed bulk bar and the time-limited (6s) Undo toast sit
+     well under a 40px tap target (undo ~20px, all/cancel ~23-30px). Floor them
+     to 44px on phones. Grown via padding/min-height rather than negative margin
+     because .lib-undo has overflow:hidden, which would clip an extended hit area.
+     Priority: .lib-undo-btn — it gates destructive-delete recovery. */
+  .lib-undo-btn, .lib-bulk-all, .lib-bulk-cancel {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 12px;
+  }
+  /* Delete was the one control in this row left off the floor above (~33px from
+     `padding: 8px 16px` alone) — the most consequential button in the Library,
+     sitting between two 44px neighbours, so a low mis-tap hit destructive
+     Delete. min-height ONLY, deliberately not the inline-flex treatment its
+     siblings get: a flex container puts the label in an anonymous flex item,
+     where the `text-overflow: ellipsis` this button relies on below (the armed
+     "Are you sure? Delete N" label, ≤560px) stops applying and hard-clips
+     mid-word instead. A plain button already centres its label vertically
+     (measured: 44px box, 14.2/14.8px bands). */
+  .lib-bulk-del { min-height: 44px; }
+}
+
+.lib-undo {
+  /* z above the lightbox (1000/1001): deleting from inside the lightbox must
+     keep the Undo affordance visible. */
+  position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; width: fit-content; z-index: 1100;
+  display: flex; gap: 12px; align-items: center; padding: 10px 14px; overflow: hidden;
+  background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 12px;
+  box-shadow: var(--shadow); animation: lib-rise 0.2s ease;
+  font-size: 13px; color: var(--ink);
+}
+.lib-undo-btn { border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; color: var(--indigo); padding: 2px 4px; }
+.lib-undo-btn:hover { text-decoration: underline; }
+.lib-undo-bar {
+  position: absolute; bottom: 0; inset-inline-start: 0; height: 2px;
+  background: var(--indigo); width: 100%;
+  animation: lib-undo-drain 6s linear forwards;
+}
+@keyframes lib-undo-drain { to { width: 0; } }
+
+/* ── Audio rows ─────────────────────────────────────────────────────────── */
+.lib-audio-list { display: flex; flex-direction: column; gap: 10px; max-width: 760px; animation: lib-in 0.22s ease; }
+.lib-arow {
+  position: relative;
+  display: flex; gap: 14px; align-items: center; padding: 14px 16px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color 0.14s;
+}
+.lib-arow:hover { border-color: var(--border-strong); }
+.lib-arow[data-selected="true"] { outline: 2px solid var(--indigo); outline-offset: -2px; }
+.lib-aplay {
+  width: 40px; height: 40px; flex: 0 0 auto; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--indigo-soft); border: 1px solid var(--indigo-line); color: var(--indigo);
+  transition: filter 0.12s, transform 0.1s;
+}
+.lib-aplay:hover { filter: brightness(1.15); }
+.lib-aplay:active { transform: scale(0.94); }
+.lib-aplay svg { width: 15px; height: 15px; }
+.lib-amain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lib-aprompt { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-awave { height: 32px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.lib-awave span { width: 3px; border-radius: 2px; background: var(--border-strong); flex: 0 0 auto; }
+.lib-awave span[data-on="true"] { background: var(--indigo); }
+.lib-ameta { font-size: 11.5px; color: var(--muted-2); display: flex; gap: 8px; font-variant-numeric: tabular-nums; }
+.lib-aacts { display: flex; gap: 6px; flex: 0 0 auto; }
+.lib-aact {
+  width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.lib-aact:hover { color: var(--ink); border-color: var(--border-strong); }
+.lib-aact[data-danger]:hover { color: var(--rose); border-color: var(--rose-line); background: var(--rose-soft); }
+.lib-aact svg { width: 15px; height: 15px; }
+.lib-acheck { position: static; opacity: 1; flex: 0 0 auto; }
+
+/* ── Skeleton ───────────────────────────────────────────────────────────── */
+.lib-skel {
+  border-radius: var(--radius); aspect-ratio: 1 / 1;
+  background: linear-gradient(100deg, var(--panel) 40%, var(--surface-2) 50%, var(--panel) 60%);
+  background-size: 200% 100%; animation: lib-shimmer 1.4s ease infinite;
+}
+.lib-skel[data-wide="true"] { aspect-ratio: 16 / 9; }
+@keyframes lib-shimmer { to { background-position: -200% 0; } }
+[dir="rtl"] .lib-skel { animation-direction: reverse; }
+
+/* ── Empty states ───────────────────────────────────────────────────────── */
+.lib-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-block: 72px 80px; max-width: 380px; margin-inline: auto; gap: 14px;
+}
+/* WOW-29 — glowing gradient medallion (was a flat tinted tile that read as a
+   disabled placeholder). Layered halo box-shadow + gradient face match the
+   house idiom (dashboard.css .brand-greet-icon); re-tints per tab via the
+   existing --hue plumbing. */
+.lib-empty-ico {
+  position: relative;
+  width: 88px; height: 88px; border-radius: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--hue-soft, var(--indigo-soft)), color-mix(in srgb, var(--hue, var(--indigo)) 4%, transparent));
+  border: 1px solid var(--hue-line, var(--indigo-line));
+  color: var(--hue, var(--indigo));
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--hue, var(--indigo)) 6%, transparent),
+    0 18px 40px -12px color-mix(in srgb, var(--hue, var(--indigo)) 45%, transparent);
+}
+.lib-empty-ico svg {
+  width: 38px; height: 38px;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--hue, var(--indigo)) 40%, transparent));
+}
+.lib-empty-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.lib-empty-sub { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0; }
+/* The fill re-tints per tab through --hue (fuchsia / purple / green / orange,
+   default indigo), and every dark-theme hue in that cycle is a light pastel —
+   #fff label ran 2.7:1 on all of them. var(--on-accent) is the one ink that
+   stays legible across the whole rotation in both themes. */
+.lib-empty-cta {
+  display: inline-flex; align-items: center; height: 38px; padding-inline: 18px;
+  background: var(--hue, var(--indigo)); color: var(--on-accent); border-radius: 10px;
+  font-size: 13.5px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer;
+  transition: filter 0.12s;
+}
+.lib-empty-cta:hover { filter: brightness(1.08); }
+.lib-empty-cta[data-ghost] { background: transparent; color: var(--ink-2); border: 1px solid var(--border-strong); }
+.lib-noresults { text-align: center; padding-block: 64px; color: var(--muted); font-size: 14px; }
+.lib-noresults button { border: 0; background: none; cursor: pointer; font: inherit; color: var(--indigo); font-weight: 600; }
+.lib-noresults button:hover { text-decoration: underline; }
+
+/* ── Presentations tab: deck FILE cards (not the generated images) ─────────── */
+.lib-deck-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.lib-deck-skel { aspect-ratio: 4 / 3; }
+.lib-deck-card {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel, var(--bg-2)); overflow: hidden;
+  box-shadow: var(--shadow-sm), var(--edge-hi);
+  transition: border-color .18s ease, box-shadow .22s var(--ease-out, ease), transform .22s var(--ease-out, ease);
+}
+.lib-deck-card:hover { border-color: var(--orange-line); }
+@media (hover: hover) {
+  .lib-deck-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--orange) 55%, transparent), var(--shadow-lg); }
+  .lib-deck-card:active { transform: translateY(-1px); }
+}
+.lib-deck-open { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; }
+.lib-deck-cover {
+  display: grid; place-items: center; aspect-ratio: 16 / 9;
+  background: var(--orange-soft); color: var(--orange);
+  border-bottom: 1px solid var(--border);
+}
+.lib-deck-cover svg { width: 38px; height: 38px; }
+/* Themed deck cover — a miniature title slide (accent bar + title) mirroring the
+   studio's theme picker chips, rendered when the deck's theme is known. Overrides
+   the flat centered-icon layout above. Colors come from inline styles (theme bg,
+   bar, and a light/dark-aware title ink chosen in JS from the theme's luminance). */
+.lib-deck-cover-themed {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 7px;
+  padding: 0 14%;
+  background-color: var(--orange-soft);
+}
+.lib-deck-cover-bar {
+  width: 28%; height: 4px; border-radius: 2px;
+}
+.lib-deck-cover-title {
+  font-size: 11px; font-weight: 700;
+  max-width: 85%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lib-deck-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 4px; }
+.lib-deck-title {
+  font-size: 14px; font-weight: 650; color: var(--ink); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.lib-deck-meta { font-size: 12px; color: var(--muted); }
+.lib-deck-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px 10px; }
+.lib-deck-dl {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-2); color: var(--ink-2, var(--muted));
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.lib-deck-dl:hover:not(:disabled) { border-color: var(--indigo); color: var(--indigo); }
+.lib-deck-dl:disabled { opacity: .55; cursor: progress; }
+.lib-deck-dl-ico { display: inline-flex; }
+.lib-deck-dl-ico svg { width: 14px; height: 14px; }
+.lib-deck-spin {
+  width: 13px; height: 13px; border-radius: 50%; display: inline-block;
+  border: 2px solid var(--border); border-top-color: var(--indigo);
+  animation: lib-deck-spin .7s linear infinite;
+}
+@keyframes lib-deck-spin { to { transform: rotate(360deg); } }
+.lib-deck-trash {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-inline-start: auto;
+  width: 30px; height: 30px; border-radius: 8px; border: 0;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: color .15s ease, background .15s ease;
+}
+.lib-deck-trash:hover { color: var(--error); background: var(--error-soft); }
+.lib-deck-trash svg { width: 16px; height: 16px; }
+
+/* ── Lightbox ───────────────────────────────────────────────────────────── */
+/* WOW-11 — cinematic vignette backdrop (was a flat rgba(8,6,14,.88) void):
+   a radial glow centered slightly above-middle so the frame reads as a lit
+   stage, not a dead scrim. */
+.glb {
+  position: fixed; inset: 0; z-index: 1000; display: flex;
+  background: radial-gradient(120% 120% at 50% 42%, rgba(20, 16, 42, 0.90), rgba(10, 7, 20, 0.94) 46%, rgba(5, 3, 12, 0.97));
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  animation: glb-in 0.18s ease;
+}
+@keyframes glb-in { from { opacity: 0; } }
+.glb-stage { position: relative; flex: 1; display: grid; place-items: center; padding: 48px; min-width: 0; }
+/* Museum-frame shadow: a deep cast + hairline rim replaces the flat
+   var(--shadow), so the "behold" moment reads as a lit print, not a stock
+   zoom viewer. */
+.glb-media {
+  max-width: 100%;
+  max-height: calc(100vh - 96px); /* fallback for browsers without dvh */
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: glb-pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes glb-pop { from { transform: scale(0.96); opacity: 0.6; } }
+.glb-panel {
+  width: 320px; flex: 0 0 auto; overflow-y: auto;
+  background: var(--panel-solid); border-inline-start: 1px solid var(--border);
+  padding: 22px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 14px; color: var(--ink);
+}
+.glb-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.glb-chip {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--indigo-soft); border: 1px solid var(--indigo-line); color: var(--indigo);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.glb-prompt { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin: 0; user-select: text; word-break: break-word; }
+.glb-date { font-size: 12px; color: var(--muted-2); }
+.glb-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.glb-action {
+  display: inline-flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer; text-decoration: none;
+  font: inherit; font-size: 13px; font-weight: 600;
+  background: var(--panel); border: 1px solid var(--border); color: var(--ink-2);
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.glb-action:hover { color: var(--ink); border-color: var(--border-strong); }
+.glb-action svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.glb-action[data-danger] { color: var(--rose); }
+.glb-action[data-danger]:hover { background: var(--rose-soft); border-color: var(--rose-line); }
+.glb-action[data-done="true"] { color: var(--green); border-color: var(--green-line); }
+.glb-action[data-done="true"] svg { animation: copy-pop var(--dur-4, .32s) var(--ease-spring, ease) both; }
+.glb-btn {
+  /* Absolute within .glb-stage so the controls never overlap the info panel
+     (the panel sits outside the stage in both directions). */
+  position: absolute; z-index: 1001; border: 0; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.12); color: #fff; backdrop-filter: blur(6px);
+  transition: background 0.12s;
+}
+.glb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.glb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.glb-btn svg { width: 20px; height: 20px; }
+.glb-close { top: max(14px, env(safe-area-inset-top)); inset-inline-end: 14px; }
+.glb-nav { top: 50%; transform: translateY(-50%); border-radius: 999px; }
+.glb-nav.prev { left: 16px; }
+.glb-nav.next { right: 16px; }
+[dir="rtl"] .glb-nav.prev { left: auto; right: 16px; }
+[dir="rtl"] .glb-nav.next { left: 16px; right: auto; }
+.glb-sheet { display: none; }
+
+@media (max-width: 919px) {
+  .glb { flex-direction: column; }
+  .glb-stage { padding: 18px; }
+  /* The bottom sheet expands upward to 60vh and shares z-index 1001 with the
+     nav; being later in DOM it would otherwise paint over and swallow the taps
+     of the vertically-centered prev/next. Lift the nav one layer above it. */
+  .glb-nav { z-index: 1002; }
+  .glb-media { max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); }
+  .glb-panel { display: none; }
+  .glb-sheet {
+    display: flex; flex-direction: column; gap: 10px;
+    position: absolute; inset-inline: 0; bottom: 0; z-index: 1001;
+    background: var(--panel-solid); border-radius: 16px 16px 0 0;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    color: var(--ink); max-height: 30vh; overflow: hidden;
+    transition: max-height 0.2s ease;
+  }
+  .glb-sheet[data-open="true"] { max-height: 60vh; max-height: 60dvh; overflow-y: auto; }
+  .glb-sheet-prompt {
+    margin: 0; font-size: 13px; line-height: 1.65; color: var(--ink-2); cursor: pointer;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    /* Match the desktop .glb-prompt (line 519): break long unbroken tokens
+       (pasted URLs, seed hashes) so an expanded sheet prompt can't push past
+       the ~328px sheet content box and overflow horizontally. */
+    overflow-wrap: anywhere;
+  }
+  .glb-sheet[data-open="true"] .glb-sheet-prompt { display: block; }
+  .glb-sheet-acts { display: flex; gap: 8px; }
+  .glb-sheet-acts .glb-action { width: auto; flex: 1; justify-content: center; }
+  /* A flex item won't shrink below its content min-width, so the long labels
+     ("Copy prompt", "Open original") pin each button ~95px wide and the 4-button
+     row overflows a ~343px sheet content box, clipping Delete. Allow shrink and
+     ellipsis the label (the icon keeps flex:0 0 auto, line 522, so it's intact). */
+  .glb-sheet-acts .glb-action { min-width: 0; }
+  .glb-sheet-acts .glb-action span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  /* Keep prev/next reachable on phones — swipe alone has no visible affordance.
+     Compact buttons, still centered over the media area, above the sheet. */
+  .glb-nav { width: 44px; height: 44px; }
+  .glb-nav.prev { left: 8px; }
+  .glb-nav.next { right: 8px; }
+  [dir="rtl"] .glb-nav.prev { left: auto; right: 8px; }
+  [dir="rtl"] .glb-nav.next { left: 8px; right: auto; }
+}
+
+/* ── WOW-34: CSS-only themed tooltip primitive ─────────────────────────────
+   Replaces native title= (OS-grey chrome, ~1.5s delay, breaks dark/light +
+   RTL + brand, dead on touch). Migrate icon-only controls to data-tip= while
+   keeping aria-label for a11y. Revealed on hover/focus after a short delay so
+   it doesn't flash on transient pointer movement. */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  white-space: nowrap;
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1, .12s) var(--ease-out, ease), transform var(--dur-1, .12s) var(--ease-out, ease);
+  transition-delay: .35s;
+  z-index: 50;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* The Close button is pinned ~14px from the viewport top (.glb-close, line 547),
+   so the default tooltip (rendered ABOVE its anchor) is clipped off the top of
+   the window. Drop the Close tooltip BELOW the button instead. Scoped to
+   .glb-close so the vertically-centered prev/next nav tooltips don't regress. */
+.glb-close[data-tip]::after {
+  bottom: auto;
+  top: calc(100% + 6px);
+  transform: translateX(-50%) translateY(-2px);
+}
+.glb-close[data-tip]:hover::after,
+.glb-close[data-tip]:focus-visible::after {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Arabic body text needs taller leading for stacked diacritics. */
+[dir="rtl"] .lib-empty-sub,
+[dir="rtl"] .glb-prompt,
+[dir="rtl"] .glb-sheet-prompt,
+[dir="rtl"] .lib-noresults { line-height: 1.9; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .lib-page { padding: 20px 14px 72px; }
+  .lib-title-row h1 { font-size: 28px; }
+  .lib-search { min-width: 100%; max-width: none; }
+  /* The 13.5px base rule (.lib-search input, specificity 0,1,1) outranks the
+     global iOS-zoom backstop `input,textarea,select { font-size: max(16px,1rem) }`
+     (tokens.css GLOB-1, specificity 0,0,1), so iOS Safari auto-zooms the whole
+     Library on focus. Restore 16px on phones — same fix as spaces.css/auth.css. */
+  .lib-search input { font-size: 16px; }
+  .lib-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  /* Deck cards are wide (title + footer buttons) — one per row on phones. */
+  .lib-deck-grid { grid-template-columns: 1fr; }
+  /* Touch targets ≥44px on phones (overlay actions, audio play/actions). */
+  .lib-act, .lib-aplay, .lib-aact { min-width: 44px; min-height: 44px; }
+  /* The 2-col tile overlay is only ~150-190px wide, but 4 × 44px action buttons
+     + gaps intrinsically need ~194px. Without wrapping, the trailing Delete
+     button overflows and is clipped by .lib-frame{overflow:hidden}. Wrap it to a
+     second row inside the bottom-anchored overlay so every action stays tappable. */
+  .lib-actions { flex-wrap: wrap; }
+  /* Wide (16:9) VIDEO tiles are short (~107px tall at 2-col), so a wrapped
+     two-row action bar (2 × 44px = 88px + chiprow) exceeds the frame and the
+     model chip + top action row get clipped by .lib-frame{overflow:hidden}.
+     For wide tiles only, keep the actions on ONE row and shrink just these
+     on-tile controls to 36px (4 × 36 + 3 × 6 gap = 162px, fits the ~170px
+     overlay at ~410px). The lightbox still offers full 44px targets, so the
+     secondary on-tile controls dropping to 36px is acceptable. Square image
+     tiles keep the 44px targets and wrap behavior above. */
+  .lib-card:has(.lib-frame[data-wide="true"]) .lib-actions { flex-wrap: nowrap; }
+  .lib-card:has(.lib-frame[data-wide="true"]) .lib-act { min-width: 36px; min-height: 36px; }
+  .lib-check { min-width: 44px; min-height: 44px; }
+  .lib-deck-trash { min-width: 44px; min-height: 44px; }
+  .lib-deck-dl { padding: 8px 12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .lib-bulk-del, .lib-bulk-count { font-size: 12px; }
+  .lib-bulk-del { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+}
+
+/* Search clear button: enforce a comfortable touch floor on tablets/phones. */
+@media (max-width: 768px) {
+  .lib-search-clear { min-width: 44px; min-height: 44px; }
+  /* The grown button occupies 6px (inset-inline-end) + 44px = 50px of the
+     field's trailing edge, but the base rule only reserves 32px of trailing
+     padding — 18px of the typed query would run under the button. Widen the
+     reserve to match. Logical property, so RTL mirrors for free. */
+  .lib-search input { padding-inline: 36px 56px; }
+}
+
+/* Narrow phones (≤430px): tighten the grid to a clean 2-col, trim page
+   gutters, and let the search field stack full-width with the toolbar. */
+@media (max-width: 430px) {
+  .lib-page { padding: 16px 12px 72px; }
+  .lib-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .lib-search { min-width: auto; flex: 1 1 100%; max-width: none; }
+}
+
+/* Ultra-narrow phones (≤360px): single column, minimal gutters, and stack
+   the title row so the heading + count don't wrap awkwardly. */
+@media (max-width: 360px) {
+  .lib-page { padding: 12px 8px 56px; }
+  .lib-grid { grid-template-columns: 1fr; }
+  .lib-title-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

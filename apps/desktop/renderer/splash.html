@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
+<title>Pervagans</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: #0B0A13;
+    font-family: -apple-system, "Segoe UI", Roboto, "Segoe UI Arabic", Tahoma, sans-serif;
+    display: grid; place-items: center;
+    -webkit-user-select: none; user-select: none;
+    position: relative;
+  }
+  /* One aurora glow behind the mark — the brand signature, used once. */
+  .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .aurora span { position: absolute; border-radius: 50%; filter: blur(48px); mix-blend-mode: screen; }
+  .aurora span:nth-child(1) { width: 280px; height: 280px; top: -60px; left: -40px; background: radial-gradient(circle, #818CF8, transparent 70%); opacity: .5; }
+  .aurora span:nth-child(2) { width: 260px; height: 260px; top: -40px; right: -50px; background: radial-gradient(circle, #A78BFA, transparent 70%); opacity: .5; }
+  .aurora span:nth-child(3) { width: 240px; height: 240px; bottom: -70px; left: 40%; background: radial-gradient(circle, #8B93FF, transparent 70%); opacity: .42; }
+  .stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .wordmark {
+    font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 40px; font-weight: 400; letter-spacing: -0.018em; line-height: 1;
+    background: linear-gradient(135deg, #818CF8 0%, #9A86FB 50%, #A78BFA 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  /* Brand wordmark is never translated/mirrored — keep it LTR + the serif face
+     even when the rest of the page flips to Arabic/RTL below. */
+  html[dir="rtl"] .wordmark { direction: ltr; font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  .bar { width: 132px; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.10); overflow: hidden; }
+  .bar::after {
+    content: ""; display: block; height: 100%; width: 40%; border-radius: 3px;
+    background: linear-gradient(90deg, #818CF8, #A78BFA);
+    animation: slide 1.15s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes slide { 0% { transform: translateX(-120%); } 100% { transform: translateX(360%); } }
+  .tag { font-family: "Geist", -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: #837E9E; }
+  html[dir="rtl"] .tag { letter-spacing: normal; }
+  @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; } }
+</style>
+</head>
+<body>
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="stage">
+    <div class="wordmark">Pervagans</div>
+    <div class="bar" role="progressbar" aria-label="Loading"></div>
+    <div class="tag" id="tag">Loading your workspace</div>
+  </div>
+  <script>
+    // EN/AR copy: this screen shows before the site itself loads (no access to
+    // the app's own saved locale), so the OS/Electron locale is the best
+    // available signal — same approach as offline.html.
+    (function () {
+      "use strict";
+      if (/^ar\b/i.test(navigator.language || "")) {
+        document.documentElement.setAttribute("lang", "ar");
+        document.documentElement.setAttribute("dir", "rtl");
+        var tag = document.getElementById("tag");
+        tag.textContent = "جاري تحميل مساحة عملك";
+        tag.setAttribute("aria-label", "جاري التحميل");
+      }
+    })();
+  </script>
+</body>
+</html>

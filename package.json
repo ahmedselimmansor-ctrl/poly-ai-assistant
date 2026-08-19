@@ -1,0 +1,6 @@
+{
+  "name": "pervagans-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["packages/*", "mcps/*", "apps/web"]
+}

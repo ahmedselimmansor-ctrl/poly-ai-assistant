@@ -1,0 +1,321 @@
+cloud: gke
+
+image:
+  registry: us-central1-docker.pkg.dev/starlit-braid-497012-q5/pervagans
+  pullPolicy: IfNotPresent
+  tag: v16
+
+frontend:
+  enabled: true
+  replicas: 1
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits:   { cpu: 1000m, memory: 768Mi }
+
+backend:
+  enabled: true
+  replicas: 1
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits:   { cpu: 1500m, memory: 1Gi }
+
+postgres:
+  internal: true
+  storage:
+    size: 10Gi
+    storageClass: standard-rwo
+  resources:
+    requests: { cpu: 200m, memory: 384Mi }
+    limits:   { cpu: 1000m, memory: 1Gi }
+
+mcps:
+  preset: custom
+  enabled:
+    - icd10
+    - mayoclinic
+    - who
+    - cdc
+    - nci
+    - cochrane
+    - clinicaltrials
+    - medrxiv
+    - biorxiv
+    - medlineplus
+    - nejm
+    - bmj
+    - ncbi
+    - fda
+    - frontiers
+    - notion
+    - slack
+    - kaggle
+    - gamma
+    - linkedin
+    - chrome
+    - gmail
+    - gcalendar
+    - huggingface
+    - gdrive
+    - hostinger
+    - godaddy
+    - ms365
+    - jamanetworkopen
+    - jamanetwork
+    - cureus
+    - f1000
+    - wiley-bb
+    - karger-oa
+    - dovepress
+    - phcfm
+    - jkma
+    - ramb
+    - outlook
+    - hubspot
+    - monday
+    - snowflake
+    - stripe
+    - motherduck
+    - vercel
+    - supabase
+    - google-forms
+    - youtube-analytics
+    - facebook-pages
+    - twitch
+    - google-tasks
+    - google-cloud-vision
+    - docusign
+    - google-ads
+    - findymail
+    - vimeo
+    - google-tag-manager
+    - google-meet
+    - lucid
+    - biorender
+    - figma
+    - canva-enterprise
+    - docugenerate
+    - leonardo-ai
+    - spotify
+    - bannerbear
+    - egnyte
+    - google-photos
+    - pdf-co
+    - mux
+    - youtube-data
+    - intercom
+    - smstools
+    - z-api
+    - zoom-admin
+    - help-scout
+    - missive
+    - sendblue
+    - zoho-mail
+    - postmark
+    - twilio
+    - zoom
+    - freshdesk
+    - mixmax
+    - loops-so
+    - telegram
+    - atlassian
+    - ticket-tailor
+    - shopify
+    - carta
+    - sendcloud
+    - drata
+    - microsoft-bookings
+    - brex
+    - clockify
+    - google-workspace-admin
+    - personio
+    - zoho-desk
+    - microsoft-entra-id
+    - google-business-profile
+    - calendly
+    - msdynamics-365-business
+    - rippling
+    - bluesky
+    - bamboohr
+    - toggl-track
+    - gong
+    - expensify
+    - unleashed-software
+    - ashby
+    - cal-com
+    - optimoroute
+    - connectwise-psa
+    - drip
+    - lemlist
+    - mailerlite
+    - copper
+    - customer-io
+    - contactout
+    - elastic-email
+    - lusha
+    - pipeline
+    - wealthbox
+    - salesforce
+    - convertkit
+    - instantly
+    - outreach
+    - msdynamics-365-sales
+    - activecampaign
+    - mailgun
+    - aweber
+    - mastodon
+    - attio
+    - sms-messages
+    - front
+    - wordpress-org
+    - freshsales
+    - zoho-crm
+    - brevo
+    - pipedrive
+    - close
+    - streak
+    - circleback
+    - fireflies
+    - jotform
+    - granola
+    - coda
+    - taiga
+    - snipe-it
+    - typeform
+    - highlevel-oauth
+    - constant-contact
+    - fibery
+    - google-appsheet
+    - dub
+    - microsoft-onenote
+    - microsoft-365-people
+    - teamwork
+    - google-sheets
+    - raindrop
+    - servicenow
+    - meistertask
+    - canvas-lms
+    - google-docs
+    - dart
+    - podio
+    - microsoft-365-planner
+    - motion
+    - microsoft-excel
+    - acuity-scheduling
+    - wati
+    - google-maps-places
+    - surveymonkey
+    - google-slides
+    - freshservice
+    - roam-research
+    - procore
+    - pipefy
+    - tidycal
+    - basecamp
+    - zoho-projects
+    - google-classroom
+    - trello
+    - mixpanel
+    - airtop
+    - harpa-ai
+    - google-cloud
+    - finnhub
+    - chartmogul
+    - google-analytics
+    - hex
+    - metabase
+    - mboum
+    - deepgram
+    - airweave
+    - google-search-console
+    - livekit
+    - axesso-amazon
+    - posthog
+    - ms-power-bi
+    - stytch
+    - jam
+    - doordash
+    - cloudinary
+    - sentry
+    - wordpress-com
+    - context7
+    - datadog
+    - linear
+    - wix
+    - cloudflare-browser
+    - squarespace
+    - telnyx
+    - blogger
+    - ms-sql-server
+    - webflow
+    - firecrawl
+    - digitalocean
+    - cloudflare
+    - postgresql
+    - zerobounce
+    - alpaca
+    - sanity
+    - bitbucket
+    - netlify
+    - ms-azure-sql
+    - qdrant
+    - replicate
+    - aws
+    - fal-ai
+    - nango
+    - prodpad
+    - resend
+    - prisma-postgres
+    - clerk
+    - carbon-arc
+    - link-ai
+    - morningstar
+    - factset
+    - ramp
+    - plaid
+    - perplexity-finance
+    - midpage
+    - cb-insights
+    - mailchimp
+    - eventbrite
+    - discord-bot
+    - bingx
+    - dataforseo
+    - zendesk
+    - resend-mail
+    - quickbooks
+    - xero-accounting
+    - bigcommerce
+    - zoho-books
+    - google-merchant-center
+    - google-contacts
+    - google-chat
+    - webscraping-ai
+
+ingress:
+  enabled: true
+  className: "gce"
+  host: ""
+  tls:
+    enabled: false
+
+# GCE LB + NEGs: health checks and proxied traffic arrive from Google's
+# source ranges, not a namespace. On a Dataplane-V2 (enforcing) cluster the
+# default-deny black-holes them and the frontend/backend NEGs go UNHEALTHY
+# → services OFFLINE. Allow Google's published health-check ranges.
+networkPolicy:
+  gclbHealthCheckRanges:
+    - 35.191.0.0/16
+    - 130.211.0.0/22
+
+secrets:
+  anthropicApiKey: ""
+  googleApiKey: ""
+  openaiApiKey: ""
+  postgresPassword: "pervagans-gke-test-only"
+  postgresUser: pervagans
+  postgresDb: pervagans
+  bootstrapAdminEmail: "ceo@babagemed.com"
+
+serviceAccount:
+  create: true
+  name: ""

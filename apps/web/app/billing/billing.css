@@ -1,0 +1,264 @@
+/* Billing / Plans — a premium, brand-consistent pricing surface.
+   Mirrors the studios' authored depth (full-bleed aurora + serif display +
+   glassy panels) so checkout feels like part of the product, not a bolt-on.
+   All colours come from tokens.css so dark/light + RTL are automatic. */
+
+.bil-page {
+  position: relative;
+  min-height: 100dvh;
+  /* `clip`, NOT `hidden`: a non-visible value on one axis coerces the other to
+     `auto`, which turned this page into a nested viewport-height scroller inside
+     the already-scrolling .main (broken iOS scroll chaining, and .bil-aurora's
+     inset:0 sized to that one screenful so the ambient gradient scrolled away
+     and left the lower plan cards flat). `clip` keeps overflow-y: visible. */
+  overflow-x: clip;
+  /* .main is a fixed-height flex column scroller: without flex-shrink:0 this
+     page compresses back to the viewport and the aurora (inset:0) again covers
+     only the first screenful (same trap as .lib-page / .mcps-shell). */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+/* Full-bleed ambient aurora (same family as the studios), kept low-key so the
+   pricing cards stay the focus. Blurred container = no hard edges. */
+.bil-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(76px);
+  opacity: .9;
+}
+.bil-aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+[data-theme="dark"] .bil-aurora span { mix-blend-mode: screen; }
+.bil-aurora span:nth-child(1) { width: 44vw; height: 44vw; max-width: 560px; max-height: 560px; top: -12%; inset-inline-start: -4%; background: radial-gradient(circle, var(--cyan), transparent 70%); opacity: .34; }
+.bil-aurora span:nth-child(2) { width: 42vw; height: 42vw; max-width: 540px; max-height: 540px; top: -8%; inset-inline-end: -4%; background: radial-gradient(circle, var(--purple), transparent 70%); opacity: .32; }
+.bil-aurora span:nth-child(3) { width: 40vw; height: 40vw; max-width: 520px; max-height: 520px; bottom: -18%; inset-inline-start: 34%; background: radial-gradient(circle, var(--indigo), transparent 70%); opacity: .24; }
+[data-theme="light"] .bil-aurora span:nth-child(1) { opacity: .22; }
+[data-theme="light"] .bil-aurora span:nth-child(2) { opacity: .20; }
+[data-theme="light"] .bil-aurora span:nth-child(3) { opacity: .16; }
+
+/* ── Top bar: back button ─────────────────────────────────────────────────── */
+.bil-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) max(clamp(14px, 4vw, 28px), env(safe-area-inset-right)) 0 max(clamp(14px, 4vw, 28px), env(safe-area-inset-left));
+}
+.bil-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  /* Logical, not `0 15px 0 12px`: the box mirrors under RTL but a physical
+     shorthand does not, so the 12/15 asymmetry (tighter behind the chevron)
+     landed on the wrong side in Arabic. */
+  padding-block: 0;
+  padding-inline: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--panel-solid) 72%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .14s, border-color .14s, background .14s, transform .14s;
+}
+.bil-back:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+  background: color-mix(in srgb, var(--panel-solid) 90%, transparent);
+  transform: translateY(-1px);
+}
+.bil-back:active { transform: translateY(0); }
+.bil-back svg { width: 17px; height: 17px; flex: 0 0 auto; }
+[dir="rtl"] .bil-back svg { transform: scaleX(-1); }
+/* AppShell renders no sidebar drawer and no floating hamburger on /billing, so
+   this chip is the ONLY way back out of the page on a phone — the 40px desktop
+   height is below the 44px touch floor for the single escape hatch. Desktop
+   keeps 40px. */
+@media (max-width: 880px) {
+  .bil-back { min-height: 44px; }
+}
+
+/* ── Content column ───────────────────────────────────────────────────────── */
+.bil-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) max(clamp(16px, 4vw, 28px), env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(clamp(16px, 4vw, 28px), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 5vw, 44px);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.bil-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.bil-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--purple);
+}
+[dir="rtl"] .bil-kicker { letter-spacing: 0; }
+/* Arabic: no letter-spacing (breaks joins) and no faux-bold on the serif display. */
+[dir="rtl"] .bil-title { letter-spacing: 0; }
+.bil-title, .bil-price { font-synthesis: none; font-optical-sizing: auto; }
+.bil-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+[dir="rtl"] .bil-title { font-family: var(--ar-serif, var(--serif)); }
+.bil-sub {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* The usage panel (credit dial) was removed from /billing along with its markup:
+   it is a status readout, not part of choosing a plan, and it pushed the plan
+   cards below the fold. Every rule it owned (.bil-usage*, .bil-dial*,
+   .billing-credit-dial and the billing-credit-pulse keyframes) went with it —
+   verified zero remaining consumers in any .tsx. The usage API call still runs;
+   it identifies the viewer's current plan for the "Current plan" chip. */
+
+/* ── Plan grid ────────────────────────────────────────────────────────────── */
+/* TWO paid plans (Pro, Max) — this was `repeat(4, ...)` from when there were
+   four, which left the two real cards squeezed into the leading half of the row
+   and visibly off-centre. Two equal tracks, capped and auto-margined so the pair
+   sits centred in the page instead of hugging the inline-start edge. */
+.bil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  align-items: stretch;
+}
+/* EVERY plan card gets the gradient ring + brand glow. This was the
+   `[data-featured]` (Pro-only) treatment; Max was left on the plain border and
+   read as unfinished beside it, so it is now the base. */
+.bil-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 26px);
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(color-mix(in srgb, var(--panel-solid) 90%, transparent), color-mix(in srgb, var(--panel-solid) 90%, transparent)) padding-box,
+    linear-gradient(135deg, var(--cyan), var(--purple)) border-box;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 22px 60px -22px color-mix(in srgb, var(--cyan) 45%, transparent), var(--edge-hi, inset 0 1px 0 rgba(255,255,255,.06));
+  transition: border-color .18s, box-shadow .24s var(--ease-out, ease), transform .24s var(--ease-out, ease);
+}
+@media (hover: hover) {
+  /* Hover DEEPENS the brand glow — it must not replace it with the generic panel
+     shadow. `:hover` is (0,2,0) and outranks the (0,1,0) base rule above, so a
+     plain `box-shadow: var(--shadow-lg)` here silently cancelled the ring's glow
+     on hover, which is exactly the treatment the card is styled for. */
+  .bil-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 66px -20px color-mix(in srgb, var(--cyan) 58%, transparent), var(--edge-hi, inset 0 1px 0 rgba(255,255,255,.06));
+  }
+  .bil-card:active { transform: translateY(-1px); }
+}
+.bil-card[data-current] { outline: 1.5px solid var(--green-line); outline-offset: -1px; }
+
+/* `.bil-ribbon` (the Pro "Recommended" pill) was removed along with the featured
+   variant — the cards are identical now and nothing ranks them. */
+
+.bil-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bil-plan-name { margin: 0; font-size: clamp(17px, 2.4vw, 20px); font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.bil-interval { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); }
+.bil-desc { margin: 0; min-height: 2.9em; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+
+.bil-price-row { display: flex; align-items: baseline; gap: 8px; padding: 2px 0 4px; }
+.bil-price { font-family: var(--serif); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--ink); }
+.bil-per { font-size: 14px; color: var(--muted); }
+
+.bil-rule { height: 1px; background: var(--border); margin: 2px 0; }
+
+.bil-feats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bil-feat { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.bil-check {
+  flex: 0 0 auto; margin-top: 1px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+  color: var(--cyan);
+}
+.bil-check svg { width: 12px; height: 12px; }
+
+.bil-cta { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+/* Every plan CTA is the brand-gradient button. This was `.bil-btn--featured`,
+   applied to Pro only; Max got the pale cyan-soft outline variant and read as the
+   lesser option. The `--featured` modifier is gone — it has no consumers left. */
+.bil-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 16px; border-radius: 12px;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  border: 1px solid transparent;
+  background: var(--grad-brand, linear-gradient(135deg, var(--cyan), var(--purple)));
+  color: var(--on-accent, #fff);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--cyan) 55%, transparent);
+  transition: filter .13s, transform .13s, background .13s;
+}
+.bil-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.bil-btn:active { transform: translateY(0); }
+.bil-btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; transform: none; filter: none; }
+.bil-btn--current {
+  min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 12px; border: 1px solid var(--green-line);
+  background: var(--green-soft); color: var(--green);
+  font-size: 14px; font-weight: 700;
+}
+.bil-btn--current svg { width: 15px; height: 15px; }
+.bil-note { margin: 0; font-size: 11px; color: var(--muted-2); text-align: center; }
+
+/* ── Trust footer ─────────────────────────────────────────────────────────── */
+.bil-trust {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 10px 22px;
+  font-size: 12.5px; color: var(--muted);
+}
+.bil-trust-item { display: inline-flex; align-items: center; gap: 7px; }
+.bil-trust-item svg { width: 15px; height: 15px; color: var(--muted); }
+.bil-trust-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted-2); opacity: .6; }
+
+@media (max-width: 560px) {
+  .bil-grid { grid-template-columns: 1fr; gap: 16px; }
+  .bil-trust-dot { display: none; }
+  /* Cards are single-column here, so their body text is the main thing a buyer
+     reads — lift it to the 14px mobile legibility floor (desktop untouched). */
+  .bil-desc { font-size: 13.5px; }
+  .bil-feat { font-size: 13.5px; }
+}
+
+@property --pct { syntax: '<number>'; inherits: false; initial-value: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .bil-card, .bil-back, .bil-btn { transition: none !important; }
+}

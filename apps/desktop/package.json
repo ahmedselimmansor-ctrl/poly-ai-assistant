@@ -1,0 +1,74 @@
+{
+  "name": "pervagans-desktop",
+  "productName": "Pervagans",
+  "version": "1.0.0",
+  "description": "Pervagans — AI workspace for Windows in English and Arabic, with full right-to-left support. A native desktop shell around pervagans.com.",
+  "author": "Pervagans <hello@pervagans.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "homepage": "https://pervagans.com",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "electron-window-state": "^5.0.3"
+  },
+  "devDependencies": {
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.pervagans.desktop",
+    "productName": "Pervagans",
+    "copyright": "Copyright © 2026 Pervagans",
+    "asar": true,
+    "publish": [
+      { "provider": "generic", "url": "https://pervagans.com/download/", "channel": "latest" }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "!**/*.map",
+      "!**/{.eslintrc,.gitignore,README.md}",
+      "!node_modules/**/*.{md,markdown,ts,map}",
+      "!node_modules/**/{test,tests,example,examples,docs,.github}/**",
+      "!node_modules/**/{.eslintrc,.eslintrc.js,.eslintrc.json,.editorconfig,.travis.yml,.nycrc,.babelrc,.npmignore,LICENSE,license,CHANGELOG.md}"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Pervagans-Setup-${version}.${ext}",
+      "publisherName": "Pervagans",
+      "azureSignOptions": {
+        "publisherName": "Pervagans",
+        "endpoint": "${env.AZURE_CODE_SIGNING_ENDPOINT}",
+        "codeSigningAccountName": "${env.AZURE_CODE_SIGNING_ACCOUNT}",
+        "certificateProfileName": "${env.AZURE_CODE_SIGNING_PROFILE}"
+      }
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "differentialPackage": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pervagans",
+      "deleteAppDataOnUninstall": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

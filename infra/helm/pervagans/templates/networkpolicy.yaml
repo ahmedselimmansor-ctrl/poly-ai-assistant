@@ -1,0 +1,257 @@
+{{- if .Values.networkPolicy.enabled }}
+{{/*
+  Zero-trust network policies. Without these, every pod can talk to every
+  other pod and to anything outside the cluster. The rules below:
+
+  1. Default-deny all ingress + egress inside the namespace.
+  2. Frontend: ingress from ingress-controller, egress only to the
+     backend Service and to the cluster DNS.
+  3. Backend: ingress from frontend + ingress-controller, egress to
+     postgres, every mcp-* Service, and the internet (LLM APIs).
+  4. Postgres: ingress only from backend on 5432.
+  5. MCPs: ingress only from backend on the MCP's own port. Egress to the
+     internet (their target sites) + DNS. NO mcp→mcp traffic.
+
+  Requires a CNI that enforces NetworkPolicy (Calico / Cilium /
+  GKE-dataplane-v2 / Azure CNI Overlay with Calico / AWS VPC CNI with
+  enforcement enabled). If your cluster doesn't enforce them, these
+  manifests become no-ops — install will still succeed.
+*/}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-default-deny
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# DNS — everyone in the namespace needs cluster DNS resolution.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-allow-dns
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+---
+# Frontend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/component: frontend
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        {{- range .Values.networkPolicy.ingressFromNamespaces }}
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ . | quote }} }
+        {{- end }}
+        {{- /* Managed-LB (GCE/GCLB) health checks + proxied traffic arrive
+               from Google's source ranges, not a namespace. Without these the
+               default-deny fails the health check → frontend OFFLINE. */}}
+        {{- range .Values.networkPolicy.gclbHealthCheckRanges }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports:
+        - { protocol: TCP, port: 3000 }
+  egress:
+    # Frontend may need to call the backend (SSR) and the internet (fonts).
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: backend
+      ports: [ { protocol: TCP, port: 8080 } ]
+    - to: [ { ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16] } } ]
+      ports: [ { protocol: TCP, port: 443 }, { protocol: TCP, port: 80 } ]
+---
+# Backend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-backend
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/component: backend
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: frontend
+        {{- range .Values.networkPolicy.ingressFromNamespaces }}
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ . | quote }} }
+        {{- end }}
+        {{- /* The backend is now ALSO a direct GCLB backend — the live-voice
+               WebSocket path /api/voice/realtime-ws routes straight to it — so
+               its NEG health check + proxied WS traffic arrive from Google's
+               source ranges, not a namespace. Mirror the frontend rule so the
+               default-deny doesn't black-hole the backend health check. */}}
+        {{- range .Values.networkPolicy.gclbHealthCheckRanges }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports: [ { protocol: TCP, port: 8080 } ]
+    {{- /* Prometheus scrapes /metrics on :8080 from the monitoring namespace.
+           Without this rule the default-deny black-holes the scrape (up==0)
+           and fires a false critical BackendDown for a healthy backend. */}}
+    {{- if .Values.networkPolicy.monitoringNamespaces }}
+    - from:
+        {{- range .Values.networkPolicy.monitoringNamespaces }}
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ . | quote }} }
+        {{- end }}
+      ports: [ { protocol: TCP, port: 8080 } ]
+    {{- end }}
+  egress:
+    # → postgres
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: postgres
+      ports: [ { protocol: TCP, port: 5432 } ]
+    {{- /* Managed DB (Cloud SQL/RDS/Azure DB) over a private IP. The internet
+           egress rule below excludes RFC-1918, so without this the backend
+           cannot reach a 10.x/172.16.x/192.168.x database → total outage. */}}
+    {{- if .Values.networkPolicy.backendEgressCidrs }}
+    - to:
+        {{- range .Values.networkPolicy.backendEgressCidrs }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports: [ { protocol: TCP, port: 5432 } ]
+    {{- end }}
+    # → every MCP. NetworkPolicy v1 doesn't support port ranges, and the
+    # MCP fleet binds to a wide range (6101..6752). The simplest correct
+    # form is a single rule with NO `ports:` clause, which allows ALL
+    # ports on pods matching the selector — locked down to the MCP
+    # workload label so it's still a meaningful policy. The previous
+    # two-rule shape (one with port 6101, one without) was misleading
+    # and the trailing rule was doing all the work anyway.
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: mcp
+    {{- /* → in-cluster OTLP tracing collector. The internet rule below
+           excludes RFC-1918 and only opens 443/80, so a ClusterIP collector
+           on 4317/4318 would otherwise be black-holed and spans dropped. */}}
+    {{- if .Values.tracing.enabled }}
+    {{- $otlpPort := ternary 4318 4317 (eq .Values.tracing.protocol "http/protobuf") }}
+    {{- if .Values.tracing.collectorNamespace }}
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ .Values.tracing.collectorNamespace | quote }} }
+      ports: [ { protocol: TCP, port: {{ $otlpPort }} } ]
+    {{- end }}
+    {{- if .Values.tracing.collectorEgressCidrs }}
+    - to:
+        {{- range .Values.tracing.collectorEgressCidrs }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports: [ { protocol: TCP, port: {{ $otlpPort }} } ]
+    {{- end }}
+    {{- end }}
+    # → internet (LLM APIs, payment providers, etc.)
+    - to: [ { ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16] } } ]
+      ports: [ { protocol: TCP, port: 443 }, { protocol: TCP, port: 80 } ]
+---
+# Postgres
+{{- if .Values.postgres.internal }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-postgres
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/component: postgres
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: backend
+      ports: [ { protocol: TCP, port: 5432 } ]
+{{- end }}
+---
+# MCPs — accept only backend on their own port; no mcp→mcp traffic.
+# Egress: internet (their target sites) + DNS (covered by allow-dns above).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-mcps
+  labels: {{- include "pervagans.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/component: mcp
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/component: backend
+      # NetworkPolicy doesn't allow port ranges, and listing 416 ports here
+      # would be silly. We omit `ports:` so any port on these pods is allowed
+      # from the backend — fine because the backend is the only sender.
+    {{- /* Prometheus scrapes the MCP /metrics from the monitoring namespace.
+           Without this rule the default-deny black-holes the scrape (up==0)
+           and fires a false critical McpDown for a healthy MCP fleet. No
+           `ports:` clause, matching the backend-sender MCP ingress convention
+           (the MCP fleet binds a wide port range). */}}
+    {{- if .Values.networkPolicy.monitoringNamespaces }}
+    - from:
+        {{- range .Values.networkPolicy.monitoringNamespaces }}
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ . | quote }} }
+        {{- end }}
+    {{- end }}
+  egress:
+    {{- /* → in-cluster OTLP tracing collector. MCP containers also receive
+           OTEL_* env vars and export spans; the internet rule below excludes
+           RFC-1918, so a ClusterIP collector would otherwise be black-holed. */}}
+    {{- if .Values.tracing.enabled }}
+    {{- $otlpPort := ternary 4318 4317 (eq .Values.tracing.protocol "http/protobuf") }}
+    {{- if .Values.tracing.collectorNamespace }}
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: {{ .Values.tracing.collectorNamespace | quote }} }
+      ports: [ { protocol: TCP, port: {{ $otlpPort }} } ]
+    {{- end }}
+    {{- if .Values.tracing.collectorEgressCidrs }}
+    - to:
+        {{- range .Values.tracing.collectorEgressCidrs }}
+        - ipBlock: { cidr: {{ . | quote }} }
+        {{- end }}
+      ports: [ { protocol: TCP, port: {{ $otlpPort }} } ]
+    {{- end }}
+    {{- end }}
+    - to: [ { ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16] } } ]
+      ports: [ { protocol: TCP, port: 443 }, { protocol: TCP, port: 80 } ]
+{{- end }}

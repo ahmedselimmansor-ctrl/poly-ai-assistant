@@ -1,0 +1,617 @@
+:root,
+[data-theme="dark"] {
+  /* Tell the browser this is a dark surface so native controls — <select>
+     dropdown popups, scrollbars, spinners — render dark. Without it the option
+     popup defaults to a light background while option text inherits the light
+     --ink, making it invisible (the deck "Slides" menu bug). */
+  color-scheme: dark;
+  /* Aurora — deep indigo-violet dark. A faint violet cast over near-black
+     gives surfaces a premium, modern-AI depth; a true 2-tier elevation
+     (panel-solid → surface-2) and lifted borders keep layering legible.
+     The hero accent is a luminous indigo paired with a soft violet — the
+     cyan/purple gradient idiom now reads indigo→violet everywhere. */
+  --bg: #0b0a13;
+  --bg-2: #07060f;
+  --page-bg: var(--bg);
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-solid: #16131f;
+  --surface-2: #1e1a2c;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --ink: #f5f4fb;
+  --ink-2: #cbc8dc;
+  --muted: #9c95b8;
+  --muted-2: #837e9e;
+  /* Disabled/placeholder foundation — one AA-checked source of truth so
+     disabled controls stop reinventing raw opacity:.4/.5/.55/.65 recipes.
+     Both derive from the per-theme muted ramp, so they re-theme automatically. */
+  --disabled-ink: var(--muted-2); --disabled-opacity: .55; --placeholder: var(--muted);
+  /* --cyan is the primary brand accent (focus ring, nav bar, spinners,
+     buttons) — retuned from teal to a luminous indigo for the Aurora hero.
+     NOTE: --cyan is the LEGACY NAME for the Aurora indigo primary (#818cf8);
+     the var is intentionally NOT renamed to --indigo/--primary to avoid churn
+     across the ~hundreds of call sites that already reference var(--cyan). */
+  --cyan: #818cf8;
+  --cyan-soft: rgba(129, 140, 248, 0.12);
+  --cyan-line: rgba(129, 140, 248, 0.34);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.12);
+  --purple-line: rgba(167, 139, 250, 0.34);
+  --yellow: #f0c674;
+  --yellow-soft: rgba(240, 198, 116, 0.11);
+  --yellow-line: rgba(240, 198, 116, 0.32);
+  --orange: #f4a672;
+  --orange-soft: rgba(244, 166, 114, 0.11);
+  --orange-line: rgba(244, 166, 114, 0.32);
+  --green: #56d39a;
+  --green-soft: rgba(86, 211, 154, 0.11);
+  --green-line: rgba(86, 211, 154, 0.32);
+  /* Extended feature palette — soft + line derivatives pre-computed so
+   * consumers reuse the var(--X-soft)/var(--X-line) idiom. */
+  --indigo: #8b93ff;
+  --indigo-soft: rgba(139, 147, 255, 0.12);
+  --indigo-line: rgba(139, 147, 255, 0.34);
+  --rose: #fb6f92;
+  --rose-soft: rgba(251, 111, 146, 0.11);
+  --rose-line: rgba(251, 111, 146, 0.32);
+  --fuchsia: #e07bef;
+  --fuchsia-soft: rgba(224, 123, 239, 0.11);
+  --fuchsia-line: rgba(224, 123, 239, 0.32);
+  /* Semantic colours — alias the palette so they re-theme automatically. */
+  --error: var(--rose);     --error-soft: var(--rose-soft);     --error-line: var(--rose-line);
+  --success: var(--green);  --success-soft: var(--green-soft);  --success-line: var(--green-line);
+  --warn: var(--yellow);    --warn-soft: var(--yellow-soft);    --warn-line: var(--yellow-line);
+  /* Overlay scrim for modal/drawer backdrops (theme-aware via the light override). */
+  --scrim: rgba(0, 0, 0, 0.55);
+  /* WOW-1 — the signature brand ramp, authored ONCE and propagated everywhere
+     a primary CTA/hero sweep needs it (buttons, sidebar new-chat, account
+     avatar, hero sweep). Light theme retunes the midpoint (see override
+     below) so the violet stays legible on white. Per-studio ramps give each
+     Studio its own on-brand gradient while sharing the same idiom. */
+  --grad-brand: linear-gradient(135deg, var(--cyan), #9a86fb 50%, var(--purple) 100%);
+  --grad-presentation: linear-gradient(135deg, var(--orange), var(--rose));
+  /* WOW-19 — per-space hue set (6-way cycle keyed off a hash of the space id)
+     so Spaces/gallery shelves stop reading as one flavourless violet grid.
+     Each hue ships base/-soft/-line like the core palette above. */
+  --sp-h-0: var(--indigo);       --sp-h-0-soft: var(--indigo-soft);   --sp-h-0-line: var(--indigo-line);
+  --sp-h-1: var(--purple);       --sp-h-1-soft: var(--purple-soft);   --sp-h-1-line: var(--purple-line);
+  --sp-h-2: var(--rose);         --sp-h-2-soft: var(--rose-soft);     --sp-h-2-line: var(--rose-line);
+  --sp-h-3: var(--green);        --sp-h-3-soft: var(--green-soft);   --sp-h-3-line: var(--green-line);
+  --sp-h-4: var(--orange);       --sp-h-4-soft: var(--orange-soft);  --sp-h-4-line: var(--orange-line);
+  --sp-h-5: var(--fuchsia);      --sp-h-5-soft: var(--fuchsia-soft); --sp-h-5-line: var(--fuchsia-line);
+  /* Seed ramps — a consistent spacing scale, content measures + base radius so
+     surfaces stop reinventing magic numbers. */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px;
+  /* DES-2 consolidation — the marketing stack utilities (.mkt-stack-*) used to
+     carry their own --space-* ramp that overlapped the --sp-* seed ramp above
+     (identical except step 5: --sp-5 = 20px vs --space-5 = 24px). Collapsed to
+     ONE 4pt ramp: --sp-* is now canonical and --space-* is a thin alias of it.
+     --space-5 maps to --sp-6 (24px) to preserve the marketing 24px step-5. */
+  --space-1: var(--sp-1); --space-2: var(--sp-2); --space-3: var(--sp-3); --space-4: var(--sp-4);
+  --space-5: var(--sp-6); --space-6: var(--sp-8); --space-7: var(--sp-12); --space-8: var(--sp-16);
+  /* On-accent ink (DES-3) — the single dark tone that stays legible on top of
+     the cyan→purple gradient (buttons, badges, brand bubble). Tokenised so the
+     hardcoded #06121a instances collapse to one source of truth. */
+  --on-accent: #06121a;
+  --content-prose: 760px; --content-wide: 1120px;
+  /* Radius scale — a consistent rounding ramp so skeleton/control primitives
+     stop reaching for ad-hoc 6/8/9/11/16px literals. --radius stays the base. */
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-pill: 999px;
+  /* Fluid page gutter — the single side-padding token for page containers so
+     every surface gets a consistent ~16px mobile gutter (at 360px) that opens
+     to 32px on desktop, instead of reinventing side padding per surface. */
+  --gutter: clamp(16px, 4vw, 32px);
+  /* Control sizing tokens for the .btn primitive (dashboard.css) so new
+     buttons stop drifting across ~25 bespoke recipes. Theme-independent. */
+  --ctl-h-sm: 28px; --ctl-h-md: 34px; --ctl-r: 9px;
+  /* WOW-4 — rebuilt as a 2-layer contact+ambient stack: a crisp 1px contact
+     shadow seats the surface on the page, a tight -6px mid shadow gives
+     material thickness, and the original 60px ambient blur (retuned from the
+     single-layer 70px/rgba(6,4,24,.62) plate) supplies the soft cast. Pair
+     with --edge-hi (a hairline top highlight) on any surface that wants the
+     "lit glass" edge — composer, modal, popover, sidebar rail, user bubble. */
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 16px -6px rgba(0, 0, 0, .5), 0 24px 60px -12px rgba(4, 2, 20, .7);
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, .06);
+  /* Theme-aware elevation ramp — replaces hardcoded near-black marketing
+     shadows that read as smudges on the light theme (light values overridden
+     below). sm = floating card/mock, lg = hero frame/drawer, nav = scrolled
+     sticky-nav lift. */
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, .18);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, .18), 0 40px 80px -20px rgba(0, 0, 0, .35);
+  --shadow-nav: 0 6px 24px rgba(0, 0, 0, .45);
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ar-sans: "IBM Plex Sans Arabic", "Geist", system-ui, sans-serif;
+  --ar-serif: "Amiri", "Instrument Serif", ui-serif, Georgia, serif;
+  /* WOW-5 — the motion spine. --ease was referenced as a fallback (`var(--ease,
+     ease)`) app-wide but NEVER declared, so every consumer silently fell back
+     to the browser's linear/ease default. Declaring it here (aliased to
+     --ease-out) makes every existing `var(--ease, …)` call site light up with
+     the intended curve with zero changes at the call site. --ease-spring is
+     for press/pop moments (buttons, copy-pop, composer focus), --ease-in-out
+     for continuous/looping motion (shimmer, breathing glows). */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease: var(--ease-out);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+  /* WOW-6 — shared "media develops in" duration; keyframe ps-media-reveal is
+     declared as a top-level @keyframes below (custom properties can't hold
+     keyframe bodies). Consumers: dashboard.css msg-media-img/video,
+     presentation .dk-card-img. */
+  --dur-reveal: .6s;
+  /* WOW-7 — shared shimmer sweep duration for every skeleton (chat media,
+     gallery cards, deck cards, feature cards) so the "thinking" beat reads as
+     one system instead of 6 divergent speeds/angles. */
+  --dur-shimmer: 1.6s;
+  /* WOW-8 — modular type scale (fluid clamp() above --text-base) + the
+     Instrument Serif display utility. .serif-display is theme/dir agnostic;
+     RTL serif headings should still prefer var(--ar-serif) at the call site
+     (see the [dir="rtl"] serif rules above) — this utility only supplies the
+     Latin serif + the shared display metrics (tight tracking, balanced wrap,
+     no faux-bold synthesis). */
+  --text-sm: .8125rem;
+  --text-base: .9375rem;
+  --text-lg: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --text-xl: clamp(1.25rem, 1.15rem + .5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(2rem, 1.6rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.5rem, 1.9rem + 3vw, 3.5rem);
+}
+[data-theme="light"] {
+  color-scheme: light; /* native controls render light to match the light theme */
+  /* Aurora light — clean white with the faintest indigo cast; the hero
+     accent is a strong indigo (indigo-600) that stays legible on white. */
+  --bg: #fbfbfe;
+  --bg-2: #edeef8;
+  --page-bg: var(--bg);
+  --panel: rgba(24, 18, 56, 0.025);
+  --panel-solid: #ffffff;
+  --surface-2: #f5f5fc;
+  --border: rgba(24, 18, 56, 0.10);
+  --border-strong: rgba(24, 18, 56, 0.19);
+  --grid-line: rgba(24, 18, 56, 0.04);
+  --ink: #0e0c1a;
+  --ink-2: #38334d;
+  --muted: #5f5978;
+  --muted-2: #6c6685;
+  /* On-accent ink in light mode: white text stays legible on the indigo→violet
+     gradient CTA (the dark dark-mode --on-accent fails AA on the light ramp). */
+  --on-accent: #fff;
+  --cyan: #4f46e5;
+  --cyan-soft: rgba(79, 70, 229, 0.08);
+  --cyan-line: rgba(79, 70, 229, 0.28);
+  --purple: #6d28d9;
+  --purple-soft: rgba(109, 40, 217, 0.08);
+  --purple-line: rgba(109, 40, 217, 0.28);
+  /* Darkened from #a9760a (~3.7:1, failed AA as small text) to ~5:1 so --yellow
+     / --warn text (warning badges, active yellow item, admin, syntax) is legible
+     in light mode. Dark theme yellow is unchanged. */
+  --yellow: #8a5d00;
+  --yellow-soft: rgba(138, 93, 0, 0.08);
+  --yellow-line: rgba(138, 93, 0, 0.28);
+  --orange: #a85b15;
+  --orange-soft: rgba(168, 91, 21, 0.08);
+  --orange-line: rgba(168, 91, 21, 0.28);
+  --green: #157040;
+  --green-soft: rgba(21, 112, 64, 0.08);
+  --green-line: rgba(21, 112, 64, 0.28);
+  --indigo: #4338ca;
+  --indigo-soft: rgba(67, 56, 202, 0.08);
+  --indigo-line: rgba(67, 56, 202, 0.28);
+  --rose: #c01a43;
+  --rose-soft: rgba(192, 26, 67, 0.08);
+  --rose-line: rgba(192, 26, 67, 0.28);
+  --fuchsia: #a21caf;
+  --fuchsia-soft: rgba(162, 28, 175, 0.08);
+  --fuchsia-line: rgba(162, 28, 175, 0.28);
+  --shadow: 0 14px 44px rgba(30, 24, 70, 0.12);
+  /* Light-theme elevation: soft indigo-tinted shadows (~.06-.14) — Stripe/Linear
+     range — instead of the dark theme's heavy black plates. */
+  --shadow-sm: 0 8px 24px rgba(30, 24, 70, .08);
+  --shadow-lg: 0 2px 8px rgba(30, 24, 70, .06), 0 30px 60px -20px rgba(30, 24, 70, .14);
+  --shadow-nav: 0 6px 24px rgba(30, 24, 70, .08);
+  --scrim: rgba(15, 14, 30, 0.45);
+  /* WOW-4 light override — the dark theme's hairline top-highlight (--edge-hi)
+     inverts on light surfaces: instead of a faint white sheen on near-black,
+     light panels get a brighter near-white inset that reads as a soft paper
+     lip rather than a seam. WOW-35c's colored inner-light on light-mode
+     cards/composer consumes this same token. */
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, .5);
+  /* WOW-1 light override — retune --grad-brand's midpoint from the dark
+     theme's #9a86fb to a deeper #7c6df0 so the violet stop keeps enough
+     contrast against white/near-white surfaces (the dark-tuned midpoint
+     reads washed-out on light panels). --grad-presentation is built from the
+     core palette vars, which already re-theme themselves, so only the
+     literal-hex brand ramp needs a light-specific override. */
+  --grad-brand: linear-gradient(135deg, var(--cyan), #7c6df0 50%, var(--purple) 100%);
+}
+/* WOW-35a — warm the light-theme base from flat white to "luminous paper".
+   dashboard.css paints `html, body { background: var(--page-bg) }`; --page-bg
+   must stay a solid colour (gallery.css:83 feeds it through color-mix(), which
+   requires a <color>, not a gradient) so the warmth is layered on here via a
+   dedicated, higher-specificity body rule instead of overriding the token. */
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #fbfbfe, #f4f4fc);
+}
+
+/* ── Global base text size + mobile type floor (foundation) ─────────────────
+   Adopt the modular scale's --text-base (15px) as the single inherited body
+   size so meta/body text has one source of truth instead of per-component
+   defaults. 15px matches the app's established base (lib/artifact-frame.ts).
+   On phones (≤640px) the smallest scale step (--text-sm) is bumped to 14px so
+   any surface that consumes var(--text-sm) clears the mobile legibility floor;
+   desktop keeps .8125rem/13px unchanged. */
+body { font-size: var(--text-base); }
+@media (max-width: 640px) {
+  :root { --text-sm: .875rem; }
+}
+
+/* ── WOW-2: per-model brand identity ──────────────────────────────────────
+   brandMark() already renders each provider's true logo colour, but every
+   active row/check/pill in the model picker hardcoded cyan. This map gives
+   each brand its own ink/soft/line triple (soft = 14% tint for fills, line =
+   40% for borders) so `data-brand="…"` on a row/pill instantly re-skins the
+   active/hover state to the provider's real colour. Brand identity holds
+   regardless of light/dark — these are unscoped to [data-theme] on purpose
+   (a brand's colour shouldn't flip when the user toggles theme); consumers
+   that need extra dark/light contrast fall back through var(--brand-ink,
+   var(--cyan)) idiom, so an unmapped brand (openai/xai/happyhorse) just
+   inherits the theme's --cyan/--cyan-soft/--cyan-line as before. */
+[data-brand="anthropic"] {
+  --brand-ink: #d97757;
+  --brand-soft: rgba(217, 119, 87, 0.14);
+  --brand-line: rgba(217, 119, 87, 0.4);
+}
+[data-brand="deepseek"] {
+  --brand-ink: #4d6bfe;
+  --brand-soft: rgba(77, 107, 254, 0.14);
+  --brand-line: rgba(77, 107, 254, 0.4);
+}
+[data-brand="google"] {
+  --brand-ink: #9168c0;
+  --brand-soft: rgba(145, 104, 192, 0.14);
+  --brand-line: rgba(145, 104, 192, 0.4);
+}
+[data-brand="alibaba"] {
+  --brand-ink: #6f69f7;
+  --brand-soft: rgba(111, 105, 247, 0.14);
+  --brand-line: rgba(111, 105, 247, 0.4);
+}
+[data-brand="bytedance"] {
+  --brand-ink: #ef4444;
+  --brand-soft: rgba(239, 68, 68, 0.14);
+  --brand-line: rgba(239, 68, 68, 0.4);
+}
+[data-brand="zhipu"] {
+  --brand-ink: #0ea5e9;
+  --brand-soft: rgba(14, 165, 233, 0.14);
+  --brand-line: rgba(14, 165, 233, 0.4);
+}
+
+/* WOW-8 — the signature Instrument Serif display utility: weight pinned to
+   400 (var(--serif) elements historically got faux-bolded at 600/700, which
+   synthesizes a bad-looking weight the typeface doesn't ship), tight tracking
+   + balanced wrap for headline-scale text. Latin-only by design — Arabic
+   serif headings keep using var(--ar-serif) directly via the [dir="rtl"]
+   rules below/above (Amiri doesn't share Instrument Serif's metrics, so a
+   single shared utility class would mis-set line-height/tracking for one
+   script or the other). */
+.serif-display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  letter-spacing: -.018em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+[dir="rtl"] body { font-family: var(--ar-sans); }
+/* Arabic hero + page headings must use the Arabic serif, not the Latin
+   Instrument Serif (which falls back to Georgia for Arabic glyphs). */
+[dir="rtl"] .greet,
+[dir="rtl"] .brand-greet .b1,
+[dir="rtl"] h1,
+[dir="rtl"] .mcps-section-title,
+[dir="rtl"] .connector-meta h1,
+[dir="rtl"] .mcp-detail h1,
+[dir="rtl"] .admin-stat .val { font-family: var(--ar-serif); }
+/* Arabic needs more leading than Latin to clear its ascenders/diacritics. */
+[dir="rtl"] .md-body,
+[dir="rtl"] .msg-assistant { line-height: 1.95; }
+
+/* Direction-aware Arabic typography (not page-direction). Chat messages
+   self-orient per message via dir="auto", so in an English-locale (LTR) page
+   an Arabic assistant/user message resolves RTL internally but NONE of the
+   [dir="rtl"] page rules above match — the Arabic text then renders in the
+   Latin (Geist) stack, where Arabic punctuation (، ؛ ؟ «») falls back to a
+   non-matching font with wrong metrics/baselines. :dir(rtl) targets the
+   resolved direction of the element itself, so per-message Arabic always gets
+   the IBM Plex Sans Arabic glyphs + proper leading regardless of page locale.
+   These rules also subsume the [dir="rtl"] cases above for chat prose. */
+.md-body:dir(rtl),
+.md-body :dir(rtl),
+.msg-text:dir(rtl),
+.msg-assistant:dir(rtl) {
+  font-family: var(--ar-sans);
+  line-height: 1.95;
+  letter-spacing: 0; /* letter-spacing breaks Arabic joins; force neutral */
+}
+
+/* Arabic shaping quality: explicitly enable required/contextual ligatures
+   (e.g. lam-alef) and kerning, which Windows/Chrome can otherwise under-shape,
+   and turn on optimizeLegibility for clean joins. Scoped to chat prose; these
+   features are harmless for Latin so we apply them broadly to .md-body.
+   We do NOT touch numeral forms here, so Western Arabic digits are preserved. */
+.md-body,
+.msg-text {
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  font-variant-ligatures: common-ligatures contextual;
+  text-rendering: optimizeLegibility;
+}
+
+/* Global keyboard focus ring. Most interactive elements removed their
+   outline without a replacement, leaving keyboard users with no visible
+   focus. :focus-visible only shows on keyboard nav (not mouse clicks). */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+/* Text fields strip their outline app-wide with only a faint border-colour
+   change for focus, which bypasses the keyboard ring above. Restore a real
+   ring inset into the box (no layout shift); uses the local accent hue on
+   feature pages, cyan elsewhere. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--hue-ink, var(--cyan));
+  outline-offset: -1px;
+}
+
+/* Respect users who ask for reduced motion (vestibular sensitivity) —
+   the infinite pulse/bounce/skeleton loops and all transitions are
+   neutralised. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Global navigation progress bar (components/NavProgress.tsx) ──────────
+   Thin gradient bar pinned to the viewport top; flashes on every route
+   change so a click gives instant "loading" feedback. Anchored with the
+   logical `inset-inline-start` (not physical `left`) so the bar grows away
+   from the reading origin in both directions — otherwise on the Arabic UI it
+   still grew left→right while dashboard.css's logical decorations (the
+   rounded tip via border-*-end-radius and the glowing leading comet at
+   inset-inline-end) resolved onto the anchored end, leaving the growing tip
+   square and unlit. */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  height: 2.5px;
+  width: 0;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  box-shadow: 0 0 10px var(--cyan-line);
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+}
+.nav-progress[data-phase="run"]  { width: 80%;  opacity: 1; }
+.nav-progress[data-phase="done"] { width: 100%; opacity: 1; }
+.nav-progress[data-phase="idle"] { width: 0;    opacity: 0; }
+
+/* ── WOW-6: shared media-reveal keyframe ───────────────────────────────────
+   The "picture develops in" beat (blur+brightness develop), standardized so
+   chat media and deck card images all animate identically instead of chat's
+   old sub-perceptual 1.5%-scale fade. Consumers: `animation: ps-media-reveal
+   var(--dur-reveal, .6s) var(--ease-out) both;` on .msg-media-img,
+   .msg-media-video, and .dk-card-img. Stagger a batch via nth-child
+   animation-delay at the call site. */
+@keyframes ps-media-reveal {
+  0%   { opacity: 0; transform: scale(1.04); filter: blur(10px) brightness(1.25); }
+  60%  { opacity: 1; filter: blur(2px) brightness(1.05); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+/* ── Reusable spinner + route loading state (used by per-route loading.tsx) ── */
+@keyframes ps-spin { to { transform: rotate(360deg); } }
+.ps-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--border-strong);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: ps-spin 0.7s linear infinite;
+}
+.ps-loading {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ── Skeleton loading system ────────────────────────────────────────────────
+   The project-wide professional replacement for the plain spinner. Pure CSS
+   (no JS) so a server-component `loading.tsx` can use it. The tint derives from
+   --ink, so it adapts to light/dark automatically. Compose the primitives into
+   page-shaped skeletons via the <Skel>/<SkelText> components. */
+/* WOW-7 — standardized sweep (was -100%→200% at a bespoke 1.5s; this is the
+   one keyframe every skeleton in the app now shares — chat media, gallery
+   cards, deck cards, feature cards — replacing 6+ divergent
+   speeds/angles/directions). Consumers migrate their own background-image to
+   `linear-gradient(110deg, transparent 32%, var(--hue-soft, var(--cyan-soft))
+   50%, transparent 68%)` at `background-size:220% 100%` so the highlight band
+   is on-brand-hue instead of monochrome grey; --dur-shimmer/--ease-in-out
+   drive the timing. */
+@keyframes ps-skel-shimmer {
+  0%   { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+.skel {
+  --skel-base: color-mix(in srgb, var(--ink) 8%, transparent);
+  --skel-hi: color-mix(in srgb, var(--ink) 15%, transparent);
+  display: block;
+  flex: none;
+  /* Mobile-safety backstop for EVERY consumer, and the primitive-level fix for
+     "skeleton hardcodes a desktop size". Page skeletons legitimately size
+     themselves in px to match a real element (`w={460}` for a subtitle,
+     `w={360}` for a hero title); on a 375px phone that px width is wider than
+     the column, and because html/body are `overflow-x: clip` (GLOB-2) the
+     overflow does not even scroll — it is silently sheared off, so the phone
+     gets a clipped desktop bar instead of a placeholder. Capping at the
+     container makes every such block shrink exactly like the real text line it
+     stands in for, in one rule, instead of each skeleton re-deriving it. */
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background-color: var(--skel-base);
+  background-image: linear-gradient(110deg, transparent 32%, var(--skel-hi) 50%, transparent 68%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: ps-skel-shimmer var(--dur-shimmer) var(--ease-in-out) infinite;
+}
+/* On RTL pages (/ar) the sweep has to run WITH the reading direction (right →
+   left). Two halves, and only having the first is a half-mirror: reversing the
+   keyframe moves the highlight the right way, but the 110deg band is itself
+   tilted, so it still leans against the text. 70deg is the horizontal
+   reflection of 110deg (the stop list is symmetric about 50%, so the 250deg
+   reflection and 70deg are the same gradient). Same mirror-the-decoration
+   technique dashboard.css uses for .msg-media-skeleton and the sb-wordmark
+   ramps. */
+[dir="rtl"] .skel {
+  animation-direction: reverse;
+  background-image: linear-gradient(70deg, transparent 32%, var(--skel-hi) 50%, transparent 68%);
+}
+/* Shape variants */
+.skel-line     { height: 12px; border-radius: var(--radius-sm); }
+.skel-line.sm  { height: 9px; }
+.skel-line.lg  { height: 16px; }
+.skel-title    { height: 26px; border-radius: var(--ctl-r); }
+.skel-title.lg { height: 36px; }
+.skel-circle   { border-radius: 50%; }
+.skel-chip     { height: 26px; border-radius: var(--radius-pill); }
+.skel-btn      { height: 40px; border-radius: var(--radius); }
+.skel-card     { border-radius: var(--radius-lg); min-height: 96px; }
+/* Composition helpers */
+.skel-stack { display: flex; flex-direction: column; gap: 10px; }
+.skel-row   { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.skel-grid  { display: grid; gap: 16px; }
+/* <SkelCard>'s glass shell. It used to be a block of inline styles inside the
+   component, which meant it hardcoded radius 16 / padding 18 and could not
+   shed padding on a phone the way the real glass cards it stands in for do.
+   Same values on desktop; tokenised and responsive here. */
+.skel-card-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+/* Mobile-safety backstop for the base primitives: any multi-column grid built
+   on .skel-grid collapses to one column on phones so future consumers can't
+   overflow a narrow viewport. */
+@media (max-width: 640px) {
+  .skel-grid { grid-template-columns: 1fr; }
+  .skel-card-shell { padding: 14px; gap: 10px; }
+}
+/* Full-bleed page-skeleton container (mirrors the .ps-loading footprint). */
+.ps-skel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(20px, 4vw, 40px);
+  animation: ps-skel-fade 0.3s var(--ease, ease) both;
+}
+@keyframes ps-skel-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  /* The global reset above (tokens.css:381) already collapses every animation
+     to 0.001ms; these kill the shimmer by name so nothing is left running.
+     `background-image: none` is the part that is easy to miss: stopping the
+     animation does not remove the gradient, it FREEZES it at
+     background-position 0, which parks the 220%-wide band so its highlight
+     sits off past the right edge and leaves a lopsided static ramp across
+     every block. A flat tint is the honest still-frame of a shimmer, and it
+     keeps the placeholder reading as one uniform "not here yet" surface.
+     The [dir="rtl"] selector has to be repeated: the RTL mirror above sets
+     background-image at (0,2,0), so a bare `.skel` here would lose to it and
+     Arabic reduced-motion users would keep the frozen ramp. */
+  .skel,
+  [dir="rtl"] .skel { animation: none; background-image: none; }
+  .ps-skel { animation: none; }
+}
+/* Windows High Contrast (forced-colors) replaces every author background with
+   a system color, so a tint-only skeleton collapses into the page and the user
+   is left with a blank screen and no loading feedback at all — the exact
+   failure the skeleton system exists to prevent. Trade the tint for a
+   system-colored outline, which forced-colors preserves. Safe to add a border
+   because box-sizing is border-box app-wide (GLOB-2), so the block keeps its
+   footprint and the skeleton still reserves the real geometry. */
+@media (forced-colors: active) {
+  /* [dir="rtl"] repeated for the same specificity reason as the
+     reduced-motion block above. */
+  .skel,
+  [dir="rtl"] .skel {
+    background-color: Canvas;
+    background-image: none;
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ── Global mobile safety-net (backstops horizontal-scroll + iOS auto-zoom) ──
+   GLOB-1: iOS Safari auto-zooms into any form control whose font-size is
+   under 16px on focus, jerking the layout. max(16px,1rem) forces a ≥16px
+   effective size app-wide so no field ever triggers the zoom. */
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+/* GLOB-2: box-sizing + overflow reset. text-size-adjust stops mobile
+   browsers inflating font sizes; border-box (inherited everywhere) keeps
+   padded/bordered boxes from overflowing their track; overflow-x:clip +
+   width:100% on the root elements kills the app-wide horizontal scrollbar
+   WITHOUT making the body a scroll container (unlike `hidden`, which computes
+   overflow-y:auto and can break body-scroll position:sticky — see
+   (marketing)/marketing.css:667-675); the media element cap stops oversized
+   images/svg/video blowing out width. */
+html {
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+html,
+body {
+  overflow-x: clip;
+  overflow-clip-margin: 0;
+  width: 100%;
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}

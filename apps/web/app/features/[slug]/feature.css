@@ -1,0 +1,1846 @@
+/* Per-feature workspace page.
+ *
+ * Layout: hero (emoji + title + lead) on top, then a 2-column grid of cards
+ * (Instructions | Files / Skills | Connectors). Single-column under 880px.
+ *
+ * Each .feat-card is a self-contained panel matching the second mockup the
+ * user shipped — rounded border, padded header with title + action button,
+ * body with the actual content (textarea, file list, skill toggles, etc.).
+ */
+
+.feat-shell {
+  --hue-bg:   transparent;
+  --hue-line: var(--border);
+  --hue-ink:  var(--ink);
+  padding: 24px 32px;
+  /* width:100% is load-bearing: flex item in .app-main (flex-column) whose
+   * `margin: 0 auto` auto cross-margins disable stretch — without it the shell
+   * shrinks to its content (~760px), not filling the column. See .mcps-shell. */
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+/* Hero color theming — one accent per category. The shell's --hue-* vars
+ * cascade into every child .feat-card so the active feature's color is
+ * consistent across the page. */
+.feat-shell[data-color="cyan"]   { --hue-bg: var(--cyan-soft);   --hue-line: var(--cyan-line);   --hue-ink: var(--cyan);   }
+.feat-shell[data-color="purple"] { --hue-bg: var(--purple-soft); --hue-line: var(--purple-line); --hue-ink: var(--purple); }
+.feat-shell[data-color="yellow"] { --hue-bg: var(--yellow-soft); --hue-line: var(--yellow-line); --hue-ink: var(--yellow); }
+.feat-shell[data-color="green"]  { --hue-bg: var(--green-soft);  --hue-line: var(--green-line);  --hue-ink: var(--green);  }
+.feat-shell[data-color="blue"]   { --hue-bg: var(--indigo-soft); --hue-line: var(--indigo-line); --hue-ink: var(--indigo); }
+.feat-shell[data-color="pink"]   { --hue-bg: var(--rose-soft);   --hue-line: var(--rose-line);   --hue-ink: var(--rose);   }
+.feat-shell[data-color="orange"] { --hue-bg: var(--orange-soft); --hue-line: var(--orange-line); --hue-ink: var(--orange); }
+.feat-shell[data-color="red"]    { --hue-bg: var(--rose-soft);   --hue-line: var(--rose-line);   --hue-ink: var(--rose);   }
+.feat-shell[data-color="teal"]   { --hue-bg: var(--cyan-soft);   --hue-line: var(--cyan-line);   --hue-ink: var(--cyan);   }
+.feat-shell[data-color="amber"]  { --hue-bg: var(--yellow-soft); --hue-line: var(--yellow-line); --hue-ink: var(--yellow); }
+.feat-shell[data-color="indigo"] { --hue-bg: var(--indigo-soft); --hue-line: var(--indigo-line); --hue-ink: var(--indigo); }
+.feat-shell[data-color="rose"]   { --hue-bg: var(--rose-soft);   --hue-line: var(--rose-line);   --hue-ink: var(--rose);   }
+.feat-shell[data-color="fuchsia"]{ --hue-bg: var(--fuchsia-soft);--hue-line: var(--fuchsia-line);--hue-ink: var(--fuchsia);}
+
+.feat-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 16px;
+  /* WOW-28: real depth instead of a flat hue wash — a top-lit gradient over the
+     solid panel plus the house sm shadow, matching .feat-empty-orb-icon's
+     lit-glass language elsewhere on the page. */
+  background: linear-gradient(180deg, var(--hue-bg), transparent), var(--panel-solid);
+  border: 1px solid var(--hue-line);
+  box-shadow: var(--shadow-sm);
+}
+.feat-emoji {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  /* WOW-28: glowing gradient badge (was a flat var(--panel) tile) — same
+     lit-glass recipe as .feat-empty-orb-icon/.feat-subsb-new, reusing the
+     --hue-ink already in scope on every feature page. */
+  background: linear-gradient(150deg, color-mix(in srgb, var(--hue-ink, var(--cyan)) 22%, var(--panel-solid)), var(--panel-solid));
+  border: 1px solid var(--hue-line, var(--border));
+  color: var(--hue-ink);
+  box-shadow: 0 10px 28px -14px var(--hue-ink, var(--cyan)), inset 0 1px 0 rgba(255, 255, 255, .1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.feat-hero-text h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  color: var(--hue-ink);
+}
+/* WOW-28: gradient-sweep the hero title from ink into the feature hue instead
+   of a flat --hue-ink fill, matching the empty-state title treatment above. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .feat-hero-text h1 {
+    background: linear-gradient(118deg, var(--ink), var(--hue-ink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  [dir="rtl"] .feat-hero-text h1 {
+    background: linear-gradient(242deg, var(--ink), var(--hue-ink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+.feat-hero-text .lead { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+.feat-err {
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--error-line);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13px;
+}
+
+/* ── WOW-16: shared conic-border "studio ring" primitive ──────────────────
+   Any studio composer wraps its outer box with `.studio-composer` (position:
+   relative) and drops a `<div class="studio-ring" />` inside it; the ring
+   reads --studio-a1/--studio-a2/--studio-a3 (set by each studio, e.g.
+   Presentation's orange→rose) so "the box comes alive when you type" is
+   shared across studios. Falls back to the app cyan/purple/indigo triad when
+   a studio hasn't set its own accents. @property --a + @keyframes studio-ring-spin
+   drive the rotating conic-gradient angle. */
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes studio-ring-spin {
+  to { --a: 360deg; }
+}
+.studio-composer { position: relative; }
+/* .studio-ring is a real element (a sibling <div>), not a pseudo-element —
+   dropped `content` (a no-op outside ::before/::after) that an earlier
+   pseudo-element version of this ring needed. */
+.studio-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--a, 0deg),
+    transparent 0%,
+    var(--studio-a1, var(--cyan)) 18%,
+    var(--studio-a2, var(--purple)) 40%,
+    var(--studio-a3, var(--indigo)) 60%,
+    transparent 78%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.studio-composer:focus-within .studio-ring {
+  opacity: .55;
+  animation: studio-ring-spin 6s linear infinite;
+}
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 880px) { .feat-grid { grid-template-columns: 1fr; } }
+
+.feat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 180px;
+}
+.feat-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feat-card-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  flex: 1;
+}
+.feat-card-edit, .feat-card-add {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.feat-card-edit:hover, .feat-card-add:hover {
+  background: var(--bg-2);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.feat-card-skel {
+  height: 80px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--bg-2), var(--panel), var(--bg-2));
+  background-size: 200% 100%;
+  animation: feat-skel 1.4s linear infinite;
+}
+@keyframes feat-skel { from { background-position: 0% 0; } to { background-position: -200% 0; } }
+.feat-card-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px 4px;
+  text-align: center;
+}
+
+.feat-instr-input {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color .12s;
+}
+.feat-instr-input:focus { border-color: var(--hue-line); }
+
+.feat-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 16px;
+}
+.feat-save-status { color: var(--muted); font-size: 11px; }
+
+/* Instructions preview — when the user has saved instructions, the card
+ * shows a clickable snippet that opens the editor modal. Two-line clamp
+ * keeps long instructions from blowing out the card height. */
+.feat-instr-preview {
+  width: 100%;
+  text-align: start;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: border-color .12s, background .12s;
+}
+.feat-instr-preview:hover { border-color: var(--hue-line); background: var(--panel); }
+
+/* Modal-scoped instruction textarea — taller than the inline one. */
+.feat-instr-input-modal {
+  min-height: 240px;
+  background: var(--bg-2);
+}
+/* On short / landscape phones a fixed 240px textarea can push the modal's
+ * Cancel/Save footer below the fold. Cap it relative to viewport height. */
+@media (max-width: 560px) {
+  .feat-instr-input-modal { min-height: min(160px, 30vh); }
+}
+
+/* Modal footer — Cancel / primary action layout used by the Instructions
+ * editor dialog. */
+.feat-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.feat-modal-input {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit; font-size: 14px;
+  outline: none;
+  transition: border-color .12s;
+}
+.feat-modal-input:focus { border-color: var(--hue-line, var(--cyan-line)); }
+
+.feat-btn-primary {
+  background: var(--hue-bg, var(--cyan-soft));
+  color: var(--hue-ink, var(--cyan));
+  border: 1px solid var(--hue-line, var(--cyan-line));
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity .12s;
+}
+.feat-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Destructive variant (delete-confirm) — soft error plate matching the primary's
+   soft style, with guaranteed --error contrast. */
+.feat-btn-primary.is-danger { background: var(--error-soft); color: var(--error); border-color: var(--error-line); }
+.feat-btn-secondary {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .12s, color .12s;
+}
+.feat-btn-secondary:hover { border-color: var(--border-strong); color: var(--ink); }
+
+/* Mobile: floor modal footer buttons to the 44px WCAG 2.5.5 touch target. */
+@media (max-width: 560px) {
+  .feat-btn-primary, .feat-btn-secondary {
+    padding: 12px 24px;
+    min-height: 44px;
+  }
+}
+
+/* Files list */
+.feat-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.feat-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+.feat-file-icon { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; display: inline-flex; align-items: center; }
+.feat-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.feat-file-size { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+.feat-file-del {
+  width: 22px; height: 22px;
+  border-radius: 6px; border: 0;
+  background: transparent; color: var(--muted-2);
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+.feat-file-del:hover { background: var(--error-soft); color: var(--error); }
+
+/* Connectors picker — full catalog browser inside the card. */
+.feat-card-tall { min-height: 320px; }
+.feat-conn-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.feat-conn-search {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .12s;
+}
+.feat-conn-search:focus { border-color: var(--hue-line); }
+.feat-conn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.feat-conn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: start;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+  position: relative;
+  min-width: 0;
+}
+.feat-conn-row:hover { background: var(--bg-2); color: var(--ink); }
+.feat-conn-row[data-active="true"] {
+  background: var(--hue-bg);
+  border-color: var(--hue-line);
+  color: var(--hue-ink);
+}
+.feat-conn-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.feat-conn-cat {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.feat-conn-row[data-active="true"] .feat-conn-cat {
+  background: var(--bg-2);
+  border-color: var(--hue-line);
+  color: var(--hue-ink);
+}
+.feat-conn-check {
+  color: var(--hue-ink);
+  flex-shrink: 0;
+}
+.feat-conn-more,
+.feat-conn-empty-row {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ── 3-column layout ──────────────────────────────────────────────────────
+ * Sub-sidebar (sticky, ~240px) | composer & transcript (1fr) | rail (~340px).
+ * The sub-sidebar borders blend into the main app sidebar so the eye reads
+ * the two as one continuous nav surface. Right rail keeps the original
+ * Instructions / Files / Skills / Connectors cards. Mobile collapses
+ * everything into a single column with the sub-sidebar above the chat. */
+
+/* Floating "open settings" FAB shown only on narrow widths. Pinned to
+ * the bottom-right above the composer so it doesn't overlap the chat. */
+
+/* Back-to-home row at the top of every feature sidebar (the top navbar that
+   used to switch sections was removed). */
+.feat-subsb-back {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  margin: 2px 0 6px; padding: 6px 10px; border-radius: 8px;
+  color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; background: transparent;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.feat-subsb-back:hover { color: var(--ink); background: var(--panel); border-color: var(--border); }
+.feat-subsb-back svg { width: 16px; height: 16px; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-back-lbl,
+.pst-sidebar[data-collapsed="true"] .feat-subsb-back-lbl { display: none; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-back,
+.pst-sidebar[data-collapsed="true"] .feat-subsb-back { align-self: center; padding: 6px; }
+/* Top bar — Home on the leading edge, collapse toggle pinned to the trailing
+   edge of the sidebar. */
+.feat-subsb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.feat-subsb-top .feat-subsb-back { margin: 0; }
+.feat-subsb-top .feat-subsb-collapse { flex: 0 0 auto; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-top { flex-direction: column; gap: 4px; }
+/* Collapsed rail: trim inline padding so the 40px account chip / centered icons
+   never clip inside the ~56–60px rail (12px each side left only 36px of inner
+   width). 8px leaves exactly 40px of inner width on the 56px chat/image/video
+   rail (44px on the 60px presentation rail) — but only for children that add no
+   padding of their own, so the account foot zeroes its own inline padding too
+   (see `.feat-subsb[data-collapsed="true"] .sb-foot` below). */
+.feat-subsb[data-collapsed="true"] { padding-inline: 8px; }
+
+/* Brand-mark variant of the header emoji (Image/Video sidebars now show the
+   Pervagans icon instead of a feature glyph in a hued square). */
+.feat-subsb-emoji.feat-subsb-brand {
+  background: none; border: none; box-shadow: none; padding: 0; width: auto; height: auto;
+}
+.feat-subsb-brand .sb-brand-icon { width: 26px; height: 26px; border-radius: 7px; display: block; }
+
+/* Mobile drawer close (X) — hidden on desktop, shown only in the ≤880px drawer
+   treatment, pinned to the drawer's inner top-end edge (mirrors the home
+   sidebar's .sb-mobile-close). */
+.feat-subsb-close { display: none; }
+@media (max-width: 880px) {
+  .feat-subsb-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; z-index: 3;
+    /* Top-RIGHT (trailing) corner; Home stays on the leading (left) edge so the
+       top row reads [Home … X]. */
+    top: calc(10px + env(safe-area-inset-top)); inset-inline-end: 12px; inset-inline-start: auto;
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--panel); color: var(--ink); cursor: pointer;
+  }
+  .feat-subsb-close svg { width: 18px; height: 18px; }
+  /* The desktop collapse toggle is meaningless in the drawer (the X closes it)
+     and would collide with the top-right X — hide it. */
+  .feat-subsb-top .feat-subsb-collapse { display: none; }
+}
+
+/* ── Sub-sidebar ──────────────────────────────────────────────────────── */
+.feat-subsb {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: color-mix(in srgb, var(--panel-solid) 50%, transparent);
+  border-inline-end: 1px solid var(--border-strong);
+  padding: 6px 12px 10px;
+  gap: 8px;
+  overflow: hidden;
+}
+/* Account foot pinned to the bottom of the feature sub-sidebar. */
+.feat-subsb .sb-foot { margin-top: auto; }
+/* Collapsed rail: .sb-foot's own `padding: 12px` (dashboard.css) ate 24px of the
+   40px inner width the rail leaves, so the 40px `.sb-account-compact` chip
+   overflowed and was clipped by `.feat-subsb { overflow: hidden }`. Zero the
+   inline padding only — the vertical 12px stays. Also covers .pst-sidebar, which
+   always carries .feat-subsb. */
+.feat-subsb[data-collapsed="true"] .sb-foot { display: flex; justify-content: center; padding-inline: 0; }
+.feat-subsb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 6px;
+}
+.feat-subsb-emoji {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--hue-bg, var(--bg-2));
+  border: 1px solid var(--hue-line, var(--border));
+  color: var(--hue-ink, var(--ink));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.feat-subsb-emoji svg { width: 20px; height: 20px; }
+.feat-subsb-title { display: flex; flex-direction: column; min-width: 0; }
+.feat-subsb-title .t { font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feat-subsb-title .sub { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.feat-subsb-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 0;
+  /* Bright gradient CTA mirroring the empty-state hero orb icon (glossy hue). */
+  color: var(--on-accent);
+  background:
+    linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,0) 52%),
+    linear-gradient(150deg, color-mix(in srgb, var(--hue-ink, var(--cyan)) 88%, #fff 12%), color-mix(in srgb, var(--hue-ink, var(--cyan)) 78%, #000 22%));
+  box-shadow: 0 8px 22px -8px var(--hue-ink, var(--cyan)), inset 0 1px 0 rgba(255,255,255,.35);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .13s, transform .13s;
+}
+.feat-subsb-new:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.feat-subsb-new svg, .feat-subsb-new .ico { width: 16px; height: 16px; color: var(--on-accent); }
+
+/* Library — NOT a CTA: neutral by default; takes the feature hue only on
+   hover / press / keyboard focus. */
+.feat-subsb-library {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  box-shadow: none;
+  font-weight: 500;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.feat-subsb-library:hover, .feat-subsb-library:active, .feat-subsb-library:focus-visible,
+.feat-subsb-library[data-active] {
+  background: var(--hue-bg, var(--bg-2));
+  border-color: var(--hue-line, var(--border));
+  color: var(--hue-ink, var(--ink));
+  transform: none;
+}
+.feat-subsb-library svg { color: currentColor; }
+
+.feat-subsb-section-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 6px 4px;
+}
+.feat-subsb-empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+.feat-subsb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
+.feat-subsb-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: start;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  position: relative;
+  transition: background .12s, color .12s;
+}
+.feat-subsb-item:hover { background: var(--bg-2); color: var(--ink); }
+.feat-subsb-item[data-active="true"] {
+  background: var(--hue-bg);
+  border-color: var(--hue-line);
+  color: var(--hue-ink);
+}
+.feat-subsb-li { position: relative; display: flex; align-items: center; gap: 4px; }
+.feat-subsb-li .feat-subsb-item { flex: 1; min-width: 0; }
+.feat-subsb-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px; height: 18px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.feat-subsb-item-icon svg { width: 16px; height: 16px; }
+.feat-subsb-item[data-active="true"] .feat-subsb-item-icon { color: inherit; }
+.feat-subsb-item-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Overflow menu trigger — appears on row hover, opens a small popover
+ * with Rename + Delete actions. Replaces the old × delete glyph so the
+ * rename flow has somewhere to land. */
+.feat-subsb-item-menu-btn {
+  width: 24px; height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity .12s, background .12s, color .12s;
+}
+.feat-subsb-li:hover .feat-subsb-item-menu-btn,
+.feat-subsb-li:focus-within .feat-subsb-item-menu-btn,
+.feat-subsb-item-menu-btn[aria-expanded="true"] { opacity: 1; }
+.feat-subsb-item-menu-btn:hover { background: var(--panel); color: var(--ink); }
+
+.feat-subsb-row-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 40;
+  min-width: 160px;
+  padding: 4px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.feat-subsb-row-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+  transition: background .1s, color .1s;
+}
+.feat-subsb-row-menu-item:hover { background: var(--panel); }
+.feat-subsb-row-menu-item.is-danger:hover { background: var(--error-soft); color: var(--error); }
+.feat-subsb-row-menu-item svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── Main chat column ─────────────────────────────────────────────────── */
+.feat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  /* Scroll boundary for flowing content (embedded Library / tall empty state)
+     inside the fixed-height `.feat-shell-2col` (overflow:hidden). No-op for the
+     chat surface: `.feat-chat` is flex:1 and fits `.feat-main` exactly, so its
+     own `.feat-chat-scroll` still owns scrolling and this never scrolls. */
+  overflow-y: auto;
+}
+.feat-main .feat-err {
+  margin: 16px 24px 0;
+}
+
+.feat-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative; /* positioning context for the empty-state aurora */
+}
+.feat-chat-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 24px 12px;
+  position: relative;
+  z-index: 1; /* keep transcript / hero above the aurora layer */
+}
+/* Empty state: center the greeting + composer TOGETHER as one group (like the
+   home composer / a fresh chat), instead of pinning the composer to the very
+   bottom of the page. Once the first message is sent (data-chat="true") the
+   composer falls back to the sticky bottom + scrolling transcript. */
+.feat-chat[data-chat="false"] {
+  justify-content: flex-start;
+  padding-top: clamp(44px, 11vh, 132px);
+}
+.feat-chat[data-chat="false"] .feat-chat-scroll {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding-bottom: 4px;
+}
+/* Short / landscape phones, AND a portrait phone with the soft keyboard open:
+   give the empty state a real scroll boundary so the icon/title/composer
+   don't clip above or below the fold. layout.tsx sets
+   interactiveWidget:"resizes-content" so 100dvh (and this vh-based media
+   query) DOES contract when the keyboard opens — but the previous 640px
+   threshold was too low to reliably catch that case on taller phones (a
+   ~850px-tall phone minus a ~250px keyboard leaves ~600px, but a
+   900px phone with a compact ~180px keyboard leaves ~720px, missing the old
+   640px cutoff entirely). Without this rule firing, the empty state's
+   default flex:0/overflow:visible sizing overflows the shrunk viewport, and
+   the browser's native "scroll the focused input into view" behavior on tap
+   scrolls the icon + title (which sit ABOVE the input) off the top of the
+   screen — reported live. Widened to 760px so it reliably engages whenever
+   the keyboard meaningfully eats the viewport, not just on genuinely short
+   devices. */
+@media (max-height: 760px) {
+  .feat-chat[data-chat="false"] { padding-top: 16px; }
+  .feat-chat[data-chat="false"] .feat-chat-scroll { flex: 1 1 auto; overflow-y: auto; }
+}
+.feat-chat[data-chat="false"] .feat-composer {
+  /* relative (not static) so it paints above the absolutely-positioned aurora;
+     relative still drops the sticky-bottom behaviour for the centered group. */
+  position: relative;
+  z-index: 2;
+  background: none;
+}
+.feat-chat-empty {
+  text-align: center;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+}
+/* Shared base — still used by the Spaces home (.feat-chat-empty with a plain
+   <h2>/<p>). The rich feature variant (.feat-empty-rich) drives its own spacing
+   via element margins, so it zeroes the flex gap and widens the column. */
+.feat-chat-empty h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--hue-ink);
+}
+.feat-chat-empty p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.feat-empty-rich {
+  max-width: 620px;
+  gap: 0;
+  /* Tighten the chips→composer gap so the hero + composer read as one group. */
+  padding-bottom: 12px;
+  /* Soft scrim veils the aurora directly behind the hero text so contrast is
+     guaranteed regardless of where the blobs drift (sits above the z-0 aurora,
+     below the z-1 scroll content). */
+  background: radial-gradient(60% 54% at 50% 42%, color-mix(in srgb, var(--bg) 58%, transparent), transparent 78%);
+}
+
+/* ── Ambient aurora ──────────────────────────────────────────────────────
+   Three large, blurred, slowly-drifting colour blobs. The lead blob is the
+   feature hue (fuchsia for Image); the other two are fixed violet + cyan
+   accents so the field reads as a rich, premium gradient on any feature. */
+.feat-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.feat-aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  /* Larger blur lets the masses bleed into one continuous wash rather than
+     reading as three discrete circles on wide viewports. */
+  filter: blur(88px);
+  will-change: transform;
+}
+/* Masses are balanced left↔right: fuchsia leads on colour, but the violet blob
+   matches it in size so neither side dominates (the lead blob no longer wins
+   size + opacity + saturation all at once). */
+.feat-aurora span:nth-child(1) {
+  width: 46vw; height: 46vw; max-width: 560px; max-height: 560px;
+  top: -12%; inset-inline-start: -2%;
+  background: radial-gradient(circle, var(--hue-ink), transparent 70%);
+  opacity: .40;
+  animation: feat-drift-a 19s ease-in-out infinite;
+}
+.feat-aurora span:nth-child(2) {
+  width: 46vw; height: 46vw; max-width: 560px; max-height: 560px;
+  top: -6%; inset-inline-end: -4%;
+  background: radial-gradient(circle, var(--purple), transparent 70%);
+  opacity: .40;
+  animation: feat-drift-b 23s ease-in-out infinite;
+}
+.feat-aurora span:nth-child(3) {
+  width: 40vw; height: 40vw; max-width: 500px; max-height: 500px;
+  bottom: -14%; inset-inline-start: 34%;
+  background: radial-gradient(circle, var(--cyan), transparent 70%);
+  opacity: .30;
+  animation: feat-drift-c 27s ease-in-out infinite;
+}
+/* Light theme: --fuchsia/--purple/--cyan flip to darker, saturated values that
+   blur into muddy grey over white. Override to brighter tints so the field
+   still reads as luminous ambient colour, and dim a touch. */
+[data-theme="light"] .feat-aurora span:nth-child(1) { background: radial-gradient(circle, color-mix(in srgb, var(--hue-ink) 60%, #fff), transparent 70%); opacity: .30; }
+[data-theme="light"] .feat-aurora span:nth-child(2) { background: radial-gradient(circle, #a78bfa, transparent 70%); opacity: .28; }
+[data-theme="light"] .feat-aurora span:nth-child(3) { background: radial-gradient(circle, #818cf8, transparent 70%); opacity: .22; }
+
+@keyframes feat-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(6%, 8%) scale(1.12); }
+}
+@keyframes feat-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50%      { transform: translate(-7%, 6%) scale(0.95); }
+}
+@keyframes feat-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(5%, -9%) scale(1.1); }
+}
+
+/* ── Glowing icon orb ───────────────────────────────────────────────────── */
+.feat-empty-orb {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  /* 30px (was 22px) so the blurred halo's falloff clears the title cap-height. */
+  margin-bottom: 30px;
+  will-change: transform;
+  /* Rise in first, then settle into the perpetual float (float starts at .6s). */
+  animation: feat-rise-in .6s cubic-bezier(.16, 1, .3, 1) both,
+             feat-orb-float 6.5s ease-in-out infinite;
+  animation-delay: 0ms, .6s;
+}
+.feat-empty-orb-glow {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  /* Multi-stop falloff with a slightly-lit core → a photographic bloom rather
+     than a flat disc. Base opacity matches feat-orb-pulse's 0% so there's no
+     snap on the first animation frame. */
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--hue-ink) 85%, #fff 15%) 0%,
+    var(--hue-ink) 35%,
+    transparent 72%);
+  opacity: .34;
+  filter: blur(16px);
+  will-change: transform, opacity;
+  animation: feat-orb-pulse 4.5s ease-in-out infinite;
+}
+[data-theme="light"] .feat-empty-orb-glow { opacity: .50; }
+.feat-empty-orb-icon {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  color: #fff;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(150deg, color-mix(in srgb, var(--hue-ink) 88%, #fff 12%), color-mix(in srgb, var(--hue-ink) 78%, #000 22%));
+  border: 1px solid color-mix(in srgb, var(--hue-ink) 55%, #fff 45%);
+  box-shadow:
+    0 18px 44px -14px var(--hue-ink),
+    0 2px 6px rgba(0, 0, 0, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.feat-empty-orb-icon svg { width: 50px; height: 50px; }
+
+@keyframes feat-orb-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+@keyframes feat-orb-pulse {
+  0%, 100% { opacity: .34; transform: scale(1); }
+  50%      { opacity: .52; transform: scale(1.06); }
+}
+
+/* ── Title + tagline ────────────────────────────────────────────────────── */
+.feat-chat-empty .feat-empty-title {
+  margin: 0;
+  font-size: clamp(27px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.12;
+  /* Solid fallback — a high-contrast title still renders if background-clip:text
+     is unsupported (older Safari, a sanitizer that strips the gradient, etc.).
+     The @supports block upgrades to the gradient where it actually works. */
+  color: var(--ink);
+  animation: feat-rise-in .6s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: 90ms;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .feat-chat-empty .feat-empty-title {
+    /* Two-tone sweep that resolves to fuchsia across the whole word (not just
+       the trailing edge), with a blended midpoint for depth. */
+    background: linear-gradient(118deg,
+      var(--ink),
+      color-mix(in srgb, var(--hue-ink) 58%, var(--ink)) 52%,
+      var(--hue-ink) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+/* Arabic hero: connected script wants zero tracking + looser leading (1.12
+   clips ascenders/diacritics under background-clip:text), and the editorial
+   serif face h1 titles use elsewhere. */
+[dir="rtl"] .feat-empty-title {
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-family: var(--ar-serif);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  /* Mirror the gradient angle (242 = 360 − 118) so the fuchsia accent still
+     flows WITH the right→left reading direction. */
+  [dir="rtl"] .feat-chat-empty .feat-empty-title {
+    background: linear-gradient(242deg,
+      var(--ink),
+      color-mix(in srgb, var(--hue-ink) 58%, var(--ink)) 52%,
+      var(--hue-ink) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+.feat-chat-empty .feat-empty-tag {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 460px;
+  text-wrap: balance;
+  animation: feat-rise-in .6s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: 170ms;
+}
+[dir="rtl"] .feat-empty-tag { line-height: 1.7; }
+
+/* ── Inspiration chips ──────────────────────────────────────────────────── */
+/* Symmetric 2×2 grid — never orphans a chip, and is identical in LTR + RTL
+   (grid auto-flow + equal columns mirror cleanly). Collapses to one column on
+   very narrow phones. */
+.feat-empty-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px auto 0;
+  max-width: 480px;
+}
+.feat-empty-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;   /* centre content within the equal grid cell */
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  /* Let a chip shrink into and fill its grid cell so long labels wrap instead
+   * of overflowing the track (MOB-23). */
+  min-width: 0;
+  width: 100%;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  animation: feat-chip-in .5s cubic-bezier(.16, 1, .3, 1) both;
+  /* Cascade after the hero (orb 0 → title 90 → tag 170 → chips 280+). */
+  animation-delay: calc(var(--chip-i, 0) * 70ms + 280ms);
+}
+.feat-empty-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--hue-line);
+  background: var(--hue-bg);
+  box-shadow: 0 10px 26px -14px var(--hue-ink);
+}
+.feat-empty-chip:active {
+  transform: translateY(0) scale(.98);
+  transition-duration: .08s;
+  box-shadow: 0 4px 12px -10px var(--hue-ink);
+}
+.feat-empty-chip:focus-visible {
+  /* High-contrast ring (the --hue-bg wash was sub-3:1); matches the app's
+     global outline convention. */
+  outline: 2px solid var(--hue-ink);
+  outline-offset: 2px;
+  border-color: var(--hue-line);
+}
+.feat-empty-chip-emoji { font-size: 16px; line-height: 1; }
+.feat-empty-chip-text { white-space: normal; overflow-wrap: break-word; min-width: 0; }
+
+@media (max-width: 430px) {
+  /* 2 per row (not 1) — matches the desktop/tablet grid shape, just narrower.
+     max-width widened from the old single-column 260px so each of the 2
+     columns still has room for a short emoji + label without wrapping badly. */
+  .feat-empty-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; gap: 8px; margin: 18px auto 0; }
+  .feat-empty-chip { padding: 8px 12px; gap: 7px; }
+}
+
+/* Ultra-narrow phones: shrink the hero orb so it doesn't crowd the title. */
+@media (max-width: 360px) {
+  .feat-empty-orb { width: 80px; height: 80px; }
+  .feat-empty-orb-icon { width: 80px; height: 80px; border-radius: 22px; }
+}
+
+@keyframes feat-chip-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Shared hero entrance — orb, title, tagline rise + fade in on first paint. */
+@keyframes feat-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feat-aurora span,
+  .feat-empty-orb,
+  .feat-empty-orb-glow,
+  .feat-chat-empty .feat-empty-title,
+  .feat-chat-empty .feat-empty-tag,
+  .feat-empty-chip,
+  .studio-ring { animation: none; }
+  /* No positional movement on hover/press for reduced-motion users — the
+     colour + shadow change is enough affordance. */
+  .feat-empty-chip:hover,
+  .feat-empty-chip:active { transform: none; }
+}
+.feat-transcript {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Backdrop shown beneath the right rail drawer on narrow screens.
+ * Clicking it closes the drawer via the data-rail-open toggle. */
+
+/* ── Right rail (feature cards) ───────────────────────────────────────── */
+
+/* ── Feature-page composer ────────────────────────────────────────────── */
+.feat-composer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 24px 18px;
+  /* Fold the home-indicator inset into the bottom padding so the send/mic row
+   * clears the gesture bar on notched phones (no-op on desktop). */
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 0%, var(--bg) 30%);
+  z-index: 10;
+}
+.feat-composer .composer { width: 100%; max-width: none; }
+.feat-composer textarea { font-size: 16px; }
+.feat-model-wrap { position: relative; }
+.feat-model-pop {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-start: 0;
+  min-width: 280px;
+  /* Never exceed the viewport: a 280px pop opening from the right-aligned pill
+   * spills off-screen in the 561-768px band. Capping here is a no-op on wide
+   * desktops (viewport >> 280px). */
+  max-width: calc(100vw - 28px);
+  max-height: min(340px, 60vh);
+  overflow-y: auto;
+  z-index: 30;
+}
+
+/* ── Feature composer on phones ───────────────────────────────────────────
+ * The model pill sits off-centre in the composer bar, so a popover anchored
+ * to it (with a 280px min-width) spills past the right edge on a narrow
+ * screen. Drop the wrap's positioning context on mobile so the dropdown
+ * anchors to the full-width .composer box instead, spanning it edge-to-edge
+ * above the composer. Also give the composer controls a consistent, tidy
+ * touch size. */
+@media (max-width: 560px) {
+  .feat-composer { padding: 10px 12px 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .feat-composer .composer { padding: 12px 12px 10px; }
+
+  .feat-model-wrap { position: static; }
+  .feat-model-pop {
+    /* Anchor to the composer's inline-end edge (under the pill) and cap the
+     * width so the dropdown is narrower than the full composer but still
+     * can't spill past the screen edge. */
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    bottom: calc(100% + 8px);
+    min-width: 0;
+    width: min(220px, calc(100vw - 24px));
+    max-width: none;
+    /* The composer sits mid-screen on the empty state, so a tall pop opening
+     * upward clipped the top edge. Cap short so it always leaves a top gap
+     * (it scrolls if the model list is taller). */
+    max-height: min(320px, 48dvh);
+  }
+
+  /* Add-connector popover: cap to the viewport instead of a fixed 320px. */
+  .feat-composer .popover {
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 28px);
+  }
+
+  /* Composer controls — uniform rounded squares, comfortable hit area. The
+   * 40px overrides the global 44px touch floor for a tighter composer row
+   * while staying an easy tap target. */
+  .feat-composer .add-btn,
+  .feat-composer .cmpr-icon {
+    width: 40px; height: 40px;
+    min-width: 40px; min-height: 40px;
+    border-radius: 12px;
+  }
+  .feat-composer .add-btn svg,
+  .feat-composer .cmpr-icon svg { width: 20px; height: 20px; }
+
+  /* Model pill — readable size, but capped so a long model name can't shove
+   * the send button off the row. */
+  .feat-composer .model-pill {
+    font-size: 13px;
+    padding: 9px 12px;
+    /* Cap in px too (min(vw, px)) so this viewport-relative rule can't loosen the
+     * dashboard's tighter pixel cap that keeps the send button on-row; the label
+     * ellipsizes, so this only bites on genuinely long model names.
+     * The `100%` term is load-bearing, not belt-and-braces — dropping it here
+     * re-created on the FEATURE composer the exact failure dashboard.css:1043
+     * documents for the home one. This rule ties .composer-actions .model-pill
+     * (dashboard.css, also 0,2,0) and wins on source order because feature.css
+     * loads last, so a px-only cap silently replaced the dashboard's `100%`: the
+     * pill is display:inline-flex, so its used width stayed floored at its own
+     * nowrap min-content, the ellipsis rule below never engaged, and the pill
+     * overhung the mic/send cluster that .feat-model-wrap had shrunk away from
+     * (measured at 390px the pill overlapped the mic by 4px, at 360px by 25px,
+     * and elementFromPoint at the pill's centre returned the MIC — tapping the
+     * model name started voice dictation instead of opening the picker; same in
+     * RTL). 100% resolves against .feat-model-wrap, a plain block and a
+     * shrinkable flex item (min-width:0, dashboard.css:1041), pinning the pill to
+     * the width flex layout actually handed the wrapper. */
+    max-width: min(48vw, 150px, 100%);
+    min-height: 40px;
+    overflow: hidden;
+  }
+  .feat-composer .model-pill > span:not(.brand-mark) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+}
+
+/* FeatureChat video settings popover (MOB-9 / MOB-53): a viewport-anchored panel
+ * can spill off a narrow screen, so it's pinned to `position: fixed`. But fixed
+ * positioning re-resolves the base rule's `bottom: calc(100% + 6px)`
+ * (dashboard.css:2768) against the VIEWPORT — landing the panel's bottom edge 6px
+ * ABOVE the screen top, so the whole aspect/length/resolution/batch panel drew
+ * off-screen and its controls were unreachable on a phone. Override `top`/`bottom`
+ * to pin it as a bottom sheet just above the sticky composer, and cap the height
+ * so a tall panel scrolls instead of overflowing.
+ *
+ * Scope to `.composer-actions .vid-settings-panel` (0,2,0) — not the bare class —
+ * so it also beats `.composer-actions .vid-settings-panel{inset-inline-end:0}`
+ * (dashboard.css:2778, equal 0,2,0; feature.css loads last so it wins the tie),
+ * letting the intended 12px inline inset actually apply instead of pinning the
+ * panel to the right edge. */
+@media (max-width: 560px) {
+  .composer-actions .vid-settings-panel {
+    position: fixed;
+    top: auto;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    inset-inline: 12px;
+    width: auto;
+    max-height: min(320px, 60vh);
+    overflow-y: auto;
+  }
+}
+
+/* MOB-54: on a video model the composer action cluster (aspect·length·resolution·
+ * credits pill + model picker + mic + send) is `flex: 0 0 auto; nowrap`
+ * (dashboard.css:979) so it can neither shrink nor wrap. On a ~360–410px phone the
+ * un-capped 4-segment pill pushes the cluster past the composer width and the
+ * trailing Send button is hard-clipped by body{overflow-x:hidden}. Drop the
+ * low-value "~70 cr" credit estimate — the pill's last <span> plus its leading
+ * separator (the last <i class="vsep">) — on phones to recover ~40px, which lets
+ * the aspect/length/resolution + model + mic + send row fit. Desktop keeps the
+ * full pill. Uses the existing 430px phone breakpoint (where the composer gutters
+ * also tighten) so the whole overflow band up to ~414px is covered. */
+@media (max-width: 430px) {
+  /* Target ONLY the 4-segment VIDEO pill, which always renders exactly 7
+   * children (span·i·span·i·span·i·span): hide the trailing credits span (#7)
+   * and its leading separator (#6). The IMAGE pill shares the .vid-settings-pill
+   * class but has at most 3 children (aspect span, optional vsep + ×N span), so
+   * :nth-child(7)/(6) never match it — its aspect and ×N labels stay visible.
+   * (The old `span:last-child` / `i:last-of-type` matched the image pill too,
+   * blanking its only content at batchN=1 and hiding the ×N badge otherwise.) */
+  .feat-composer .vid-settings-pill > span:nth-child(7),
+  .feat-composer .vid-settings-pill > i:nth-child(6) { display: none; }
+}
+
+/* Tighten chat transcript / composer / empty-state gutters on phones so the
+ * 24px desktop padding doesn't eat ~48px of a 390px viewport. */
+@media (max-width: 430px) {
+  .feat-chat-scroll { padding: 16px 16px 8px; }
+  .feat-composer {
+    padding: 8px 12px 14px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .feat-chat-empty { padding: 16px 12px; }
+  .feat-empty-rich { padding-bottom: 8px; }
+}
+
+/* Ultra-narrow phones: keep the model pill from shoving the send button off
+ * the composer row, and tighten the control gap. */
+@media (max-width: 380px) {
+  /* min(vw, px, 100%) so this can't override/loosen the dashboard's 124px on-row
+   * cap AND can't outgrow the width flex layout hands .feat-model-wrap (see the
+   * ≤560px rule above for the mic-overlap failure the `100%` term prevents).
+   * The `min-width: 60px` that used to sit here is deliberately gone: min-width
+   * BEATS max-width in the used-width formula, so the 60px floor kept the pill
+   * wider than its wrap — measured @320px the wrap is 53px — and the pill still
+   * drew over the composer's mic button. The pill cannot collapse to nothing
+   * without it either: its brand mark and chevron are content-floored flex items,
+   * so only the (clipped, ellipsized) name span gives way. */
+  .feat-composer .model-pill { max-width: min(40vw, 124px, 100%); }
+  .feat-composer .composer { gap: 6px; }
+}
+
+/* ── Sub-sidebar collapse + resize ────────────────────────────────────── */
+/* (removed a hardcoded dark-mode-only [data-color="fuchsia"] --hue-* override
+   that never flipped in light theme; the token-based rule up top handles it.) */
+.feat-subsb { position: relative; }
+
+/* The collapse button rides in the header row alongside the title. */
+.feat-subsb-collapse {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color .12s, background .12s, border-color .12s;
+}
+.feat-subsb-collapse:hover {
+  color: var(--ink);
+  background: var(--bg-2);
+  border-color: var(--border);
+}
+
+/* Drag-to-resize: same idiom as the main sidebar handle. */
+.feat-subsb-resize {
+  position: absolute;
+  top: 0; bottom: 0;
+  inset-inline-end: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 5;
+  background: transparent;
+  transition: background .15s;
+}
+.feat-subsb-resize:hover,
+.feat-subsb-resize:active {
+  background: color-mix(in srgb, var(--hue-ink, var(--cyan)) 35%, transparent);
+}
+
+/* Collapsed sub-sidebar: 56px rail showing only icons. Mirrors the main
+ * sidebar's `data-collapsed="true"` treatment so users carry the same
+ * mental model across both rails. */
+.feat-subsb[data-collapsed="true"] .feat-subsb-title,
+.feat-subsb[data-collapsed="true"] .feat-subsb-new-lbl,
+.feat-subsb[data-collapsed="true"] .feat-subsb-section-label,
+.feat-subsb[data-collapsed="true"] .feat-subsb-list,
+.feat-subsb[data-collapsed="true"] .feat-subsb-empty { display: none; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-head { padding-inline: 4px; justify-content: center; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-new { justify-content: center; padding-inline: 0; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-resize { display: none; }
+
+/* The sub-sidebar is presented as a full-height off-canvas drawer on narrow
+ * viewports (see the .feat-shell-2col drawer rules below). The old <=560px
+ * "56px strip" treatment is superseded by that drawer and was a latent height
+ * conflict (it would clip the config rows + chat list if specificity shifted),
+ * so it has been removed. */
+
+/* ── Right rail collapse + resize ─────────────────────────────────────── */
+
+/* ── Polish collapsed sub-sidebar: center icons vertically ──────────── */
+.feat-subsb[data-collapsed="true"] {
+  align-items: center;
+}
+.feat-subsb[data-collapsed="true"] .feat-subsb-head {
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 4px 4px;
+}
+/* When collapsed, the toggle button is the first row so the user has the
+ * affordance to expand right where they expect (top-of-rail). The
+ * workspace icon + Title slot below it. */
+.feat-subsb[data-collapsed="true"] .feat-subsb-collapse { order: -1; }
+.feat-subsb[data-collapsed="true"] .feat-subsb-new {
+  width: 36px; height: 36px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* ── 2-column feature shell ──────────────────────────────────────────── */
+/* Replaces the 3-col shell after the right rail was folded into the
+ * sub-sidebar. The shell is now sub-sidebar + chat main, with the four
+ * configuration panels (Instructions / Files / Skills / Connectors)
+ * rendered inside the sub-sidebar itself. */
+.feat-shell-2col {
+  --subsb-w: 320px;
+  display: grid;
+  grid-template-columns: var(--subsb-w) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+/* ── Mobile: feature sub-sidebar as an off-canvas drawer ──────────────────
+ * The second hamburger (.feat-mobile-subsb-btn) sits next to the main app
+ * sidebar's hamburger; tapping it slides this feature's sub-sidebar in over
+ * the feature content. Layered BELOW the main sidebar drawer so opening the
+ * main sidebar stacks cleanly on top of an open sub-sidebar. */
+.feat-mobile-subsb-btn {
+  display: none;
+  position: fixed;
+  /* LEADING inline edge (LEFT in LTR / RIGHT in RTL) — the SAME side the drawer
+   * slides in from. The main app hamburger isn't rendered on feature routes
+   * (AppShell showSidebar=false), so nothing to overlap. Pinned to the very TOP
+   * so it sits ABOVE the studio hero title (content gets top padding to clear
+   * it), not overlapping the heading. */
+  top: max(8px, env(safe-area-inset-top));
+  inset-inline-start: 8px;
+  z-index: 60;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--hue-line, var(--border));
+  background: var(--panel-solid);
+  color: var(--hue-ink, var(--ink));
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.feat-mobile-subsb-btn svg { width: 20px; height: 20px; }
+.feat-subsb-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+}
+/* While the MAIN sidebar drawer is open it owns the screen — hide the
+ * feature's second hamburger so it doesn't float on top of the main
+ * sidebar. (.shell is an ancestor of the feature page via AppShell.) */
+.shell[data-mobile-open="true"] .feat-mobile-subsb-btn { display: none; }
+/* Likewise hide it while any dialog is open — the modal lives inside this
+ * drawer's stacking context, so the fixed toggle (z 60) would bleed over
+ * the dialog header. */
+body.modal-open .feat-mobile-subsb-btn { display: none !important; }
+
+@media (max-width: 880px) {
+  .feat-shell-2col { grid-template-columns: 1fr; }
+  /* The fixed floating sub-sidebar toggle (.feat-mobile-subsb-btn, top:8px,
+   * 40x40, z-60) is shown at <=880. In the chatting state the transcript scroller
+   * has no top padding, so the first left-aligned assistant bubble slides under
+   * the toggle at scroll-top. Give it clearance (mirrors the dashboard's MOB-14
+   * fix for its floating hamburger). The empty state already clears the toggle
+   * via its own padding-top, and desktop (>880, toggle hidden) is unaffected. */
+  .feat-chat[data-chat="true"] .feat-chat-scroll {
+    padding-top: calc(52px + env(safe-area-inset-top));
+  }
+  /* Sub-sidebar leaves the grid and pins itself to the inline-start edge as
+   * a slide-in drawer (transform-driven, mirroring the main sidebar). */
+  .feat-shell-2col .feat-subsb {
+    position: fixed;
+    /* Full-bleed drawer from the very top (over the navbar); z-52 > navbar z-40. */
+    top: 0; bottom: 0;
+    inset-inline-start: 0;
+    width: min(256px, calc(100vw - 40px));
+    height: auto;
+    max-height: none;
+    /* The floating opener is hidden while the drawer is open, so no 60px toggle
+       row to clear — bring the header up so the top-left X + Home share a row. */
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-inline-start: max(12px, env(safe-area-inset-left));
+    border-inline-end: 1px solid var(--border);
+    background: var(--panel-solid);
+    /* Clear the drawer width AND the rail offset it's anchored past
+       (inset-inline-start:var(--rail-w)); translateX(-100%) alone left a
+       rail-width sliver of the sub-sidebar peeking over the NavRail. */
+    transform: translateX(calc(-100% - var(--rail-w, 64px)));
+    transition: transform .22s ease;
+    z-index: 52;
+    box-shadow: var(--shadow-lg);
+  }
+  /* In drawer mode the desktop `subSidebarCollapsed` pref must not hide the
+   * config rows + chat list (there's no in-drawer un-collapse control), or the
+   * drawer opens as an empty icon rail. Force the panels/title/list back. */
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-title,
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-list,
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-panels {
+    display: flex;
+  }
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-section-label,
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-empty {
+    display: block;
+  }
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] {
+    align-items: stretch;
+  }
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-head {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 4px 4px 6px;
+  }
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-new {
+    width: auto; height: auto;
+    padding: 8px 12px;
+    justify-content: flex-start;
+  }
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .feat-subsb-new-lbl {
+    display: inline;
+  }
+  /* Same reason as the rows above: the drawer is full-width, not a 60px rail, so
+     the collapsed-rail `.sb-foot { padding-inline: 0 }` (line 524) must be undone
+     here too. Without this the account chip sat flush at 8px in the image/video/
+     chat drawers while the presentation drawer — which restores it explicitly at
+     the `.feat-shell-pst` block below — sat at 20px. */
+  .feat-shell-2col .feat-subsb[data-collapsed="true"] .sb-foot {
+    justify-content: flex-start;
+    padding-inline: 12px;
+  }
+  [dir="rtl"] .feat-shell-2col .feat-subsb {
+    transform: translateX(calc(100% + var(--rail-w, 64px)));
+    box-shadow: var(--shadow-lg);
+    /* Drawer sits on the physical-right edge in RTL, so its leading inline
+     * padding must clear the RIGHT notch inset, not the left (MOB-48). */
+    padding-inline-start: max(12px, env(safe-area-inset-right));
+  }
+  /* Keep the toggle on the leading edge in RTL too (physical-right), matching
+   * the RTL drawer which slides in from the physical-right. */
+  [dir="rtl"] .feat-mobile-subsb-btn {
+    inset-inline-start: 8px;
+    inset-inline-end: auto;
+  }
+  .feat-shell-2col[data-subsb-mobile-open="true"] .feat-subsb { transform: translateX(0); }
+  .feat-shell-2col[data-subsb-mobile-open="true"] .feat-subsb-backdrop { display: block; }
+  .feat-mobile-subsb-btn { display: inline-flex; min-width: 44px; min-height: 44px; }
+  /* When the drawer is open, hide the floating opener — the in-drawer X close
+     (.feat-subsb-close) takes over, matching the home sidebar pattern. */
+  .feat-shell-2col[data-subsb-mobile-open="true"] .feat-mobile-subsb-btn { display: none; }
+  /* Desktop-only affordances make no sense in drawer mode. Scoped to
+     .feat-shell-2col (specificity 0,2,0) so it beats the later generic
+     .feat-subsb-collapse{display:inline-flex} base rule, which otherwise
+     re-showed the collapse panel icon on mobile (there's already an X close). */
+  .feat-shell-2col .feat-subsb-collapse,
+  .feat-shell-2col .feat-subsb-resize { display: none; }
+  /* The embedded Library (image/video feature) renders its <h1> at the top-left
+     of .feat-main — exactly where the fixed .feat-mobile-subsb-btn floats, so
+     the toggle was covering "Libr…". Pad the title row's leading edge so the
+     heading + item count clear the toggle. Logical prop → correct in RTL (the
+     toggle sits on the physical-right there). Only the title row is padded, so
+     the search/sort toolbar below (which is already clear of the toggle) keeps
+     its full width. */
+  .feat-main .lib-title-row { padding-inline-start: 52px; }
+}
+
+@media (max-width: 768px) {
+  .feat-mobile-subsb-btn { min-width: 44px; min-height: 44px; }
+
+  /* Touch targets (WCAG 2.5.5): the tappable chat-history rows and the
+   * Instructions/Files/Skills config rows are the primary nav controls inside
+   * the mobile drawer — floor them to 44px. */
+  .feat-subsb-item,
+  .feat-subsb-row,
+  .feat-subsb-row-button { min-height: 44px; }
+
+  /* Connector picker rows are tappable too — floor them to 44px (MOB-31). */
+  .feat-conn-row { min-height: 44px; }
+
+  /* Icon/delete controls → 44x44 hit area (keep the glyph small via padding). */
+  .feat-subsb-item-menu-btn,
+  .feat-file-del,
+  .feat-card-edit,
+  .feat-card-add { min-width: 44px; min-height: 44px; }
+}
+
+/* Coarse-pointer reveal: the per-chat overflow menu is opacity:0 and only
+ * shown on hover/focus-within — invisible & undiscoverable on touch. Force it
+ * visible where there is no hover. The row already reserves its space
+ * (.feat-subsb-li gap), so showing it permanently doesn't shift layout. */
+@media (hover: none) {
+  .feat-subsb-item-menu-btn { opacity: 1; }
+}
+
+/* Sub-sidebar now scrolls internally — header stays anchored, chat list
+ * + config panels share the scroll. */
+.feat-subsb { overflow-y: auto; }
+.feat-subsb::-webkit-scrollbar { width: 8px; }
+.feat-subsb::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* Container for the four configuration cards inside the sub-sidebar.
+ * Cards stack with consistent gap; horizontal padding matches the rest
+ * of the sub-sidebar. */
+.feat-subsb-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 8px 16px;
+  margin-top: 4px;
+}
+.feat-subsb-panels .feat-card { background: var(--panel-solid); }
+
+/* Hide the panels area when the sub-sidebar is collapsed (only icons
+ * remain in the rail, the cards would be wider than the rail itself). */
+.feat-subsb[data-collapsed="true"] .feat-subsb-panels { display: none; }
+
+/* ── Compact sub-sidebar config rows ─────────────────────────────────── */
+/* Pill-shaped rows that replace the bulkier config cards inside the
+ * per-feature sub-sidebar. Instructions has a split label + (+) button;
+ * Files & Skills are single buttons whose modal carries the list + Add
+ * action inside. Visual cousin of the sidebar's "+ New" button. */
+.feat-subsb-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border-radius: 10px;
+  padding-block: 6px;
+  padding-inline: 12px 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.feat-subsb-row[data-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.feat-subsb-row:hover,
+.feat-subsb-row-button:hover { background: var(--bg-2); border-color: var(--border-strong); }
+.feat-subsb-row-button { cursor: pointer; }
+.feat-subsb-row-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.feat-subsb-row-label {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  flex: 1;
+  text-align: start;
+  padding: 4px 0;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feat-subsb-row-label.as-text { padding: 0; cursor: inherit; }
+.feat-subsb-row-add {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-2);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color .12s, background .12s, border-color .12s;
+}
+.feat-subsb-row-add:hover { color: var(--hue-ink, var(--ink)); border-color: var(--hue-line, var(--border-strong)); }
+.feat-subsb-row-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.feat-subsb-row-icon svg { width: 18px; height: 18px; }
+.feat-subsb-row-button:hover .feat-subsb-row-icon { color: var(--ink); }
+.feat-subsb-row-count {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--muted-2);
+  flex-shrink: 0;
+}
+
+/* Modal-scoped file list — wider gap + more breathing room than the
+ * inline rail version used to have. */
+.feat-files-modal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Trailing chevron on Files & Skills buttons — signals "tap to open the
+ * list inside a modal". Muted by default, picks up the row's hover ink.
+ * Flips in RTL so the arrow points the right direction. */
+.feat-subsb-row-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-2);
+  flex-shrink: 0;
+  margin-inline-start: 2px;
+  transition: color .12s, transform .12s;
+}
+.feat-subsb-row-chev svg { width: 14px; height: 14px; }
+[dir="rtl"] .feat-subsb-row-chev { transform: scaleX(-1); }
+.feat-subsb-row-button:hover .feat-subsb-row-chev { color: var(--ink); }
+
+/* Presentation shell: full-width but NOT height:100%/overflow:hidden — that
+   clipped tall content (e.g. a long editable outline). Letting .app-main be
+   the scroller (with .pst-page flex-shrink:0) matches the working Library/MCP
+   shells so the whole studio scrolls naturally. */
+/* The HOME view (composer + decks list) must scroll normally; only the EDITOR is a
+   fixed app-shell. So the shell stays scrollable here and the viewport-pinning lives
+   on .pst-editor-page (editor-only) — see presentation.css. */
+/* Presentation shell — section sidebar (sticky) + studio column. The studio
+   column flows and .app-main scrolls; the sidebar sticks alongside it. */
+.feat-shell-pst {
+  padding: 0; max-width: none; margin: 0;
+  display: grid;
+  grid-template-columns: var(--pst-sb-w, 248px) minmax(0, 1fr);
+  align-items: start;
+  min-height: calc(100dvh - var(--nav-h, 56px));
+}
+.feat-shell-pst .pst-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: calc(100dvh - var(--nav-h, 56px));
+  overflow-y: auto;
+}
+.feat-shell-pst .pst-col { min-width: 0; }
+
+/* Presentation sidebar — brand · New · Your decks · account (reuses .feat-subsb
+   chrome for the container). */
+/* Top bar — Home on the leading edge, collapse toggle pinned to the trailing
+   edge of the sidebar. */
+.pst-sb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.pst-sb-top .feat-subsb-back { margin: 0; }
+.pst-sb-top .feat-subsb-collapse { flex: 0 0 auto; }
+/* Collapsed rail: stack Home + toggle vertically, both centered + visible. */
+.pst-sidebar[data-collapsed="true"] .pst-sb-top { flex-direction: column; gap: 4px; }
+
+.pst-sb-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 2px 6px; }
+.pst-sb-head .pst-sb-brand { flex: 1; padding: 0; min-width: 0; }
+/* New presentation — bright gradient CTA (mirrors the Generate-outline button). */
+.pst-sidebar .feat-subsb-new {
+  border: 0; color: var(--on-accent); font-weight: 700;
+  background: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 55%, var(--rose)));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--orange) 30%, transparent);
+  transition: filter .13s, transform .13s, background .13s;
+}
+.pst-sidebar .feat-subsb-new:hover { filter: brightness(1.08); transform: translateY(-1px); border: 0;
+  background: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 55%, var(--rose))); }
+.pst-sidebar .feat-subsb-new svg { color: var(--on-accent); }
+.feat-subsb-collapse { background: transparent; border: 1px solid transparent; color: var(--muted); width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+.feat-subsb-collapse:hover { color: var(--ink); background: var(--panel); border-color: var(--border); }
+.feat-subsb-collapse svg { width: 18px; height: 18px; }
+.pst-sb-brand { display: inline-flex; align-items: center; gap: 9px; padding: 4px 4px 8px; text-decoration: none; min-width: 0; }
+.pst-sb-wm { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+/* Collapsed: icon-only rail. */
+.pst-sidebar[data-collapsed="true"] .pst-sb-wm,
+.pst-sidebar[data-collapsed="true"] .feat-subsb-new-lbl,
+.pst-sidebar[data-collapsed="true"] .pst-sb-row-lbl,
+.pst-sidebar[data-collapsed="true"] .sb-account .who,
+.pst-sidebar[data-collapsed="true"] .sb-account .chev { display: none; }
+.pst-sidebar[data-collapsed="true"] .pst-sb-head { flex-direction: column; gap: 8px; }
+.pst-sidebar[data-collapsed="true"] .pst-sb-brand { padding: 0; justify-content: center; }
+.pst-sidebar[data-collapsed="true"] .feat-subsb-new,
+.pst-sidebar[data-collapsed="true"] .pst-sb-row { justify-content: center; padding-inline: 0; }
+.pst-sidebar[data-collapsed="true"] .sb-foot { display: flex; justify-content: center; }
+.pst-sidebar[data-collapsed="true"] .sb-account { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+.pst-sb-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  color: var(--ink-2); font-size: 14px; font-weight: 500;
+  border: 1px solid transparent; background: transparent; text-decoration: none;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.pst-sb-row:hover { color: var(--ink); background: var(--panel); }
+.pst-sb-row[data-active] { color: var(--hue-ink); background: var(--hue-bg); border-color: var(--hue-line); }
+.pst-sb-row-ico { display: inline-flex; }
+.pst-sb-row-ico svg { width: 18px; height: 18px; }
+.pst-sidebar .sb-foot { margin-top: auto; }
+
+/* Your decks page (its own route within the studio). */
+.pst-decks-page { gap: 18px; }
+
+@media (max-width: 880px) {
+  /* Presentation sidebar = full-height off-canvas DRAWER (same pattern as the
+     chat/image/video sub-sidebar): a toggle below the navbar opens it; it slides
+     in over the studio from the very TOP of the page (z-52 > navbar z-40); the
+     toggle becomes a close handle on the drawer's inner edge. */
+  .feat-shell-pst { grid-template-columns: 1fr; }
+  .feat-shell-pst .pst-sidebar,
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] {
+    position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
+    /* explicit 100dvh: the desktop .pst-sidebar height rule otherwise wins the
+       cascade and the top/bottom:0 stretch collapses to content height. */
+    /* Narrower presentation drawer on phones (was min(300px,…)). */
+    width: min(248px, calc(100vw - 96px)); height: 100dvh; max-height: none;
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+    overflow-y: auto;
+    /* Header up to the top so the top-left X + Home share a row (opener hidden
+       while open). */
+    padding: calc(12px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);
+    border-inline-end: 1px solid var(--border); border-bottom: none;
+    background: var(--panel-solid);
+    transform: translateX(calc(-100% - var(--rail-w, 64px)));
+    transition: transform .22s ease;
+    z-index: 52; box-shadow: var(--shadow-lg);
+  }
+  [dir="rtl"] .feat-shell-pst .pst-sidebar {
+    transform: translateX(calc(100% + var(--rail-w, 64px)));
+    box-shadow: var(--shadow-lg);
+  }
+  .feat-shell-pst[data-subsb-mobile-open="true"] .pst-sidebar { transform: translateX(0); }
+  .feat-shell-pst[data-subsb-mobile-open="true"] .feat-subsb-backdrop { display: block; }
+  /* Floating open-toggle (panel icon); hidden once open — the in-drawer X
+     close (.feat-subsb-close) takes over. */
+  .feat-shell-pst .feat-mobile-subsb-btn { display: inline-flex; }
+  .feat-shell-pst[data-subsb-mobile-open="true"] .feat-mobile-subsb-btn { display: none; }
+  /* In drawer mode show the FULL content even if the desktop pref is collapsed. */
+  .feat-shell-pst .pst-sidebar .feat-subsb-collapse { display: none; }
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] .pst-sb-wm,
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] .feat-subsb-new-lbl,
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] .pst-sb-row-lbl { display: inline; }
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] .sb-account .who { display: flex; }
+  .feat-shell-pst .pst-sidebar[data-collapsed="true"] .sb-account .chev { display: inline-flex; }
+  .feat-shell-pst .pst-sidebar .pst-sb-head { flex-direction: row; padding: 0 4px 8px; }
+  .feat-shell-pst .pst-sidebar .feat-subsb-new,
+  .feat-shell-pst .pst-sidebar .pst-sb-row { width: 100%; justify-content: flex-start; padding-inline: 12px; }
+  /* The drawer is full-width, not a 60px rail, and its account chip goes back to
+     width:100% below — so restore the foot's inline padding that the collapsed-rail
+     rule zeroes (the desktop `data-collapsed` pref still applies in here). */
+  .feat-shell-pst .pst-sidebar .sb-foot { margin-top: auto; margin-inline-start: 0; padding-inline: 12px; }
+  .feat-shell-pst .pst-sidebar .sb-account { width: 100%; height: auto; border-radius: 12px; padding: 8px; justify-content: flex-start; }
+  /* The floating open-toggle (panel icon, top:8 + safe-area, 44px) floats over
+     the studio's top-start corner. Push the home hero DOWN and shift the editor's
+     back button IN, so the toggle never covers the "Presentation" title / the
+     editor's back control. Matches the drawer's own 58px top-clearance. */
+  .feat-shell-pst .pst-page { padding-top: calc(58px + env(safe-area-inset-top)); }
+  /* The editor's clearance rides on the FIRST toolbar item, not on .pst-tb-left
+     itself: at ≤700px that row wraps (presentation.css:5602) and a container
+     `padding-inline-start` indented EVERY row, spending 44px on the wrapped
+     title + save row that the toggle never overlaps — 44px the title row cannot
+     spare at 320px. The toggle only covers the row it floats on. */
+  .feat-shell-pst .pst-tb-left > :first-child { margin-inline-start: 44px; }
+}

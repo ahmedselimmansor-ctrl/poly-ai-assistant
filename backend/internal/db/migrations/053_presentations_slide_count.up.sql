@@ -1,0 +1,27 @@
+-- 053: denormalise the slide count off the slides JSONB.
+--
+-- handleList selects `jsonb_array_length(slides)` for every row it returns. That
+-- expression cannot be answered from the row header: Postgres must fetch and
+-- DECOMPRESS the whole `slides` value out of TOAST just to learn how many
+-- elements it has. A deck's slides column runs to a few MiB once cards carry
+-- base64 image references, and the list page returns up to 201 rows — so opening
+-- the deck list detoasts hundreds of megabytes to produce a handful of integers.
+--
+-- NULLABLE ON PURPOSE, and deliberately NOT backfilled.
+--   * NULL means "not computed yet", and handleList reads
+--     COALESCE(slide_count, jsonb_array_length(slides)) — so a row that predates
+--     this column returns exactly the same number it always did, at exactly the
+--     old cost, and every other row gets the cheap path.
+--   * Every write path already funnels through sanitizeSlides, and the Go side
+--     now sets slide_count alongside slides in the same statement. Rows
+--     therefore self-heal on their next save, spread over normal traffic.
+--   * The alternative — UPDATE presentations SET slide_count = ... — would run
+--     as ONE statement inside the migration runner's transaction (see
+--     internal/db/db.go: every file is wrapped in Begin/Commit), taking a row
+--     lock on every deck in the table and blocking saves for its duration. A
+--     column nobody is waiting on is not worth an outage.
+--
+-- ADD COLUMN with no default is catalog-only on every supported version: no
+-- table rewrite, no row touched. Idempotent via IF NOT EXISTS.
+
+ALTER TABLE presentations ADD COLUMN IF NOT EXISTS slide_count INT;

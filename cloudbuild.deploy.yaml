@@ -1,0 +1,29 @@
+timeout: 3600s
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 100
+  logging: CLOUD_LOGGING_ONLY
+
+# Minimal prod rollout: rebuild ONLY backend + frontend (the prod deploy uses
+# remote MCP connectors, so the self-hosted MCP images are not needed). Used to
+# ship the presentation-feature + domain-rename fixes as tag v392.
+substitutions:
+  _REGION: us-central1
+  _REPO: pervagans
+  _TAG: v392
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/backend:${_TAG}"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/frontend:${_TAG}"
+
+steps:
+  - id: backend
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["-"]
+    args: [build, -f, backend/Dockerfile, -t, "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/backend:${_TAG}", .]
+
+  - id: frontend
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["-"]
+    dir: apps/web
+    args: [build, -f, Dockerfile, "--build-arg", "NEXT_PUBLIC_BUILD_ID=${_TAG}", -t, "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/frontend:${_TAG}", .]
