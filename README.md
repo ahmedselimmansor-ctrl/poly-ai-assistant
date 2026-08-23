@@ -435,4 +435,4 @@ cd services/rag && uv sync && uv run uvicorn app.main:app --reload
 
 ## License
 
-Proprietary — © 2026 Pervagans AI. All rights reserved.
+Proprietary , © 2026 Pervagans AI. All rights reserved.
