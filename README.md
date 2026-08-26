@@ -4,7 +4,7 @@ A bilingual **English / Arabic** AI workspace with full right-to-left support.
 
 Ten frontier text models on one subscription, plus four things built on top of
 them: editable AI **Presentations**, sandboxed live **Artifacts**, file-grounded
-**Projects**, and an **Image Studio** — reachable from a Next.js web app, a
+**Projects**, and an **Image Studio** , reachable from a Next.js web app, a
 native Android client, and a Windows desktop shell, all on one account.
 
 Arabic is treated as a first-class language throughout, not a translated menu:
@@ -285,7 +285,7 @@ erDiagram
     }
 ```
 
-### Retrieval schema — owned by the RAG service
+### Retrieval schema , owned by the RAG service
 
 ```mermaid
 erDiagram
@@ -342,7 +342,7 @@ a missing owner filter on a vector search silently returns another user's
 passages, which is the worst failure this service can have.
 
 **History is append-only where it matters.** `artifact_versions` has no
-`updated_at` and no touch trigger — a version's body is immutable once written,
+`updated_at` and no touch trigger , a version's body is immutable once written,
 and "restore" *appends* the old code as a new version rather than rewinding.
 `audit_log` is append-only at the database level: `UPDATE` and `DELETE` are
 revoked and a trigger raises on any change except the anonymising cascade from a
@@ -359,20 +359,20 @@ charge happen in one transaction under a per-user advisory lock, which closes th
 TOCTOU race where concurrent requests all read the same pre-charge total.
 
 **Deletion is deliberate about what survives.** Payment records and audit rows
-are **anonymised, not destroyed** — the first because a Merchant-of-Record
+are **anonymised, not destroyed** , the first because a Merchant-of-Record
 collected real money and tax reconciliation depends on it, the second because the
 table is append-only by construction.
 
 ### Migrations
 
-The backend embeds its migrations and applies them at boot — there is no separate
+The backend embeds its migrations and applies them at boot , there is no separate
 migrate step or Job. Replicas serialise through a Postgres session advisory lock,
 so starting several at once is safe: the loser blocks, then finds everything
 applied and skips.
 
 > **House rule:** a migration already applied in production must never have its
 > executable content edited. The runner records the *filename* as done, so the
-> edit silently never runs — and the file then lies about the live schema for
+> edit silently never runs , and the file then lies about the live schema for
 > everyone who reads it. Add a new numbered file instead.
 
 ---
@@ -383,7 +383,7 @@ applied and skips.
 apps/
   web/                 Next.js 14 App Router — the canonical client
   desktop/             Electron shell (Windows), kept out of npm workspaces
-backend/               Go 1.24 · chi · pgx — API, auth, chat, billing, decks
+backend/               Go 1.24 · chi · pgx , API, auth, chat, billing, decks
   internal/db/migrations/    embedded SQL, applied at boot
 services/
   rag/                 FastAPI · LangGraph · SQLAlchemy · pgvector
@@ -423,10 +423,10 @@ cd services/rag && uv sync && uv run uvicorn app.main:app --reload
 
 | Layer | Choice |
 |---|---|
-| Web | Next.js 14 (App Router), React 18, TypeScript 5.6, hand-written CSS — no Tailwind, no CSS-in-JS |
-| Backend | Go 1.24, `go-chi/chi`, `jackc/pgx` — no ORM, no codegen, every query hand-written SQL |
+| Web | Next.js 14 (App Router), React 18, TypeScript 5.6, hand-written CSS , no Tailwind, no CSS-in-JS |
+| Backend | Go 1.24, `go-chi/chi`, `jackc/pgx` , no ORM, no codegen, every query hand-written SQL |
 | Retrieval | Python, FastAPI, LangGraph, SQLAlchemy + Alembic, pgvector |
-| Android | Kotlin, Jetpack Compose, OkHttp with SSE — native, not a WebView |
+| Android | Kotlin, Jetpack Compose, OkHttp with SSE , native, not a WebView |
 | Desktop | Electron with `contextIsolation`, sandbox, and a navigation allowlist |
 | Data | PostgreSQL 16 + pgvector, object storage for media |
 | Observability | Prometheus metrics, OpenTelemetry tracing (no-op unless configured) |
