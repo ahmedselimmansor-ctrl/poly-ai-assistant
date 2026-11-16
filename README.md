@@ -4,8 +4,8 @@ A bilingual **English / Arabic** AI workspace with full right-to-left support.
 
 Ten frontier text models on one subscription, plus four things built on top of
 them: editable AI **Presentations**, sandboxed live **Artifacts**, file-grounded
-**Projects**, and an **Image Studio** , reachable from a Next.js web app, a
-native Android client, and a Windows desktop shell, all on one account.
+**Projects**, and an **Image Studio** , reachable from a Next.js web app and a
+Windows desktop shell, all on one account.
 
 Arabic is treated as a first-class language throughout, not a translated menu:
 RTL layout, Arabic-aware text normalisation in the retrieval pipeline, and an
@@ -47,7 +47,6 @@ Python service owns retrieval so the two schemas stay independently migratable.
 flowchart TB
     subgraph clients["Clients"]
         WEB["Web · Next.js 14<br/>App Router, SSR"]
-        AND["Android · Kotlin<br/>Jetpack Compose, native"]
         DESK["Desktop · Electron<br/>hardened Windows shell"]
     end
 
@@ -73,7 +72,6 @@ flowchart TB
     end
 
     WEB --> LB
-    AND --> LB
     DESK --> LB
     LB --> FE
     FE -->|"in-cluster HTTP"| BE
@@ -387,7 +385,6 @@ backend/               Go 1.24 · chi · pgx , API, auth, chat, billing, decks
   internal/db/migrations/    embedded SQL, applied at boot
 services/
   rag/                 FastAPI · LangGraph · SQLAlchemy · pgvector
-pervagans-android/     Native Kotlin + Jetpack Compose
 infra/
   helm/pervagans/      the chart that deploys the stack
   k8s/
@@ -426,7 +423,6 @@ cd services/rag && uv sync && uv run uvicorn app.main:app --reload
 | Web | Next.js 14 (App Router), React 18, TypeScript 5.6, hand-written CSS , no Tailwind, no CSS-in-JS |
 | Backend | Go 1.24, `go-chi/chi`, `jackc/pgx` , no ORM, no codegen, every query hand-written SQL |
 | Retrieval | Python, FastAPI, LangGraph, SQLAlchemy + Alembic, pgvector |
-| Android | Kotlin, Jetpack Compose, OkHttp with SSE , native, not a WebView |
 | Desktop | Electron with `contextIsolation`, sandbox, and a navigation allowlist |
 | Data | PostgreSQL 16 + pgvector, object storage for media |
 | Observability | Prometheus metrics, OpenTelemetry tracing (no-op unless configured) |
