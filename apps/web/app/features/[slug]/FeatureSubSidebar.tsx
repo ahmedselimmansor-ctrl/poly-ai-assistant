@@ -50,12 +50,12 @@ export function FeatureSubSidebar({ meta, panels, onMobileClose }: { meta: Featu
   // key as the main sidebar so the two stay in sync.
   const [historyExpanded, setHistoryExpanded] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
-    return window.localStorage.getItem("pervagans:history-collapsed") !== "1";
+    return window.localStorage.getItem("aiworkspace:history-collapsed") !== "1";
   });
   function toggleHistory() {
     setHistoryExpanded((v) => {
       const next = !v;
-      try { window.localStorage.setItem("pervagans:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
+      try { window.localStorage.setItem("aiworkspace:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
       return next;
     });
   }
@@ -199,7 +199,7 @@ export function FeatureSubSidebar({ meta, panels, onMobileClose }: { meta: Featu
       </div>
       <header className="feat-subsb-head">
         <span className="feat-subsb-emoji feat-subsb-brand" aria-hidden="true">
-          <img src="/pervagans-icon.png" alt="" className="sb-brand-icon" />
+          <img src="/aiworkspace-icon.png" alt="" className="sb-brand-icon" />
         </span>
         <div className="feat-subsb-title">
           <span className="t">{meta.label}</span>

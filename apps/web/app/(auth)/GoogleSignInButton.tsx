@@ -22,8 +22,8 @@ import { useUI } from "../lib/ui-context";
 
 const GIS_SRC = "https://accounts.google.com/gsi/client";
 
-// True inside the Pervagans Electron desktop shell (main.js appends a
-// " PervagansDesktop/<v>" token to the UA). Electron ships NO FedCM UI, so the
+// True inside the Ai workspace Electron desktop shell (main.js appends a
+// " AiWorkspaceDesktop/<v>" token to the UA). Electron ships NO FedCM UI, so the
 // default GIS flow (which prefers FedCM) sits waiting on a chooser that never
 // renders and "Continue with Google" stays blank. On desktop we therefore force
 // GIS's legacy popup, which main.js explicitly whitelists (accounts.google.com)
@@ -31,8 +31,8 @@ const GIS_SRC = "https://accounts.google.com/gsi/client";
 // popup can complete OAuth and relay the ID token back to this opener. The web
 // build deliberately does NOT force popup (there it regresses to a third-party-
 // storage path Chrome blocks); web keeps ux_mode unset so GIS uses FedCM.
-const isPervagansDesktop =
-  typeof navigator !== "undefined" && /\bPervagansDesktop\//i.test(navigator.userAgent);
+const isAiWorkspaceDesktop =
+  typeof navigator !== "undefined" && /\bAiWorkspaceDesktop\//i.test(navigator.userAgent);
 
 // Fixed sonner id for the sign-in progress toast, so the loading toast is
 // REPLACED in place by its success/error outcome rather than stacking beside
@@ -148,8 +148,8 @@ export function GoogleSignInButton({ next }: { next: string }) {
           // On DESKTOP (Electron): there is no FedCM, so the unset default
           // hangs blank — force the legacy popup, which DOES work here because
           // main.js whitelists accounts.google.com and shares the persistent
-          // session partition (no third-party-storage block). See isPervagansDesktop.
-          ...(isPervagansDesktop ? { ux_mode: "popup" as const } : {}),
+          // session partition (no third-party-storage block). See isAiWorkspaceDesktop.
+          ...(isAiWorkspaceDesktop ? { ux_mode: "popup" as const } : {}),
           // This is the one sign-in path that genuinely needs to announce
           // itself. The password form at least disables its button and spins
           // while it waits; here the user clicks a button Google painted into

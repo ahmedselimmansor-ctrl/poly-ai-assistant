@@ -54,8 +54,8 @@ export const MAKER_MARK: Record<string, ReactElement> = {
   Google: markSvg(
     "M12 24A14.304 14.304 0 0 0 0 12 14.304 14.304 0 0 0 12 0a14.305 14.305 0 0 0 12 12 14.305 14.305 0 0 0-12 12",
   ),
-  // Pervagans: the in-house mark, a rounded "P" with an aperture cut.
-  Pervagans: markSvg(
+  // Ai workspace: the in-house mark, a rounded "P" with an aperture cut.
+  "Ai workspace": markSvg(
     "M5 3h7a6 6 0 0 1 0 12H8v6H5V3Zm3 3v6h4a3 3 0 0 0 0-6H8Z",
   ),
   // xAI (Grok family): official xAI mark (Simple Icons). Keyed to the exact

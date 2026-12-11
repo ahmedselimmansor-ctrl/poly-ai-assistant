@@ -48,7 +48,7 @@ func FromEnv() *Client {
 // added it applies only there. NOTE: the user-media bucket ($GCS_BUCKET) itself
 // must carry NO age-based Delete lifecycle rule — gallery assets are permanent,
 // and an age-delete would vanish objects while their media_assets rows survive,
-// 502-ing every later serve (see infra/helm/pervagans/values.yaml storage.bucket).
+// 502-ing every later serve (see infra/helm/aiworkspace/values.yaml storage.bucket).
 func For(bucket string) *Client {
 	bucket = strings.TrimSpace(bucket)
 	if bucket == "" {

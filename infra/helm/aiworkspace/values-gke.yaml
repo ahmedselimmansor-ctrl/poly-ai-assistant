@@ -1,7 +1,7 @@
 # GKE-specific values overlay. Use with:
-#   helm install pervagans ./infra/helm/pervagans \
-#     -n pervagans --create-namespace \
-#     -f infra/helm/pervagans/values-gke.yaml \
+#   helm install aiworkspace ./infra/helm/aiworkspace \
+#     -n aiworkspace --create-namespace \
+#     -f infra/helm/aiworkspace/values-gke.yaml \
 #     --set image.registry=gcr.io/your-project \
 #     --set ingress.host=app.yourdomain.com \
 #     --set ingress.tls.issuer=letsencrypt-prod \
@@ -14,7 +14,7 @@ cloud: gke
 # autoscaling.enabled: false; without these blocks a helm upgrade with only this
 # overlay would DELETE both HPAs, drop the PodDisruptionBudgets, and reset pod
 # resources — undoing the deployed autoscaling + the perf tuning. Keep in sync
-# with `helm get values pervagans -n pervagans` after any live change.
+# with `helm get values aiworkspace -n aiworkspace` after any live change.
 frontend:
   replicas: 2
   autoscaling:
@@ -81,7 +81,7 @@ ingress:
 
 postgres:
   internal: false
-  externalUrl: ""   # paste your Cloud SQL DSN here: postgres://USER:PASS@10.x.x.x:5432/pervagans?sslmode=disable
+  externalUrl: ""   # paste your Cloud SQL DSN here: postgres://USER:PASS@10.x.x.x:5432/aiworkspace?sslmode=disable
 
 # GCE LB + NEGs: health checks and proxied traffic arrive from Google's
 # source ranges, not a namespace. On a Dataplane-V2 (enforcing) cluster the

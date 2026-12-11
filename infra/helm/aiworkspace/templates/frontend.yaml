@@ -5,7 +5,7 @@ kind: BackendConfig
 metadata:
   name: {{ .Release.Name }}-frontend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: frontend
 spec:
   # GCE backend response timeout = the max time for the backend to return a
@@ -54,12 +54,12 @@ metadata:
     cloud.google.com/backend-config: '{"default":"{{ .Release.Name }}-frontend"}'
   {{- end }}
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: frontend
 spec:
   type: {{ .Values.frontend.service.type }}
   selector:
-    app.kubernetes.io/name: pervagans
+    app.kubernetes.io/name: aiworkspace
     app.kubernetes.io/component: frontend
   ports:
     - name: http
@@ -71,23 +71,23 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}-frontend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: frontend
 spec:
   replicas: {{ .Values.frontend.replicas }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/name: aiworkspace
       app.kubernetes.io/component: frontend
   template:
     metadata:
       annotations:
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
-        app.kubernetes.io/name: pervagans
+        app.kubernetes.io/name: aiworkspace
         app.kubernetes.io/component: frontend
     spec:
-      serviceAccountName: {{ include "pervagans.serviceAccountName" . }}
+      serviceAccountName: {{ include "aiworkspace.serviceAccountName" . }}
       # Spread replicas across nodes so the PDB actually buys
       # availability (see backend.yaml for the rationale).
       topologySpreadConstraints:
@@ -96,7 +96,7 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/name: aiworkspace
               app.kubernetes.io/component: frontend
       securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}
       {{- with .Values.image.pullSecrets }}
@@ -104,7 +104,7 @@ spec:
       {{- end }}
       containers:
         - name: frontend
-          image: {{ include "pervagans.image" (dict "registry" .Values.image.registry "name" "frontend" "tag" .Values.image.tag) }}
+          image: {{ include "aiworkspace.image" (dict "registry" .Values.image.registry "name" "frontend" "tag" .Values.image.tag) }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http

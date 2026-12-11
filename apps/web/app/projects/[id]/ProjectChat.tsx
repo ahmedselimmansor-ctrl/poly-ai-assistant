@@ -132,14 +132,14 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
   // draft typed in project A never bleeds into project B's composer.
   const [value, setValue] = useState(() => {
     if (typeof window === "undefined") return "";
-    try { return sessionStorage.getItem(`pervagans:project-draft:${project.id}`) || ""; } catch { return ""; }
+    try { return sessionStorage.getItem(`aiworkspace:project-draft:${project.id}`) || ""; } catch { return ""; }
   });
   // Mirror of `value` so async failure paths can check/restore the CURRENT
   // draft (the closure's `value` is stale after setValue("")).
   const draftRef = useRef("");
   useEffect(() => {
     draftRef.current = value;
-    try { sessionStorage.setItem(`pervagans:project-draft:${project.id}`, value); } catch { /* quota */ }
+    try { sessionStorage.setItem(`aiworkspace:project-draft:${project.id}`, value); } catch { /* quota */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
   // Chat id that the CURRENTLY in-flight send owns. Set synchronously before
@@ -251,7 +251,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
   }, []);
 
   // After a branch turn commits (edit / regenerate persisted a new sibling),
-  // send() dispatches pervagans:reload-tree so we re-pull the authoritative tree
+  // send() dispatches aiworkspace:reload-tree so we re-pull the authoritative tree
   // and surface the < N/M > switcher. Guarded to the still-open chat, skipped
   // while a fresh send is streaming, and skipped on un-branched chats unless
   // forced (a normal turn there has no versions to surface).
@@ -263,8 +263,8 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
       if (!detail.force && !treeRef.current) return;
       void loadTree(cid, true);
     };
-    window.addEventListener("pervagans:reload-tree", onReload as EventListener);
-    return () => window.removeEventListener("pervagans:reload-tree", onReload as EventListener);
+    window.addEventListener("aiworkspace:reload-tree", onReload as EventListener);
+    return () => window.removeEventListener("aiworkspace:reload-tree", onReload as EventListener);
   }, [loadTree]);
 
   // Per-message version-switcher info for the active path (null when the chat has
@@ -375,7 +375,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
     // project B on the reused instance.
     setWebSearch(false);
     setDeepResearch(false);
-    try { setValue(sessionStorage.getItem(`pervagans:project-draft:${project.id}`) || ""); } catch { setValue(""); }
+    try { setValue(sessionStorage.getItem(`aiworkspace:project-draft:${project.id}`) || ""); } catch { setValue(""); }
     // ALWAYS abort an in-flight stream when the project identity changes, BEFORE
     // the chatIdParam early-return. If the user opened an existing thread (URL
     // already had ?c set) and switches projects mid-stream, the early-return used
@@ -484,11 +484,11 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
     window.addEventListener("focus", onFocus);
     // Fired by the rail cards (Instructions / Files / Memory) after an
     // edit so an open chat re-grounds immediately instead of waiting for focus.
-    window.addEventListener("pervagans:project-corpus-changed", onCorpusChanged);
+    window.addEventListener("aiworkspace:project-corpus-changed", onCorpusChanged);
     return () => {
       cancelled = true;
       window.removeEventListener("focus", onFocus);
-      window.removeEventListener("pervagans:project-corpus-changed", onCorpusChanged);
+      window.removeEventListener("aiworkspace:project-corpus-changed", onCorpusChanged);
     };
     // onProjectChange is read via ref so the listeners bind once per project.id.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -639,11 +639,11 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
         : `${okCount} file${okCount === 1 ? "" : "s"} added to this project`);
     }
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("pervagans:project-files-changed"));
+      window.dispatchEvent(new CustomEvent("aiworkspace:project-files-changed"));
       // Also fire the corpus-changed event so the (own) ProjectChat corpus effect
       // re-fetches the project — the just-uploaded file's chunks are now part of
       // this project's grounding corpus.
-      if (okCount > 0) window.dispatchEvent(new CustomEvent("pervagans:project-corpus-changed"));
+      if (okCount > 0) window.dispatchEvent(new CustomEvent("aiworkspace:project-corpus-changed"));
     }
   }
 
@@ -747,7 +747,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
     ]);
     if (!overrideText) {
       setValue("");
-      try { sessionStorage.removeItem(`pervagans:project-draft:${project.id}`); } catch { /* ignore */ }
+      try { sessionStorage.removeItem(`aiworkspace:project-draft:${project.id}`); } catch { /* ignore */ }
     }
     setSending(true);
 
@@ -771,7 +771,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
             url.searchParams.set("c", created.id);
             url.searchParams.delete("n");
             window.history.replaceState({}, "", url.toString());
-            window.dispatchEvent(new CustomEvent("pervagans:chat-created", { detail: { id: created.id } }));
+            window.dispatchEvent(new CustomEvent("aiworkspace:chat-created", { detail: { id: created.id } }));
           }
         } catch {
           // The conversation will NOT be saved — say so instead of failing
@@ -1103,7 +1103,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
             // < N/M > switcher stays correct. `force` makes us (re)build the tree
             // even when it has none yet (the first branch turn).
             if (typeof window !== "undefined") {
-              window.dispatchEvent(new CustomEvent("pervagans:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
+              window.dispatchEvent(new CustomEvent("aiworkspace:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
             }
           })
           .catch(() => {
@@ -1114,7 +1114,7 @@ export function ProjectChat({ project, memory, onProjectChange }: { project: Pro
             // optimistic id. Only meaningful on an already-branched chat (or a
             // branch turn that forced one).
             if (typeof window !== "undefined" && (treeRef.current || isBranchTurn)) {
-              window.dispatchEvent(new CustomEvent("pervagans:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
+              window.dispatchEvent(new CustomEvent("aiworkspace:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
             }
           });
       }
@@ -1712,12 +1712,12 @@ export function ProjectThreads({ projectId, onOpen }: { projectId: string; onOpe
   // sidebars so the preference stays consistent across the app.
   const [historyExpanded, setHistoryExpanded] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
-    return window.localStorage.getItem("pervagans:history-collapsed") !== "1";
+    return window.localStorage.getItem("aiworkspace:history-collapsed") !== "1";
   });
   function toggleHistory() {
     setHistoryExpanded((v) => {
       const next = !v;
-      try { window.localStorage.setItem("pervagans:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
+      try { window.localStorage.setItem("aiworkspace:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
       return next;
     });
   }
@@ -1730,10 +1730,10 @@ export function ProjectThreads({ projectId, onOpen }: { projectId: string; onOpe
         .catch(() => { if (!cancelled) { setItems([]); setLoadError(true); } });
     load();
     const onCreated = () => load();
-    if (typeof window !== "undefined") window.addEventListener("pervagans:chat-created", onCreated);
+    if (typeof window !== "undefined") window.addEventListener("aiworkspace:chat-created", onCreated);
     return () => {
       cancelled = true;
-      if (typeof window !== "undefined") window.removeEventListener("pervagans:chat-created", onCreated);
+      if (typeof window !== "undefined") window.removeEventListener("aiworkspace:chat-created", onCreated);
     };
     // reloadKey bump → user-triggered Retry re-runs the fetch.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2288,7 +2288,7 @@ function Transcript({ messages, endRef, sending = false, onRetry, onEdit, onRege
         if (m.role === "loading") {
           return (
             <div key={m.id} className="msg msg-assistant msg-loading" role="status" aria-label={s.generating}>
-              <img src="/pervagans-icon.png" alt="" className="msg-loading-mark" width={40} height={40} aria-hidden="true" />
+              <img src="/aiworkspace-icon.png" alt="" className="msg-loading-mark" width={40} height={40} aria-hidden="true" />
               <span className="msg-loading-dots" aria-hidden="true"><span /><span /><span /></span>
               {m.hint ? <span className="msg-loading-hint">{m.hint}</span> : null}
             </div>

@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     languages: { en: "/models", ar: "/ar/models", "x-default": "/models" },
   },
   openGraph: {
-    title: "AI Models in Pervagans: 10 text models, one subscription",
+    title: "AI Models in Ai workspace: 10 text models, one subscription",
     description:
       "Claude, GPT, Gemini, Grok and Qwen for chat, behind Presentation, Deep Research, Projects and Artifacts, on one shared credit pool.",
-    url: "https://pervagans.com/models",
+    url: "https://aiworkspace.com/models",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    site: "@Pervagans_Ai",
-    creator: "@Pervagans_Ai",
-    title: "AI Models in Pervagans: 10 text models, one subscription",
+    site: "@aiworkspace",
+    creator: "@aiworkspace",
+    title: "AI Models in Ai workspace: 10 text models, one subscription",
     description:
       "10 leading AI models (Claude, GPT, Gemini, Grok and Qwen) behind Presentation, Deep Research, Projects and Artifacts. Web and Windows.",
   },
@@ -41,29 +41,29 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "Models", item: "https://pervagans.com/models" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "Models", item: "https://aiworkspace.com/models" },
       ],
     },
     {
       "@type": "CollectionPage",
-      "@id": "https://pervagans.com/models#webpage",
-      url: "https://pervagans.com/models",
-      name: "AI models available in Pervagans",
+      "@id": "https://aiworkspace.com/models#webpage",
+      url: "https://aiworkspace.com/models",
+      name: "AI models available in Ai workspace",
       inLanguage: "en",
-      mainEntity: { "@id": "https://pervagans.com/models#models" },
+      mainEntity: { "@id": "https://aiworkspace.com/models#models" },
     },
     {
       "@type": "ItemList",
-      "@id": "https://pervagans.com/models#models",
-      name: "AI models available in Pervagans",
+      "@id": "https://aiworkspace.com/models#models",
+      name: "AI models available in Ai workspace",
       numberOfItems: MODELS.length,
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: MODELS.map((m, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: m.name,
-        item: `https://pervagans.com/models/${m.slug}`,
+        item: `https://aiworkspace.com/models/${m.slug}`,
       })),
     },
   ],
@@ -79,7 +79,7 @@ export default function ModelsPage() {
           <span className="mkt-eyebrow">Every top model, one place</span>
           <h1 className="mkt-h1">Every leading AI model in one workspace</h1>
           <p className="mkt-lede">
-            Stop paying for and switching between separate tools. Pervagans brings {TEXT_MODEL_COUNT} leading
+            Stop paying for and switching between separate tools. Ai workspace brings {TEXT_MODEL_COUNT} leading
             text models (Claude, GPT, Gemini, Grok and Qwen) together on one shared
             credit pool, and puts them behind the four things you came for: editable Presentation
             decks, <Link href="/deep-research">Deep Research</Link> reports that cite every claim,

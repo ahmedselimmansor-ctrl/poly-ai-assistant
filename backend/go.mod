@@ -1,4 +1,4 @@
-module github.com/pervagans/backend
+module github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend
 
 go 1.24.1
 

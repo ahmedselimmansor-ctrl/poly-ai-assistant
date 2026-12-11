@@ -1,4 +1,4 @@
-# Pervagans RAG service
+# Ai workspace RAG service
 
 Retrieval for the Projects feature. Replaces the Go implementation that lived in
 `backend/internal/projects` and `backend/internal/llm/embeddings.go`.
@@ -94,7 +94,7 @@ Changing it needs a migration: pgvector columns are typed by width.
 ## Running locally
 
     docker run -d --name pv-pg -e POSTGRES_PASSWORD=dev \
-      -e POSTGRES_DB=pervagans_rag -p 55432:5432 pgvector/pgvector:pg16
+      -e POSTGRES_DB=aiworkspace_rag -p 55432:5432 pgvector/pgvector:pg16
 
     python3 -m venv .venv && ./.venv/bin/python3 -m pip install -r requirements.txt
     cp .env.example .env      # then set DASHSCOPE_API_KEY

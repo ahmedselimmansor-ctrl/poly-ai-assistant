@@ -135,7 +135,7 @@
       "datasource": { "type": "loki", "uid": "${DS_LOKI}" },
       "targets": [
         {
-          "expr": "{namespace=~\".*pervagans.*\", mcp_id=~\"$mcp\"} | json | line_format \"{{.lvl}} {{.msg}} (trace_id={{.trace_id}})\"",
+          "expr": "{namespace=~\".*aiworkspace.*\", mcp_id=~\"$mcp\"} | json | line_format \"{{.lvl}} {{.msg}} (trace_id={{.trace_id}})\"",
           "refId": "A"
         }
       ],
@@ -143,7 +143,7 @@
     }
   ],
   "schemaVersion": 39,
-  "tags": ["pervagans", "mcp"],
+  "tags": ["aiworkspace", "mcp"],
   "templating": {
     "list": [
       {
@@ -179,8 +179,8 @@
   "time": { "from": "now-1h", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "Pervagans AI — overview",
-  "uid": "pervagans-overview",
+  "title": "Ai workspace — overview",
+  "uid": "aiworkspace-overview",
   "version": 1,
   "weekStart": ""
 }

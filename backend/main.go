@@ -15,30 +15,30 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/joho/godotenv"
-	"github.com/pervagans/backend/internal/admin"
-	"github.com/pervagans/backend/internal/api"
-	"github.com/pervagans/backend/internal/artifacts"
-	"github.com/pervagans/backend/internal/audit"
-	"github.com/pervagans/backend/internal/auth"
-	"github.com/pervagans/backend/internal/billing"
-	"github.com/pervagans/backend/internal/cache"
-	"github.com/pervagans/backend/internal/chats"
-	"github.com/pervagans/backend/internal/cinema"
-	"github.com/pervagans/backend/internal/db"
-	"github.com/pervagans/backend/internal/decks"
-	"github.com/pervagans/backend/internal/desktop"
-	"github.com/pervagans/backend/internal/email"
-	"github.com/pervagans/backend/internal/features"
-	"github.com/pervagans/backend/internal/llm"
-	"github.com/pervagans/backend/internal/media"
-	"github.com/pervagans/backend/internal/metrics"
-	"github.com/pervagans/backend/internal/mfa"
-	"github.com/pervagans/backend/internal/payments"
-	"github.com/pervagans/backend/internal/projects"
-	"github.com/pervagans/backend/internal/push"
-	"github.com/pervagans/backend/internal/ratelimit"
-	"github.com/pervagans/backend/internal/share"
-	"github.com/pervagans/backend/internal/tracing"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/admin"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/api"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/artifacts"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/audit"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/billing"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/cache"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/chats"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/cinema"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/decks"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/desktop"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/email"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/features"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/llm"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/media"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/metrics"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/mfa"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/payments"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/projects"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/push"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/ratelimit"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/share"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/tracing"
 	"github.com/riandyrn/otelchi"
 )
 
@@ -46,7 +46,7 @@ func main() {
 	_ = godotenv.Load()
 
 	// Tracing — picks up OTEL_EXPORTER_OTLP_ENDPOINT etc. or stays a no-op.
-	shutdownTracing, err := tracing.Init(context.Background(), "pervagans-backend", "0.1.0")
+	shutdownTracing, err := tracing.Init(context.Background(), "aiworkspace-backend", "0.1.0")
 	if err != nil {
 		log.Printf("tracing init: %v", err)
 	}
@@ -172,7 +172,7 @@ func main() {
 	r.Use(middleware.RequestID)
 	r.Use(middleware.RealIP)
 	if tracing.Enabled() {
-		r.Use(otelchi.Middleware("pervagans-backend", otelchi.WithChiRoutes(r)))
+		r.Use(otelchi.Middleware("aiworkspace-backend", otelchi.WithChiRoutes(r)))
 	}
 	r.Use(tracing.TraceIDHeader)
 	r.Use(middleware.Logger)
@@ -310,7 +310,7 @@ func main() {
 		// 503 with "mfa not configured" rather than silently storing
 		// plaintext secrets, and Login() skips the second-factor gate
 		// entirely (treats every user as MFA-disabled).
-		mfaSvc, mfaErr := mfa.New(dbConn, "Pervagans")
+		mfaSvc, mfaErr := mfa.New(dbConn, "Ai workspace")
 		if mfaErr != nil {
 			log.Fatalf("mfa init: %v", mfaErr)
 		}

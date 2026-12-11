@@ -5,7 +5,7 @@
 cloud: aks
 
 image:
-  registry: acrpervaganstest5583.azurecr.io
+  registry: acraiworkspacetest5583.azurecr.io
   pullPolicy: IfNotPresent
   tag: latest
 
@@ -39,7 +39,7 @@ mcps:
 ingress:
   enabled: true
   className: nginx
-  host: pervagans.74-162-202-246.nip.io
+  host: aiworkspace.74-162-202-246.nip.io
   tls:
     enabled: false
 
@@ -47,9 +47,9 @@ secrets:
   anthropicApiKey: ""
   googleApiKey: ""
   openaiApiKey: ""
-  postgresPassword: "pervagans-test-only-not-prod"
-  postgresUser: pervagans
-  postgresDb: pervagans
+  postgresPassword: "aiworkspace-test-only-not-prod"
+  postgresUser: aiworkspace
+  postgresDb: aiworkspace
   bootstrapAdminEmail: "ceo@babagemed.com"
 
 serviceAccount:

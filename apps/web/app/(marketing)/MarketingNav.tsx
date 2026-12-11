@@ -10,8 +10,8 @@ import { createPortal } from "react-dom";
 // theme toggle, a language (EN/AR) switch, the Start-free CTA, and a working
 // hamburger menu on mobile (the old server-rendered nav just hid its links
 // below 640px with no way to reach them). Theme + locale are persisted under
-// the same keys the app + pre-paint bootstrap use (pervagans:theme /
-// pervagans:locale) so the choice carries into the app.
+// the same keys the app + pre-paint bootstrap use (aiworkspace:theme /
+// aiworkspace:locale) so the choice carries into the app.
 
 type Loc = "en" | "ar";
 
@@ -247,7 +247,7 @@ export function MarketingNav({ locale }: { locale: Loc }) {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("pervagans:theme", next); } catch { /* storage off */ }
+    try { localStorage.setItem("aiworkspace:theme", next); } catch { /* storage off */ }
   }
 
   // Switch language: go to the other language's equivalent page (the pages that
@@ -283,7 +283,7 @@ export function MarketingNav({ locale }: { locale: Loc }) {
   }
   const lang = langTarget();
   function rememberLang() {
-    try { localStorage.setItem("pervagans:locale", other); } catch { /* storage off */ }
+    try { localStorage.setItem("aiworkspace:locale", other); } catch { /* storage off */ }
   }
   const langLabel = other === "ar" ? "العربية" : "English";
   const themeLabel = theme === "light" ? (locale === "ar" ? "الوضع الداكن" : "Dark mode") : (locale === "ar" ? "الوضع الفاتح" : "Light mode");
@@ -301,8 +301,8 @@ export function MarketingNav({ locale }: { locale: Loc }) {
               next/image: the optimizer emits a ~1-2KB avif/webp at this size
               instead of the raw 1024x1024 ~134KB source. `priority` because the
               mark is above the fold and an LCP candidate. */}
-          <Image src="/pervagans-icon.png" alt="" width={26} height={26} priority style={{ width: 26, height: 26, flexShrink: 0 }} />
-          Pervagans
+          <Image src="/aiworkspace-icon.png" alt="" width={26} height={26} priority style={{ width: 26, height: 26, flexShrink: 0 }} />
+          Ai workspace
         </Link>
 
         <div className="mkt-nav-links mkt-nav-links--desktop">
@@ -375,8 +375,8 @@ export function MarketingNav({ locale }: { locale: Loc }) {
           >
             <div className="mkt-drawer-head">
               <Link href={home} className="mkt-brand" onClick={requestClose}>
-                <Image src="/pervagans-icon.png" alt="" width={24} height={24} style={{ width: 24, height: 24, flexShrink: 0 }} />
-                Pervagans
+                <Image src="/aiworkspace-icon.png" alt="" width={24} height={24} style={{ width: 24, height: 24, flexShrink: 0 }} />
+                Ai workspace
               </Link>
               <button ref={drawerCloseRef} type="button" className="mkt-icon-btn" onClick={requestClose} aria-label={locale === "ar" ? "إغلاق" : "Close"}>
                 {CloseIcon}

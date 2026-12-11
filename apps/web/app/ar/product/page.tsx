@@ -3,10 +3,10 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 
 export const metadata: Metadata = {
-  // العنوان وحده يمرّ عبر قالب layout.tsx («%s · Pervagans»)، فالحدّ العملي ~60
+  // العنوان وحده يمرّ عبر قالب layout.tsx («%s · Ai workspace»)، فالحدّ العملي ~60
   // حرفًا. تصدّر الإمكاناتُ العنوانَ لأنها ما يميّز المنتج؛ دعم اللغتين ذُكر مرّة
-  // واحدة في متن الصفحة (سؤال «هل يدعم Pervagans العربية؟») لا هنا.
-  title: "منتج Pervagans: العروض والبحث المعمّق والمشاريع",
+  // واحدة في متن الصفحة (سؤال «هل يدعم Ai workspace العربية؟») لا هنا.
+  title: "منتج Ai workspace: العروض والبحث المعمّق والمشاريع",
   description:
     // حدّ مقتطف نتائج البحث ~155 حرفًا، فالوصف مضبوط تحته.
     "عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق بتقارير موثَّقة، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة. 10 نماذج نصّية على الويب وسطح المكتب.",
@@ -15,17 +15,17 @@ export const metadata: Metadata = {
     languages: { ar: "/ar/product", en: "/product", "x-default": "/product" },
   },
   openGraph: {
-    title: "منتج Pervagans: العروض والبحث المعمّق والمشاريع وArtifacts",
+    title: "منتج Ai workspace: العروض والبحث المعمّق والمشاريع وArtifacts",
     description:
       "ابنِ عرضًا تقديميًّا قابلًا للتحرير، وشغّل بحثًا معمّقًا يعيد تقريرًا موثَّقًا، وأسّس كل مشروع على ملفاتك. 10 نماذج نصّية على الويب وتطبيق Windows.",
-    url: "https://pervagans.com/ar/product",
+    url: "https://aiworkspace.com/ar/product",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "منتج Pervagans: العروض والبحث المعمّق والمشاريع وArtifacts",
+    title: "منتج Ai workspace: العروض والبحث المعمّق والمشاريع وArtifacts",
     description:
       "عروض قابلة للتحرير، وبحث معمّق بتقارير موثَّقة، وProjects بملفاتك وذاكرتك، وArtifacts حيّة، على رصيد credits مشترك واحد وعلى الويب وسطح المكتب.",
   },
@@ -36,16 +36,16 @@ const SCHEMA = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://pervagans.com/#app",
-      name: "Pervagans",
+      "@id": "https://aiworkspace.com/#app",
+      name: "Ai workspace",
       applicationCategory: "BusinessApplication",
       // الويب ليس كامل المنتج: هناك تطبيق سطح مكتب أصلي على Windows يُنزَّل
       // من /download، فيذكر المخطَّط النظامين معًا.
       operatingSystem: "Web, Windows",
-      url: "https://pervagans.com/ar/product",
+      url: "https://aiworkspace.com/ar/product",
       inLanguage: "ar",
       description:
-        "Pervagans مساحة عمل ذكاء اصطناعي واحدة: ابنِ عروضًا تقديمية كاملة قابلة للتحرير، وشغّل بحثًا معمّقًا يعيد تقريرًا مهيكلًا باستشهادات داخل النصّ، وأسّس كل مشروع في Projects على ملفاتك وذاكرتك، واحفظ Artifacts تُعرض حيّة وتُشارَك برابط. 10 نماذج نصّية و11 نموذج صور، على الويب وعلى تطبيق سطح المكتب لـ Windows.",
+        "Ai workspace مساحة عمل ذكاء اصطناعي واحدة: ابنِ عروضًا تقديمية كاملة قابلة للتحرير، وشغّل بحثًا معمّقًا يعيد تقريرًا مهيكلًا باستشهادات داخل النصّ، وأسّس كل مشروع في Projects على ملفاتك وذاكرتك، واحفظ Artifacts تُعرض حيّة وتُشارَك برابط. 10 نماذج نصّية و11 نموذج صور، على الويب وعلى تطبيق سطح المكتب لـ Windows.",
       featureList: [
         "عروض تقديمية كاملة قابلة للتحرير مع تصدير PPTX وPDF وMarkdown",
         "بحث معمّق يعيد تقريرًا مهيكلًا باستشهادات داخل النصّ",
@@ -58,8 +58,8 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "المنتج", item: "https://pervagans.com/ar/product" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "المنتج", item: "https://aiworkspace.com/ar/product" },
       ],
     },
     {
@@ -68,15 +68,15 @@ const SCHEMA = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "ما هو Pervagans؟",
+          name: "ما هو Ai workspace؟",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Pervagans مساحة عمل ذكاء اصطناعي واحدة تقوم على أربع إمكانات: عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا مهيكلًا باستشهادات داخل النصّ، وProjects تؤسّس كل مشروع على ملفاته وتعليماته وذاكرته، وArtifacts تُعرض حيّة وتُشارَك برابط. إلى جانبها تحادِث 10 نماذج نصّية وتولّد الصور. تعمل كلّها على رصيد credits شهري مشترك واحد، على الويب وعلى تطبيق سطح المكتب لـ Windows.",
+            text: "Ai workspace مساحة عمل ذكاء اصطناعي واحدة تقوم على أربع إمكانات: عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا مهيكلًا باستشهادات داخل النصّ، وProjects تؤسّس كل مشروع على ملفاته وتعليماته وذاكرته، وArtifacts تُعرض حيّة وتُشارَك برابط. إلى جانبها تحادِث 10 نماذج نصّية وتولّد الصور. تعمل كلّها على رصيد credits شهري مشترك واحد، على الويب وعلى تطبيق سطح المكتب لـ Windows.",
           },
         },
         {
           "@type": "Question",
-          name: "كيف تعمل العروض التقديمية في Pervagans؟",
+          name: "كيف تعمل العروض التقديمية في Ai workspace؟",
           acceptedAnswer: {
             "@type": "Answer",
             text: "صِف الفكرة فتحصل على عرض كامل قابل للتحرير: شرائح حقيقية بنصوص حقيقية لا صورًا. حرّر كل شريحة وتخطيط في مكانه، واختر من 17 عائلة تخطيطات و110 ثيمات، ثم صدّر إلى PPTX بأشكال ونصوص أصلية، أو إلى PDF بطبقة نصّ قابلة للبحث تشمل العربية، أو إلى Markdown.",
@@ -100,15 +100,15 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "هل يتوفّر Pervagans كتطبيق سطح مكتب؟",
+          name: "هل يتوفّر Ai workspace كتطبيق سطح مكتب؟",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "نعم. يتوفّر تطبيق سطح مكتب أصلي لـ Windows يُنزَّل من صفحة /download بمثبِّت بنقرة واحدة لكل مستخدم. يفتح مساحة العمل في نافذة خاصة بلا واجهة متصفّح وبشريط عنوان خاصّ يتبع سمة الجهاز، ويحمّل pervagans.com مباشرةً فيبقى محدَّثًا دائمًا دون خطوة تحديث قبل الاستخدام، ويحدّث نفسه تلقائيًّا مع دعم روابط pervagans://. حسابك ومحادثاتك هي نفسها في الويب وفي التطبيق.",
+            text: "نعم. يتوفّر تطبيق سطح مكتب أصلي لـ Windows يُنزَّل من صفحة /download بمثبِّت بنقرة واحدة لكل مستخدم. يفتح مساحة العمل في نافذة خاصة بلا واجهة متصفّح وبشريط عنوان خاصّ يتبع سمة الجهاز، ويحمّل aiworkspace.com مباشرةً فيبقى محدَّثًا دائمًا دون خطوة تحديث قبل الاستخدام، ويحدّث نفسه تلقائيًّا مع دعم روابط aiworkspace://. حسابك ومحادثاتك هي نفسها في الويب وفي التطبيق.",
           },
         },
         {
           "@type": "Question",
-          name: "ما هي نماذج الذكاء الاصطناعي التي يمكنني استخدامها في Pervagans؟",
+          name: "ما هي نماذج الذكاء الاصطناعي التي يمكنني استخدامها في Ai workspace؟",
           acceptedAnswer: {
             "@type": "Answer",
             text: "يمكنك محادثة 10 نماذج نصّية رائدًا في مكان واحد: Claude Opus 5 وClaude Sonnet 5 من Anthropic، وGPT 5.6 Sol وGPT 5.6 Terra وGPT 5.6 Luna من OpenAI، وGemini Pro 3.1 من Google، وGrok 4.5 من xAI، وQwen 3.7 Flash وQwen 3.7 Plus وQwen 3.8 Max من Alibaba،  بدّل بحرّية في أثناء المحادثة لتستخدم دائمًا النموذج المناسب للمهمة، وكل ذلك من رصيد credits مشترك واحد.",
@@ -116,7 +116,7 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "هل استخدام Pervagans مجاني؟",
+          name: "هل استخدام Ai workspace مجاني؟",
           acceptedAnswer: {
             "@type": "Answer",
             text: "نعم. تتضمن الخطة المجانية 200 رصيد شهري وبدون بطاقة ائتمان، فتجرّب العروض والبحث المعمّق وProjects وArtifacts بلا تكلفة. وعندما تحتاج المزيد، تبدأ الخطط المدفوعة من Pro بسعر 20$ شهريًا مع 1,000 رصيد، وصولًا إلى Max بسعر 167$ شهريًا مع 8,350 رصيدًا، مع فتح الطبقات الأعلى لمزيد من النماذج الأقوى مثل Claude Opus 5 وGPT 5.6 Luna ومولّدات الصور.",
@@ -140,7 +140,7 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "هل يدعم Pervagans اللغة العربية؟",
+          name: "هل يدعم Ai workspace اللغة العربية؟",
           acceptedAnswer: {
             "@type": "Answer",
             text: "نعم. الواجهة كلّها متاحة بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار، والإمكانات نفسها تعمل باللغتين: تصدير PDF للعروض يحمل طبقة نصّ عربي قابلة للبحث، وتقرير البحث المعمّق بالعربية يفتح بـ«ملخص تنفيذي» وينتهي بـ«الخلاصة».",
@@ -151,7 +151,7 @@ const SCHEMA = {
           name: "هل بياناتي خاصة؟",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "يضع Pervagans الخصوصية أولًا: بياناتك تبقى ملكك. تعيش الملفات والذاكرة داخل مشاريعك Projects الخاصة، ورابط مشاركة الـ Artifact لا يوجد إلا إن أنشأته أنت وينتهي لحظة سحبك له، ويعيد البحث المعمّق مصدرًا بعد كل ادّعاء لتتحقّق منه بنفسك.",
+            text: "يضع Ai workspace الخصوصية أولًا: بياناتك تبقى ملكك. تعيش الملفات والذاكرة داخل مشاريعك Projects الخاصة، ورابط مشاركة الـ Artifact لا يوجد إلا إن أنشأته أنت وينتهي لحظة سحبك له، ويعيد البحث المعمّق مصدرًا بعد كل ادّعاء لتتحقّق منه بنفسك.",
           },
         },
       ],
@@ -174,7 +174,7 @@ export default function ArabicProductPage() {
             <span className="mkt-eyebrow">العروض · البحث المعمّق · المشاريع · <bdi dir="ltr" lang="en">Artifacts</bdi></span>
             <h1 className="mkt-h1">عروض وتقارير ومشاريع، لا صندوق محادثة فقط</h1>
             <p className="mkt-lede">
-              في <bdi dir="ltr" lang="en">Pervagans</bdi> تصف الفكرة فتخرج بعرض تقديمي كامل قابل للتحرير،
+              في <bdi dir="ltr" lang="en">Ai workspace</bdi> تصف الفكرة فتخرج بعرض تقديمي كامل قابل للتحرير،
               وتشغّل بحثًا معمّقًا يعيد تقريرًا مهيكلًا يستشهد بمصدره بعد كل ادّعاء،
               وتؤسّس كل مشروع في <bdi dir="ltr" lang="en">Projects</bdi> على ملفاتك وذاكرتك، وتحفظ <bdi dir="ltr" lang="en">Artifacts</bdi> تُعرض
               حيّة وتُشارَك برابط. 10 نماذج نصّية خلف كل ذلك، على رصيد <bdi dir="ltr" lang="en">credits</bdi> مشترك
@@ -274,7 +274,7 @@ export default function ArabicProductPage() {
             <h2 className="mkt-h2">مساحة عمل ذكاء اصطناعي متكاملة، لا مجرّد روبوت محادثة</h2>
             <p className="mkt-sub">
               العروض التقديمية والبحث المعمّق والمشاريع و<bdi dir="ltr" lang="en">Artifacts</bdi> هي ما يميّز{" "}
-              <bdi dir="ltr" lang="en">Pervagans</bdi>. تعمل كلّها في المكان نفسه، على رصيد <bdi dir="ltr" lang="en">credits</bdi> واحد
+              <bdi dir="ltr" lang="en">Ai workspace</bdi>. تعمل كلّها في المكان نفسه، على رصيد <bdi dir="ltr" lang="en">credits</bdi> واحد
               مشترك، وعلى الويب وسطح المكتب معًا.
             </p>
           </div>
@@ -363,7 +363,7 @@ export default function ArabicProductPage() {
                   عرض تقديمي كامل، قابل للتحرير حرفًا حرفًا
                 </h3>
                 <p className="mkt-sub" style={{ marginTop: 12 }}>
-                  صِف الفكرة فيبني <bdi dir="ltr" lang="en">Pervagans</bdi> العرض كاملًا: شرائح حقيقية بنصوص
+                  صِف الفكرة فيبني <bdi dir="ltr" lang="en">Ai workspace</bdi> العرض كاملًا: شرائح حقيقية بنصوص
                   حقيقية وعناصر يمكنك تحريكها وتحريرها، لا صورة مسطّحة تعيد رسمها
                   في مكان آخر.
                 </p>
@@ -555,7 +555,7 @@ export default function ArabicProductPage() {
                 </h3>
                 <p className="mkt-sub" style={{ marginTop: 12 }}>
                   توقّف عن التنقّل بين الاشتراكات وعلامات تبويب المتصفح.
-                  يضع <bdi dir="ltr" lang="en">Pervagans</bdi> 10 نماذج نصّية رائدًا خلف كل إمكانية، فتختار
+                  يضع <bdi dir="ltr" lang="en">Ai workspace</bdi> 10 نماذج نصّية رائدًا خلف كل إمكانية، فتختار
                   أفضل عقل لكل مهمة وتبدّل بحرّية دون فقدان السياق.
                 </p>
                 <ul className="mkt-list">
@@ -642,7 +642,7 @@ export default function ArabicProductPage() {
                 </h3>
                 <p className="mkt-sub" style={{ marginTop: 12 }}>
                   مساحة العمل نفسها في الحالتين، بالحساب نفسه والمحادثات نفسها.
-                  تطبيق سطح المكتب يحمّل <bdi dir="ltr" lang="en">pervagans.com</bdi> مباشرةً، فما يصدر اليوم يصلك
+                  تطبيق سطح المكتب يحمّل <bdi dir="ltr" lang="en">aiworkspace.com</bdi> مباشرةً، فما يصدر اليوم يصلك
                   اليوم دون انتظار تحديث.
                 </p>
                 <ul className="mkt-list">
@@ -700,7 +700,7 @@ export default function ArabicProductPage() {
               • الشبكة/المرونة تُحوِّل كل عنصر مضمّن (‏<bdi> مثلًا) إلى عنصر مستقلّ،
                 وتلفّ كل مقطع نصّي عارٍ في عنصر مجهول، ثم توزّعها على صفوف/خانات
                 منفصلة. كل إجابة عربية هنا تحتوي عدّة <bdi> بين مقاطع نصّية، فكان
-                السؤال يُقرأ ثلاث قطع متباعدة («ما هو» يمينًا، ‏Pervagans وسطًا،
+                السؤال يُقرأ ثلاث قطع متباعدة («ما هو» يمينًا، ‏Ai workspace وسطًا،
                 «؟» يسارًا)، وكانت الإجابة تتفتّت إلى ستّة صفوف بعرض كامل
                 (grid-template-rows مقيسة: 27.75px 55.5px 27.75px … بارتفاع 212px)،
                 كما تعطّلت حركة الفتح/الإغلاق لأن الصفّ المتحرّك (0fr/1fr) هو الأول فقط.
@@ -711,10 +711,10 @@ export default function ArabicProductPage() {
                 الافتراضي (1em) كان سيفتح فجوة داخل لوحة الإجابة. */}
           <div className="mkt-faq" style={{ marginTop: 32 }}>
             <details className="mkt-faq-item">
-              <summary><span>ما هو <bdi dir="ltr" lang="en">Pervagans</bdi>؟</span></summary>
+              <summary><span>ما هو <bdi dir="ltr" lang="en">Ai workspace</bdi>؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  <bdi dir="ltr" lang="en">Pervagans</bdi> مساحة عمل ذكاء اصطناعي واحدة تقوم على أربع
+                  <bdi dir="ltr" lang="en">Ai workspace</bdi> مساحة عمل ذكاء اصطناعي واحدة تقوم على أربع
                   إمكانات: عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا
                   مهيكلًا باستشهادات داخل النصّ، و<bdi dir="ltr" lang="en">Projects</bdi> تؤسّس كل مشروع على ملفاته
                   وتعليماته وذاكرته، و<bdi dir="ltr" lang="en">Artifacts</bdi> تُعرض حيّة وتُشارَك برابط. إلى جانبها
@@ -724,7 +724,7 @@ export default function ArabicProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary><span>كيف تعمل العروض التقديمية في <bdi dir="ltr" lang="en">Pervagans</bdi>؟</span></summary>
+              <summary><span>كيف تعمل العروض التقديمية في <bdi dir="ltr" lang="en">Ai workspace</bdi>؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   صِف الفكرة فتحصل على عرض كامل قابل للتحرير: شرائح حقيقية بنصوص
@@ -762,20 +762,20 @@ export default function ArabicProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary><span>هل يتوفّر <bdi dir="ltr" lang="en">Pervagans</bdi> كتطبيق سطح مكتب؟</span></summary>
+              <summary><span>هل يتوفّر <bdi dir="ltr" lang="en">Ai workspace</bdi> كتطبيق سطح مكتب؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   نعم. يتوفّر تطبيق سطح مكتب أصلي لـ <bdi dir="ltr" lang="en">Windows</bdi> تنزّله من{" "}
                   <Link href="/download" hrefLang="en" style={{ color: "var(--cyan)" }}>صفحة التحميل</Link>{" "}
                   بمثبِّت بنقرة واحدة لكل مستخدم. يفتح مساحة العمل في نافذة خاصة بلا
-                  واجهة متصفّح وبشريط عنوان يتبع سمة جهازك، ويحمّل <bdi dir="ltr" lang="en">pervagans.com</bdi> مباشرةً
+                  واجهة متصفّح وبشريط عنوان يتبع سمة جهازك، ويحمّل <bdi dir="ltr" lang="en">aiworkspace.com</bdi> مباشرةً
                   فيبقى محدَّثًا دائمًا دون خطوة تحديث قبل الاستخدام، ويحدّث نفسه
                   تلقائيًّا. حسابك ومحادثاتك هي نفسها في الويب وفي التطبيق.
                 </p>
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary><span>ما هي نماذج الذكاء الاصطناعي التي يمكنني استخدامها في <bdi dir="ltr" lang="en">Pervagans</bdi>؟</span></summary>
+              <summary><span>ما هي نماذج الذكاء الاصطناعي التي يمكنني استخدامها في <bdi dir="ltr" lang="en">Ai workspace</bdi>؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   يمكنك محادثة 10 نماذج نصّية رائدًا في مكان واحد: <bdi dir="ltr" lang="en">Claude Opus 5</bdi> و<bdi dir="ltr" lang="en">Claude Sonnet 5</bdi> من <bdi dir="ltr" lang="en">Anthropic</bdi>،
@@ -789,7 +789,7 @@ export default function ArabicProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary><span>هل استخدام <bdi dir="ltr" lang="en">Pervagans</bdi> مجاني؟</span></summary>
+              <summary><span>هل استخدام <bdi dir="ltr" lang="en">Ai workspace</bdi> مجاني؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   نعم. تتضمن الخطة المجانية 200 رصيد شهري وبدون بطاقة ائتمان، فتجرّب
@@ -825,7 +825,7 @@ export default function ArabicProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary><span>هل يدعم <bdi dir="ltr" lang="en">Pervagans</bdi> اللغة العربية؟</span></summary>
+              <summary><span>هل يدعم <bdi dir="ltr" lang="en">Ai workspace</bdi> اللغة العربية؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   نعم. الواجهة كلّها متاحة بالعربية والإنجليزية مع دعم كامل للكتابة
@@ -839,7 +839,7 @@ export default function ArabicProductPage() {
               <summary><span>هل بياناتي خاصة؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  يضع <bdi dir="ltr" lang="en">Pervagans</bdi> الخصوصية أولًا: بياناتك تبقى ملكك. تعيش الملفات
+                  يضع <bdi dir="ltr" lang="en">Ai workspace</bdi> الخصوصية أولًا: بياناتك تبقى ملكك. تعيش الملفات
                   والذاكرة داخل مشاريعك <bdi dir="ltr" lang="en">Projects</bdi> الخاصة، ورابط مشاركة الـ <bdi dir="ltr" lang="en">Artifact</bdi> لا
                   يوجد إلا إن أنشأته أنت وينتهي لحظة سحبك له، ويعيد البحث المعمّق
                   مصدرًا بعد كل ادّعاء لتتحقّق منه بنفسك.

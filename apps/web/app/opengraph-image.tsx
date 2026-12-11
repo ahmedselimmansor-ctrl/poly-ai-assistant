@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // dependency at build/request time.
 export const runtime = "edge";
 
-export const alt = "Pervagans: AI workspace in English and Arabic";
+export const alt = "Ai workspace: AI workspace in English and Arabic";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default function Image() {
             lineHeight: 1,
           }}
         >
-          Pervagans
+          Ai workspace
         </div>
         <div
           style={{

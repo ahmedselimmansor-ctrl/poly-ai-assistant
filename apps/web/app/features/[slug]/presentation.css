@@ -1540,7 +1540,7 @@ body.pst-presenting .main { overflow: hidden; }
    numeric counter and this element declares no logical box metrics of its own
    (it is a flex ITEM, so its direction cannot reorder the HUD around it). */
 .pst-present-num { color: rgba(255, 255, 255, 0.78); direction: ltr; }
-/* "Made with Pervagans" — subtle, opposite corner from the HUD (the viral badge).
+/* "Made with Ai workspace" — subtle, opposite corner from the HUD (the viral badge).
    Gets a lighter plate for the same reason: it vanished entirely on light papers.
    Deliberately stays low-contrast — it is branding, not a control. */
 .pst-present-badge {

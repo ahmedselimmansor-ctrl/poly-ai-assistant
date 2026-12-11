@@ -5,23 +5,23 @@ import { MktIcon } from "../mkt-icons";
 export const metadata: Metadata = {
   title: "Company Hub: Product, Pricing & Policies",
   description:
-    "Pervagans company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
+    "Ai workspace company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
   alternates: {
     canonical: "/company",
     languages: { ar: "/ar/company", en: "/company", "x-default": "/company" },
   },
   openGraph: {
-    title: "Company Hub: Product, Pricing & Policies · Pervagans",
+    title: "Company Hub: Product, Pricing & Policies · Ai workspace",
     description:
-      "Pervagans company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
-    url: "https://pervagans.com/company",
+      "Ai workspace company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
+    url: "https://aiworkspace.com/company",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Pervagans" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ai workspace" }],
   },
   twitter: {
-    title: "Company Hub: Product, Pricing & Policies · Pervagans",
+    title: "Company Hub: Product, Pricing & Policies · Ai workspace",
     description:
-      "Pervagans company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
+      "Ai workspace company hub: links to product, pricing, models, use cases, plus our privacy, terms and refund policies. Contact and social links included.",
   },
 };
 
@@ -31,8 +31,8 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "Company", item: "https://pervagans.com/company" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "Company", item: "https://aiworkspace.com/company" },
       ],
     },
   ],
@@ -54,9 +54,9 @@ export default function CompanyPage() {
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap">
           <span className="mkt-eyebrow">Company</span>
-          <h1 className="mkt-h1">Pervagans, the company behind your AI workspace</h1>
+          <h1 className="mkt-h1">Ai workspace, the company behind your AI workspace</h1>
           <p className="mkt-lede">
-            Pervagans builds an all-in-one AI workspace around four things: Presentation for
+            Ai workspace builds an all-in-one AI workspace around four things: Presentation for
             complete editable decks, Deep Research for structured reports that cite every claim,
             Projects that ground answers in your own files and memory, and Artifacts that render
             live and keep their version history. Thirteen leading text models and image generation
@@ -82,10 +82,10 @@ export default function CompanyPage() {
       <section className="mkt-section">
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-kicker">Explore Pervagans</span>
+            <span className="mkt-kicker">Explore Ai workspace</span>
             <h2 className="mkt-h2">Everything about the company, in one place</h2>
             <p className="mkt-sub">
-              Start with the product and pricing, learn why we built Pervagans, or see how people put
+              Start with the product and pricing, learn why we built Ai workspace, or see how people put
               it to work every day.
             </p>
           </div>
@@ -96,7 +96,7 @@ export default function CompanyPage() {
               <h3 className="mkt-h3">Product</h3>
               <p>
                 Presentation, Deep Research, Projects and Artifacts, plus 10 chat models and image
-                generation. Everything Pervagans can do.
+                generation. Everything Ai workspace can do.
               </p>
             </Link>
             <Link href="/deep-research" className="mkt-card" style={cardLink}>
@@ -119,7 +119,7 @@ export default function CompanyPage() {
               <span className="mkt-card-ic">{MktIcon.compass}</span>
               <h3 className="mkt-h3">About</h3>
               <p>
-                The story and convictions behind Pervagans, and why we built a privacy-first
+                The story and convictions behind Ai workspace, and why we built a privacy-first
                 workspace where the deck, the report and the grounded answer all finish in one
                 place, and your data stays yours.
               </p>
@@ -128,7 +128,7 @@ export default function CompanyPage() {
               <span className="mkt-card-ic">{MktIcon.target}</span>
               <h3 className="mkt-h3">Use cases</h3>
               <p>
-                How students, researchers, writers, analysts, founders and teams use Pervagans to
+                How students, researchers, writers, analysts, founders and teams use Ai workspace to
                 research, write, build and ship.
               </p>
             </Link>
@@ -136,7 +136,7 @@ export default function CompanyPage() {
               <span className="mkt-card-ic">{MktIcon.brain}</span>
               <h3 className="mkt-h3">Models</h3>
               <p>
-                Browse all 10 text models Pervagans supports, including Claude, GPT, Gemini, Qwen and Grok
+                Browse all 10 text models Ai workspace supports, including Claude, GPT, Gemini, Qwen and Grok
                , and find the right one for each task.
               </p>
             </Link>
@@ -149,7 +149,7 @@ export default function CompanyPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">Company facts</span>
-            <h2 className="mkt-h2">Pervagans at a glance</h2>
+            <h2 className="mkt-h2">Ai workspace at a glance</h2>
           </div>
 
           <dl className="mkt-facts company-facts" style={{ marginTop: 28 }}>
@@ -174,7 +174,7 @@ export default function CompanyPage() {
             <div>
               <dt>Support</dt>
               <dd>
-                <a href="mailto:support@pervagans.com">support@pervagans.com</a>
+                <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>
               </dd>
             </div>
           </dl>
@@ -218,7 +218,7 @@ export default function CompanyPage() {
             <p className="mkt-sub">
               Whether you want a partnership, press or product detail, we&rsquo;d love to hear from
               you. Reach the team any time at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a>, or create your
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>, or create your
               account and explore the workspace yourself on the Free plan.
             </p>
             <div className="mkt-cta-row">
@@ -230,16 +230,16 @@ export default function CompanyPage() {
               </Link>
             </div>
             <p className="mkt-trust" style={{ marginTop: 18 }}>
-              Follow Pervagans on{" "}
+              Follow Ai workspace on{" "}
               <a
-                href="https://www.linkedin.com/company/pervagans-ai"
+                href="https://www.linkedin.com/company/aiworkspace"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 LinkedIn
               </a>{" "}
               and{" "}
-              <a href="https://x.com/Pervagans_Ai" target="_blank" rel="noopener noreferrer">
+              <a href="https://x.com/aiworkspace" target="_blank" rel="noopener noreferrer">
                 X
               </a>
             </p>

@@ -1,13 +1,13 @@
 {
-  "name": "pervagans-desktop",
-  "productName": "Pervagans",
+  "name": "aiworkspace-desktop",
+  "productName": "Ai workspace",
   "version": "1.0.0",
-  "description": "Pervagans — AI workspace for Windows in English and Arabic, with full right-to-left support. A native desktop shell around pervagans.com.",
-  "author": "Pervagans <hello@pervagans.com>",
+  "description": "Ai workspace — AI workspace for Windows in English and Arabic, with full right-to-left support. A native desktop shell around aiworkspace.com.",
+  "author": "Ai workspace <hello@aiworkspace.com>",
   "license": "UNLICENSED",
   "private": true,
   "main": "main.js",
-  "homepage": "https://pervagans.com",
+  "homepage": "https://aiworkspace.com",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64",
@@ -22,12 +22,12 @@
     "electron-builder": "^26.15.3"
   },
   "build": {
-    "appId": "com.pervagans.desktop",
-    "productName": "Pervagans",
-    "copyright": "Copyright © 2026 Pervagans",
+    "appId": "com.aiworkspace.desktop",
+    "productName": "Ai workspace",
+    "copyright": "Copyright © 2026 Ai workspace",
     "asar": true,
     "publish": [
-      { "provider": "generic", "url": "https://pervagans.com/download/", "channel": "latest" }
+      { "provider": "generic", "url": "https://aiworkspace.com/download/", "channel": "latest" }
     ],
     "files": [
       "main.js",
@@ -48,10 +48,10 @@
         { "target": "nsis", "arch": ["x64"] }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "Pervagans-Setup-${version}.${ext}",
-      "publisherName": "Pervagans",
+      "artifactName": "Ai-Workspace-Setup-${version}.${ext}",
+      "publisherName": "Ai workspace",
       "azureSignOptions": {
-        "publisherName": "Pervagans",
+        "publisherName": "Ai workspace",
         "endpoint": "${env.AZURE_CODE_SIGNING_ENDPOINT}",
         "codeSigningAccountName": "${env.AZURE_CODE_SIGNING_ACCOUNT}",
         "certificateProfileName": "${env.AZURE_CODE_SIGNING_PROFILE}"
@@ -64,7 +64,7 @@
       "runAfterFinish": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Pervagans",
+      "shortcutName": "Ai workspace",
       "deleteAppDataOnUninstall": true,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",

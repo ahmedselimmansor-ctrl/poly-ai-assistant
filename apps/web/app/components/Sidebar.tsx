@@ -131,11 +131,11 @@ export function Sidebar({
       >
         {I.x}
       </button>
-      {/* Brand icon + "Pervagans" wordmark (links home) + the collapse toggle. */}
+      {/* Brand icon + "Ai workspace" wordmark (links home) + the collapse toggle. */}
       <div className="sb-head sb-head-railed">
-        <Link href="/" className="sb-brand-link" aria-label="Pervagans">
-          <img src="/pervagans-icon.png" alt="" aria-hidden="true" className="sb-brand-icon" />
-          <span className="sb-wordmark">Pervagans</span>
+        <Link href="/" className="sb-brand-link" aria-label="Ai workspace">
+          <img src="/aiworkspace-icon.png" alt="" aria-hidden="true" className="sb-brand-icon" />
+          <span className="sb-wordmark">Ai workspace</span>
         </Link>
         {/* The label has to FLIP with state — once the rail is collapsed this
             button expands, so a static "Collapse sidebar" name lies to screen
@@ -354,12 +354,12 @@ function HistorySection({ label, feature, onMobileClose }: { label: string; feat
   // choice survives reloads; shared key with the feature sub-sidebar's history.
   const [historyExpanded, setHistoryExpanded] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
-    return window.localStorage.getItem("pervagans:history-collapsed") !== "1";
+    return window.localStorage.getItem("aiworkspace:history-collapsed") !== "1";
   });
   function toggleHistory() {
     setHistoryExpanded((v) => {
       const next = !v;
-      try { window.localStorage.setItem("pervagans:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
+      try { window.localStorage.setItem("aiworkspace:history-collapsed", next ? "0" : "1"); } catch { /* ignore */ }
       return next;
     });
   }
@@ -382,13 +382,13 @@ function HistorySection({ label, feature, onMobileClose }: { label: string; feat
   // re-fired the GET /api/chats round-trip on EVERY in-app navigation even
   // though the sidebar persists across routes (rendered by AppShell) and the
   // list contents almost never differ. The list only actually changes on:
-  //   • create — surfaced immediately by the "pervagans:chat-created" window
+  //   • create — surfaced immediately by the "aiworkspace:chat-created" window
   //     event the streamer dispatches after stamping ?c=<id> via
   //     history.replaceState (no real navigation, so pathname wouldn't have
   //     caught it anyway);
   //   • delete / rename — already applied to `items` locally/optimistically.
   // So `pathname` only added redundant refetches with no data benefit; it's
-  // dropped from the deps. The "pervagans:chat-created" listener below keeps
+  // dropped from the deps. The "aiworkspace:chat-created" listener below keeps
   // just-created chats appearing instantly.
   useEffect(() => {
     if (!user) { setItems([]); return; }
@@ -411,12 +411,12 @@ function HistorySection({ label, feature, onMobileClose }: { label: string; feat
     refetch();
     const onChatCreated = () => refetch();
     if (typeof window !== "undefined") {
-      window.addEventListener("pervagans:chat-created", onChatCreated);
+      window.addEventListener("aiworkspace:chat-created", onChatCreated);
     }
     return () => {
       cancelled = true;
       if (typeof window !== "undefined") {
-        window.removeEventListener("pervagans:chat-created", onChatCreated);
+        window.removeEventListener("aiworkspace:chat-created", onChatCreated);
       }
     };
   }, [user, feature]);
@@ -795,9 +795,9 @@ export function AccountChip(props: {
   useEffect(() => { setMounted(true); }, []);
 
   // True once mounted client-side inside the desktop shell (preload sets
-  // window.pervagansDesktop). Gated on `mounted` so this can never mismatch
+  // window.aiworkspaceDesktop). Gated on `mounted` so this can never mismatch
   // between server and initial client render — both start `false`.
-  const isDesktopApp = mounted && typeof window !== "undefined" && !!(window as unknown as { pervagansDesktop?: unknown }).pervagansDesktop;
+  const isDesktopApp = mounted && typeof window !== "undefined" && !!(window as unknown as { aiworkspaceDesktop?: unknown }).aiworkspaceDesktop;
 
   // Anchor the popover directly to the chip (not to the sidebar rect).
   // The previous version measured the sidebar and added an offset; that broke
@@ -1139,7 +1139,7 @@ export function AccountChip(props: {
               isDesktopApp ? (
                 <a
                   key={item.href}
-                  href={`https://pervagans.com${item.href}`}
+                  href={`https://aiworkspace.com${item.href}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="tool-row"

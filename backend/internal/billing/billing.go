@@ -1,6 +1,6 @@
 // Package billing — per-user usage metering + per-plan monthly credit caps.
 //
-// Why: Pervagans is a WRAPPER — it pays upstream model providers (Anthropic /
+// Why: Ai workspace is a WRAPPER — it pays upstream model providers (Anthropic /
 // OpenAI / DashScope) per token. Without a ceiling, a single logged-in user
 // running unbounded agent runs / image generations / deep-research drains real
 // money. Each plan (free/go/plus/pro/max) gets a monthly credit allowance; the
@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pervagans/backend/internal/auth"
-	"github.com/pervagans/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
 	"github.com/go-chi/chi/v5"
 )
 

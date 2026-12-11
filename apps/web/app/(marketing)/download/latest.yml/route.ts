@@ -5,8 +5,8 @@ import { DESKTOP_FEED_PATH } from "../../../lib/desktop";
 // the /api/backend proxy).
 //
 // electron-updater's generic provider is configured with publish url
-// https://pervagans.com/download/, so on every update check it fetches
-// https://pervagans.com/download/latest.yml. Nothing served that path before,
+// https://aiworkspace.com/download/, so on every update check it fetches
+// https://aiworkspace.com/download/latest.yml. Nothing served that path before,
 // so background auto-update 404'd forever; this route wires it to the backend
 // feed (which streams electron-builder's generated latest.yml out of the
 // private installer bucket).
@@ -14,7 +14,7 @@ import { DESKTOP_FEED_PATH } from "../../../lib/desktop";
 // As in download/windows/route.ts we emit a RELATIVE Location and build the
 // Response by hand: inside the pod req.url is the internal origin, so an
 // absolute redirect would leak that unreachable address. A relative Location is
-// resolved by the client against the public URL (https://pervagans.com/download/
+// resolved by the client against the public URL (https://aiworkspace.com/download/
 // latest.yml) → …/api/backend/api/desktop/latest.yml. no-store so a fresh
 // release's feed is never served stale.
 export const dynamic = "force-dynamic";

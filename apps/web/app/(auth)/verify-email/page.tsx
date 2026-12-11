@@ -80,7 +80,7 @@ function VerifyInner() {
           <>
             <h1>{ar ? "تم تأكيد البريد الإلكتروني" : "Email verified"}</h1>
             <p className="lead">{ar ? "تم تأكيد عنوان بريدك الإلكتروني الآن." : "Your email address is now confirmed."}</p>
-            <p className="auth-foot"><Link href="/">{ar ? "المتابعة إلى Pervagans" : "Continue to Pervagans"}</Link></p>
+            <p className="auth-foot"><Link href="/">{ar ? "المتابعة إلى Ai workspace" : "Continue to Ai workspace"}</Link></p>
           </>
         )}
         {state === "err" && (

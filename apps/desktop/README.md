@@ -1,7 +1,7 @@
-# Pervagans Desktop (Windows)
+# Ai workspace Desktop (Windows)
 
 A thin, hardened [Electron](https://www.electronjs.org/) shell around
-**https://pervagans.com**. It is *not* a fork of the web app — it loads the live
+**https://aiworkspace.com**. It is *not* a fork of the web app — it loads the live
 site, so every product change ships to desktop the moment it deploys. This
 package only owns the native window, session, and OS integration.
 
@@ -14,33 +14,33 @@ Cloud Build. It has its own `node_modules` and `package-lock.json`.
 ```bash
 cd apps/desktop
 npm install
-npm start          # launches the app against https://pervagans.com
+npm start          # launches the app against https://aiworkspace.com
 ```
 
 ## Build the installer
 
 ```bash
-npm run dist       # → dist/Pervagans-Setup-<version>.exe  (NSIS, x64)
+npm run dist       # → dist/Ai-Workspace-Setup-<version>.exe  (NSIS, x64)
 npm run dist:dir   # unpacked build (no installer) for quick inspection
 ```
 
-The `.exe` is uploaded to a **private** GCS bucket (`pervagans-desktop` — the
+The `.exe` is uploaded to a **private** GCS bucket (`aiworkspace-desktop` — the
 org enforces Domain Restricted Sharing, so a public bucket isn't possible) and
 streamed to visitors by the backend (`backend/internal/desktop/desktop.go`,
 keyless Workload-Identity ADC, same pattern as generated media) behind the
-brand-domain redirect `https://pervagans.com/download/windows` →
+brand-domain redirect `https://aiworkspace.com/download/windows` →
 `/api/backend/api/desktop/windows`. `apps/web/app/lib/desktop.ts` is the
 source of truth for the advertised version, download URL, and update feed.
 
 ## Design notes
 
-- **One persistent session** (`persist:pervagans`) shared by the main window and
+- **One persistent session** (`persist:aiworkspace`) shared by the main window and
   any OAuth/checkout child window, so the login cookie survives restarts and
   `Set-Cookie` always lands in the app — never the system browser. Auth/checkout
   popups explicitly clear `preload` (Electron inherits it from the opener
   otherwise) so the bridge never runs on a third-party origin.
 - **User-Agent**: default Chrome UA with the `Electron` token stripped (Google
-  blocks `disallowed_useragent` otherwise) and ` PervagansDesktop/<v>` appended
+  blocks `disallowed_useragent` otherwise) and ` AiWorkspaceDesktop/<v>` appended
   so the server can detect the app.
 - **Navigation is locked** to our host + the OAuth/checkout providers via
   URL-parsed host checks (never `startsWith`, exact match for Google/GitHub,
@@ -82,9 +82,9 @@ source of truth for the advertised version, download URL, and update feed.
   `before-input-event` since removing the menu also removes its shortcuts;
   DevTools opens bottom-docked (not the default right) so its own controls
   never land under the native overlay buttons.
-- **Window title**: the taskbar/Alt-Tab label is force-pinned to "Pervagans" —
+- **Window title**: the taskbar/Alt-Tab label is force-pinned to "Ai workspace" —
   `page-title-updated` calls both `e.preventDefault()` and
-  `win.setTitle("Pervagans")`, because `preventDefault()` alone was verified
+  `win.setTitle("Ai workspace")`, because `preventDefault()` alone was verified
   insufficient (the OS-level title still tracked the page's long `<title>`).
   Exempted for local `file://` documents (the offline/crash screen keeps its
   own descriptive title).
@@ -96,10 +96,10 @@ source of truth for the advertised version, download URL, and update feed.
   light-themed page, or vice versa.
 - **Hardened `webPreferences`**: `contextIsolation`, `sandbox`,
   `nodeIntegration: false`, no `webview`. The preload exposes only a boolean
-  marker (`window.pervagansDesktop`) to the page — no Node or IPC surface is
+  marker (`window.aiworkspaceDesktop`) to the page — no Node or IPC surface is
   bridged to web content (the `ipcRenderer` listeners/sends live only in the
   isolated preload context).
-- **Same-origin popups** (target=`_blank`/`window.open` to a pervagans.com
+- **Same-origin popups** (target=`_blank`/`window.open` to a aiworkspace.com
   URL) get the exact same chrome as the main window — title pin, theme sync,
   fullscreen sync, and offline-screen recovery on a failed load or renderer
   crash — via shared `wireTitleReassert`/`wireFullscreenSync`/
@@ -108,8 +108,8 @@ source of truth for the advertised version, download URL, and update feed.
   window (940×640) specifically so it can never cross the web app's own
   ~880–920px mobile/off-canvas breakpoints, which the drag strip's
   sidebar-width assumption isn't validated against.
-- **Deep links**: registered as the `pervagans://` protocol handler. A link is
-  mapped to the equivalent `https://pervagans.com/<path>` and opened in the
+- **Deep links**: registered as the `aiworkspace://` protocol handler. A link is
+  mapped to the equivalent `https://aiworkspace.com/<path>` and opened in the
   main window, on cold start (`process.argv`) and warm start
   (`second-instance` commandLine) alike.
 - **Reliability**: a reveal watchdog closes the splash and shows the offline
@@ -117,7 +117,7 @@ source of truth for the advertised version, download URL, and update feed.
   `unresponsive` / `child-process-gone` all have explicit recovery paths
   instead of leaving a dead or frozen window.
 - **Auto-update**: packaged builds use **electron-updater** against the
-  electron-builder `generic` feed (`publish` config → `https://pervagans.com/
+  electron-builder `generic` feed (`publish` config → `https://aiworkspace.com/
   download/latest.yml`). ~6s after launch, and every 4h, it checks for a newer
   release, downloads the installer in the background, and installs it on the
   next quit — with a click-to-restart-now notification when the download
@@ -130,17 +130,17 @@ source of truth for the advertised version, download URL, and update feed.
 ## Assets
 
 - `build/icon.ico` — multi-size Windows icon (16/32/48/64/128/256), generated
-  from `apps/web/public/pervagans-icon.png`.
+  from `apps/web/public/aiworkspace-icon.png`.
 - `renderer/splash.html` — frameless launch splash (shown until the site
   loads); copy in English or Arabic (RTL) based on the OS locale.
 - `renderer/offline.html` — shown if the site can't be reached; auto-retries
-  on the `online` event AND polls pervagans.com directly (covers
+  on the `online` event AND polls aiworkspace.com directly (covers
   connected-but-no-internet networks); copy in English or Arabic (RTL);
   returns to the page the user actually had open, not always the bare root.
 
 ## Versioning
 
-`appId` is `com.pervagans.desktop` and is **immutable** across releases (Windows
+`appId` is `com.aiworkspace.desktop` and is **immutable** across releases (Windows
 uses it for install identity).
 
 The release version has **three** sources of truth that must move together —
@@ -151,7 +151,7 @@ update:
 2. `DESKTOP_VERSION` in `apps/web/app/lib/desktop.ts` (what `/api/desktop/latest.json` advertises).
 3. The installer object name in `backend/internal/desktop/desktop.go`
    (`defaultObject` / `DESKTOP_WINDOWS_OBJECT`) and the actual uploaded object
-   in the `pervagans-desktop` GCS bucket.
+   in the `aiworkspace-desktop` GCS bucket.
 
 ## Releasing & signing
 
@@ -175,9 +175,9 @@ users see a SmartScreen warning and background auto-update cannot verify the
 downloaded package's publisher.
 
 **Publishing the auto-update feed.** `npm run dist` (electron-builder) emits, in
-`dist/`: `Pervagans-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
+`dist/`: `Ai-Workspace-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
 For background auto-update to work, upload **all three** to the `publish` URL
-`https://pervagans.com/download/` (kept in sync with the GCS object in the
+`https://aiworkspace.com/download/` (kept in sync with the GCS object in the
 Versioning section). electron-updater fetches `latest.yml` there, compares
 versions, and pulls the `.exe` via the `.blockmap` (delta download). Miss any
 of the three and the app silently falls back to the notify-and-link path.

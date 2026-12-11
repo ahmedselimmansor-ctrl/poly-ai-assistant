@@ -15,24 +15,24 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "حذف حسابك وبياناتك",
   description:
-    "كيفية حذف حسابك على Pervagans وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
+    "كيفية حذف حسابك على Ai workspace وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
   alternates: {
     canonical: "/ar/account-deletion",
     languages: { ar: "/ar/account-deletion", en: "/account-deletion", "x-default": "/account-deletion" },
   },
   openGraph: {
-    title: "حذف حسابك وبياناتك · Pervagans",
+    title: "حذف حسابك وبياناتك · Ai workspace",
     description:
-      "كيفية حذف حسابك على Pervagans وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
-    url: "https://pervagans.com/ar/account-deletion",
+      "كيفية حذف حسابك على Ai workspace وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
+    url: "https://aiworkspace.com/ar/account-deletion",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
-    title: "حذف حسابك وبياناتك · Pervagans",
+    title: "حذف حسابك وبياناتك · Ai workspace",
     description:
-      "كيفية حذف حسابك على Pervagans وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
+      "كيفية حذف حسابك على Ai workspace وبياناتك: ما الذي يُتلفه الحذف، وأنه لا يمكن التراجع عنه، وكيف تطلبه من التطبيق أو بدونه، وما الذي نحتفظ به لأسباب قانونية ومحاسبية.",
   },
 };
 
@@ -42,19 +42,19 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "حذف الحساب", item: "https://pervagans.com/ar/account-deletion" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "حذف الحساب", item: "https://aiworkspace.com/ar/account-deletion" },
       ],
     },
     {
       "@type": "WebPage",
       name: "حذف الحساب",
-      url: "https://pervagans.com/ar/account-deletion",
+      url: "https://aiworkspace.com/ar/account-deletion",
       inLanguage: "ar",
       description:
-        "كيفية حذف حسابك على Pervagans (الويب وتطبيق أندرويد com.pervagans.app)، وما الذي يُحذف، وما الذي يُحتفظ به لأسباب قانونية ومحاسبية.",
-      isPartOf: { "@type": "WebSite", name: "Pervagans", url: "https://pervagans.com/" },
-      publisher: { "@type": "Organization", name: "Pervagans", url: "https://pervagans.com/" },
+        "كيفية حذف حسابك على Ai workspace (الويب وتطبيق أندرويد com.aiworkspace.app)، وما الذي يُحذف، وما الذي يُحتفظ به لأسباب قانونية ومحاسبية.",
+      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
+      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
       dateModified: "2026-08-05",
     },
   ],
@@ -102,16 +102,16 @@ export default function ArabicAccountDeletionPage() {
             <div className="mkt-doc-card mkt-legal">
             <h2 className="mkt-h2" id="summary">الخلاصة</h2>
             <p>
-              توضّح هذه الصفحة كيفية حذف حسابك على <bdi dir="ltr" lang="en">Pervagans</bdi> والبيانات المرتبطة به. وهي
+              توضّح هذه الصفحة كيفية حذف حسابك على <bdi dir="ltr" lang="en">Ai workspace</bdi> والبيانات المرتبطة به. وهي
               تنطبق على الموقع{" "}
-              <Link href="/"><bdi dir="ltr" lang="en">pervagans.com</bdi></Link> وعلى تطبيق أندرويد
-              (الحزمة <bdi dir="ltr" lang="en">com.pervagans.app</bdi>). وكلاهما يستخدم الحساب نفسه، لذا فإنّ حذف
+              <Link href="/"><bdi dir="ltr" lang="en">aiworkspace.com</bdi></Link> وعلى تطبيق أندرويد
+              (الحزمة <bdi dir="ltr" lang="en">com.aiworkspace.app</bdi>). وكلاهما يستخدم الحساب نفسه، لذا فإنّ حذف
               الحساب يحذفه في كلّ مكان.
             </p>
             <div className="mkt-legal-callout">
               <p>
                 لحذف حسابك، أرسل بريدًا إلكترونيًا إلى{" "}
-                <a href="mailto:support@pervagans.com?subject=Delete%20my%20account"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>{" "}
+                <a href="mailto:support@aiworkspace.com?subject=Delete%20my%20account"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>{" "}
                 من العنوان الذي سجّلت به، وبموضوع{" "}
                 <strong>&laquo;<bdi dir="ltr" lang="en">Delete my account</bdi>&raquo;</strong>. لست بحاجة إلى التطبيق،
                 ولا إلى تسجيل الدخول، لإرسال هذا الطلب.
@@ -175,7 +175,7 @@ export default function ArabicAccountDeletionPage() {
             </p>
             <p>
               <strong>من دون التطبيق.</strong> أرسل بريدًا إلكترونيًا إلى{" "}
-              <a href="mailto:support@pervagans.com?subject=Delete%20my%20account"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>{" "}
+              <a href="mailto:support@aiworkspace.com?subject=Delete%20my%20account"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>{" "}
               من عنوان البريد المسجَّل على الحساب، تطلب فيه حذفه. ويعمل هذا الطريق من أي متصفّح
               أو تطبيق بريد؛ فلست بحاجة إلى تثبيت التطبيق، ولا إلى تسجيل الدخول. ويرجى تضمين:
             </p>
@@ -195,7 +195,7 @@ export default function ArabicAccountDeletionPage() {
             <h2 className="mkt-h2" id="shared-links">الروابط التي جعلتها عامة</h2>
             <p>
               إذا استخدمت ميزة المشاركة لنشر إجابة على رابط{" "}
-              <bdi dir="ltr" lang="en">pervagans.com/s/…</bdi> فإنّ تلك النسخة تُخزَّن بمعزل عن حسابك كي يظلّ
+              <bdi dir="ltr" lang="en">aiworkspace.com/s/…</bdi> فإنّ تلك النسخة تُخزَّن بمعزل عن حسابك كي يظلّ
               الرابط يعمل لمن أرسلته إليهم. وهي <strong>لا</strong> تُزال تلقائيًا عند حذف
               حسابك؛ إذ تُقطع صلتها بك، لكن الصفحة تبقى منشورة. اذكر ذلك في طلب الحذف وسنحذف تلك
               النسخ أيضًا.
@@ -230,7 +230,7 @@ export default function ArabicAccountDeletionPage() {
             </p>
             <p>
               أمّا الصور التي حفظتها من التطبيق في معرض جهازك (ضمن{" "}
-              <bdi dir="ltr" lang="en">Pictures/Pervagans</bdi>) فهي ملفاتك على جهازك أنت. وتبقى هناك بعد الحذف،
+              <bdi dir="ltr" lang="en">Pictures/Ai workspace</bdi>) فهي ملفاتك على جهازك أنت. وتبقى هناك بعد الحذف،
               ولا يمكن إزالتها إلّا بواسطتك.
             </p>
 
@@ -238,7 +238,7 @@ export default function ArabicAccountDeletionPage() {
             <p>
               للأسئلة حول الحذف، أو حول ما نحتفظ به، أو حول ممارسة أي حقّ آخر من حقوق الخصوصية
               (الوصول والتصحيح وقابلية النقل)، تواصل معنا على{" "}
-              <a href="mailto:support@pervagans.com"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>. وحقوقك
+              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>. وحقوقك
               وكيفية تعاملنا مع بياناتك موضّحة بالكامل في{" "}
               <Link href="/ar/privacy">سياسة الخصوصية</Link>.
             </p>

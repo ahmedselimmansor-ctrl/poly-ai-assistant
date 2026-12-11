@@ -1,9 +1,9 @@
-# Default values for the Pervagans AI Helm chart.
+# Default values for the Ai workspace Helm chart.
 # Override with --values myvalues.yaml or --set key=value.
 #
 # Quick start (any of GKE / AKS / EKS):
-#   helm install pervagans ./infra/helm/pervagans \
-#     --namespace pervagans --create-namespace \
+#   helm install aiworkspace ./infra/helm/aiworkspace \
+#     --namespace aiworkspace --create-namespace \
 #     --set image.registry=ghcr.io/your-org \
 #     --set ingress.host=app.yourdomain.com \
 #     --set secrets.anthropicApiKey=sk-ant-...
@@ -114,7 +114,7 @@ postgres:
     requests: { cpu: 500m, memory: 1Gi }
     limits:   { cpu: 2000m, memory: 4Gi }
   # When internal=false, set externalUrl to the full DSN.
-  externalUrl: ""   # e.g. postgres://user:pass@10.0.0.5:5432/pervagans?sslmode=require
+  externalUrl: ""   # e.g. postgres://user:pass@10.0.0.5:5432/aiworkspace?sslmode=require
   # sslmode used when internal=true. Default "disable" because the
   # bundled StatefulSet doesn't ship a server certificate AND the
   # NetworkPolicy (templates/networkpolicy.yaml) isolates backend↔
@@ -128,7 +128,7 @@ postgres:
 # Secret that backend / postgres / redis read their env from (kept under the
 # legacy `mcps` key so the existing template references stay valid).
 mcps:
-  envFromSecret: pervagans-env
+  envFromSecret: aiworkspace-env
 
 # ─── Tracing (OpenTelemetry) ──────────────────────────────────────────────
 # When enabled, every backend + MCP container gets OTEL_* env vars pointing
@@ -169,7 +169,7 @@ logging:
     enabled: false
     # ConfigMap name + key the snippet lands in. Mount it into your
     # Promtail/Alloy deployment as needed.
-    configMap: pervagans-promtail-snippet
+    configMap: aiworkspace-promtail-snippet
 
 # ─── Monitoring (Prometheus + Grafana) ────────────────────────────────────
 # Requires the prometheus-operator (kube-prometheus-stack) CRDs to be
@@ -191,7 +191,7 @@ monitoring:
   grafanaDashboard:
     enabled: false
     # kube-prometheus-stack expects { grafana_dashboard: "1" }; bitnami expects
-    # { grafana_dashboard: pervagans-overview }. Defaults to the former.
+    # { grafana_dashboard: aiworkspace-overview }. Defaults to the former.
     label: grafana_dashboard
     labelValue: "1"
 
@@ -245,7 +245,7 @@ networkPolicy:
 #   generic  → "nginx" (assumes ingress-nginx is installed)
 ingress:
   enabled: true
-  host: app.pervagans.local
+  host: app.aiworkspace.local
   className: ""                # filled in from cloud target if empty
   annotations: {}              # filled in from cloud target if empty
   tls:
@@ -263,10 +263,10 @@ redis:
   maxmemory: "128mb"
 
 # ─── GCP / Vertex AI (Workload Identity Federation) ──────────────────────
-# Opt-in. When enabled, the backend pod is bound to pervagans-backend-sa,
+# Opt-in. When enabled, the backend pod is bound to aiworkspace-backend-sa,
 # mounts an OIDC-signed projected token, and exchanges it for an impersonated
 # bearer on vertexServiceAccount — no static SA JSON key in the cluster.
-# See infra/helm/pervagans/templates/gcp-wif.yaml for the external_account
+# See infra/helm/aiworkspace/templates/gcp-wif.yaml for the external_account
 # config that the Go google.FindDefaultCredentials picks up.
 #
 # Set up on GCP side (one-time):
@@ -275,10 +275,10 @@ redis:
 #      --workload-identity-pool=<wifPool>
 #      --issuer-uri=<AKS oidc issuer>
 #      --attribute-mapping="google.subject=assertion.sub,..."
-#      --attribute-condition="namespace == 'pervagans' && sa == 'pervagans-backend-sa'"
+#      --attribute-condition="namespace == 'aiworkspace' && sa == 'aiworkspace-backend-sa'"
 #   3. gcloud iam service-accounts add-iam-policy-binding <vertexServiceAccount>
 #      --role=roles/iam.workloadIdentityUser
-#      --member="principal://iam.googleapis.com/projects/<num>/locations/global/workloadIdentityPools/<wifPool>/subject/system:serviceaccount:pervagans:pervagans-backend-sa"
+#      --member="principal://iam.googleapis.com/projects/<num>/locations/global/workloadIdentityPools/<wifPool>/subject/system:serviceaccount:aiworkspace:aiworkspace-backend-sa"
 gcp:
   enabled: false
   project: ""
@@ -324,8 +324,8 @@ secrets:
   dashscopeBaseUrl: ""
   # Postgres password (only used when postgres.internal=true)
   postgresPassword: "change-me-in-prod"
-  postgresUser: "pervagans"
-  postgresDb: "pervagans"
+  postgresUser: "aiworkspace"
+  postgresDb: "aiworkspace"
   # Optional MCP API keys
   ncbiApiKey: ""
   ncbiEmail: "ceo@babagemed.com"

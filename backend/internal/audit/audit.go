@@ -14,7 +14,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/pervagans/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
 )
 
 type Service struct {

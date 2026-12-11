@@ -10,7 +10,7 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: {{ .Release.Name }}-backend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
 spec:
   scaleTargetRef:
@@ -62,7 +62,7 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: {{ .Release.Name }}-frontend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: frontend
 spec:
   scaleTargetRef:

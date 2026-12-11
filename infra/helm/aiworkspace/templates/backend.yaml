@@ -9,7 +9,7 @@ kind: BackendConfig
 metadata:
   name: {{ .Release.Name }}-backend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
 spec:
   # The live-voice WS bridge is a long-lived connection; the default 30s GCE
@@ -34,12 +34,12 @@ metadata:
     cloud.google.com/backend-config: '{"default":"{{ .Release.Name }}-backend"}'
   {{- end }}
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
 spec:
   type: {{ .Values.backend.service.type }}
   selector:
-    app.kubernetes.io/name: pervagans
+    app.kubernetes.io/name: aiworkspace
     app.kubernetes.io/component: backend
   ports:
     - name: http
@@ -51,13 +51,13 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}-backend
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     app.kubernetes.io/component: backend
 spec:
   replicas: {{ .Values.backend.replicas }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: pervagans
+      app.kubernetes.io/name: aiworkspace
       app.kubernetes.io/component: backend
   template:
     metadata:
@@ -67,14 +67,14 @@ spec:
         # only mutates the Secret leaves the running pods on the old values.
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
-        app.kubernetes.io/name: pervagans
+        app.kubernetes.io/name: aiworkspace
         app.kubernetes.io/component: backend
     spec:
-      # When gcp.enabled, the pod runs as pervagans-backend-sa so the WIF
-      # provider's attribute-condition matches (namespace=pervagans,
-      # sa=pervagans-backend-sa) and the projected token can be exchanged for
+      # When gcp.enabled, the pod runs as aiworkspace-backend-sa so the WIF
+      # provider's attribute-condition matches (namespace=aiworkspace,
+      # sa=aiworkspace-backend-sa) and the projected token can be exchanged for
       # an impersonated bearer on the Vertex SA.
-      serviceAccountName: {{ if .Values.gcp.enabled }}pervagans-backend-sa{{ else }}{{ include "pervagans.serviceAccountName" . }}{{ end }}
+      serviceAccountName: {{ if .Values.gcp.enabled }}aiworkspace-backend-sa{{ else }}{{ include "aiworkspace.serviceAccountName" . }}{{ end }}
       # Graceful drain window. main.go's srv.Shutdown gets 25s, so we
       # give the pod 35s before SIGKILL: 10s slack accommodates the
       # CNI / service-mesh / kube-proxy time to deregister the pod from
@@ -95,7 +95,7 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: pervagans
+              app.kubernetes.io/name: aiworkspace
               app.kubernetes.io/component: backend
       # Backend is distroless/static → USER nonroot = uid 65532, so it needs
       # a numeric runAsUser of 65532 (the global default is 1000, matching the
@@ -122,7 +122,7 @@ spec:
         # bearer that impersonates the Vertex SA.
         - name: gcp-wif-config
           configMap:
-            name: pervagans-gcp-wif
+            name: aiworkspace-gcp-wif
             items:
               - key: external-account.json
                 path: external-account.json
@@ -130,7 +130,7 @@ spec:
       {{- end }}
       containers:
         - name: backend
-          image: {{ include "pervagans.image" (dict "registry" .Values.image.registry "name" "backend" "tag" .Values.image.tag) }}
+          image: {{ include "aiworkspace.image" (dict "registry" .Values.image.registry "name" "backend" "tag" .Values.image.tag) }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
@@ -173,7 +173,7 @@ spec:
             - name: MCP_HOST_OVERRIDE
               value: {{ .Values.backend.mcpHostOverride | quote }}
             - name: OTEL_SERVICE_NAME
-              value: "pervagans-backend"
+              value: "aiworkspace-backend"
             {{- if .Values.storage.bucket }}
             # Google Cloud Storage bucket for generated media blobs (images /
             # video / audio). Auth = GKE Workload Identity on the pod's KSA;
@@ -204,14 +204,14 @@ spec:
             - name: REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.mcps.envFromSecret | default "pervagans-env" }}
+                  name: {{ .Values.mcps.envFromSecret | default "aiworkspace-env" }}
                   key: REDIS_PASSWORD
             - name: REDIS_URL
               value: "redis://:$(REDIS_PASSWORD)@{{ .Release.Name }}-redis:6379/0"
             {{- end }}
           envFrom:
             - secretRef:
-                name: {{ .Values.mcps.envFromSecret | default "pervagans-env" }}
+                name: {{ .Values.mcps.envFromSecret | default "aiworkspace-env" }}
           # Probes target the cheap /livez (process-only) + /readyz (lightweight
           # readiness) endpoints, not /health — /health fans out to every MCP and
           # one slow upstream would flap the liveness probe and SIGKILL the pod.

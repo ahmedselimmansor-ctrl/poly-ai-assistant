@@ -1,6 +1,6 @@
 // Catalog for the per-use-case landing pages (/use-cases/[slug] + AR).
 //
-// Each entry is an audience/vertical Pervagans serves. Drives a templated,
+// Each entry is an audience/vertical Ai workspace serves. Drives a templated,
 // crawlable landing page that targets "AI for <use case>" searches and funnels
 // into the product. Copy is carried in English and Arabic so it powers the /ar
 // variant too.
@@ -10,16 +10,16 @@ export type UseCaseEntry = {
   nameEn: string;
   nameAr: string;
   // Fused dative form ("لـ" + noun joined, e.g. "لفرق التسويق") for headlines
-  // like "Pervagans لفرق التسويق". A detached "لـ" before an Arabic noun is
+  // like "Ai workspace لفرق التسويق". A detached "لـ" before an Arabic noun is
   // orthographically wrong, so pages must use this instead of `لـ ${nameAr}`.
   nameArFor: string;
   taglineEn: string;
   taglineAr: string;
   introEn: string;
   introAr: string;
-  jobsEn: string[];   // concrete things this audience does in Pervagans
+  jobsEn: string[];   // concrete things this audience does in Ai workspace
   jobsAr: string[];
-  featuresEn: string[]; // Pervagans capabilities that matter most here
+  featuresEn: string[]; // Ai workspace capabilities that matter most here
   featuresAr: string[];
 };
 
@@ -29,8 +29,8 @@ export const USE_CASES: UseCaseEntry[] = [
     nameEn: "Marketing teams", nameAr: "فرق التسويق", nameArFor: "لفرق التسويق",
     taglineEn: "Campaigns, copy and creative in one workspace.",
     taglineAr: "حملات ونصوص وتصاميم في مساحة عمل واحدة.",
-    introEn: "Plan campaigns, write copy and generate on-brand visuals without juggling five tools. Pervagans puts 10 leading text models, image generation, and presentations in one workspace, in English and Arabic, so marketing work moves from idea to asset in one place.",
-    introAr: "خطّط الحملات واكتب النصوص وولّد تصاميم متوافقة مع هويتك دون أن تتنقّل بين خمس أدوات. يضع Pervagans 10 نماذج نصيًا رائدًا وتوليد الصور والعروض التقديمية في مساحة عمل واحدة بالعربية والإنجليزية، فينتقل عمل التسويق من الفكرة إلى الأصل في مكان واحد.",
+    introEn: "Plan campaigns, write copy and generate on-brand visuals without juggling five tools. Ai workspace puts 10 leading text models, image generation, and presentations in one workspace, in English and Arabic, so marketing work moves from idea to asset in one place.",
+    introAr: "خطّط الحملات واكتب النصوص وولّد تصاميم متوافقة مع هويتك دون أن تتنقّل بين خمس أدوات. يضع Ai workspace 10 نماذج نصيًا رائدًا وتوليد الصور والعروض التقديمية في مساحة عمل واحدة بالعربية والإنجليزية، فينتقل عمل التسويق من الفكرة إلى الأصل في مكان واحد.",
     jobsEn: ["Write ad copy, emails and landing pages", "Generate on-brand images for every campaign", "Brainstorm campaign angles with multiple models", "Repurpose one piece into many channels"],
     jobsAr: ["كتابة نصوص الإعلانات والإيميلات وصفحات الهبوط", "توليد صور إعلانية متوافقة مع الهوية", "العصف الذهني لزوايا الحملات بأكثر من نموذج", "إعادة استخدام محتوى واحد في قنوات كثيرة"],
     featuresEn: ["Multi-model chat", "Image generation", "Projects for each campaign", "Slides & presentations"],

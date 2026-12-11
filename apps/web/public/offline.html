@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>Pervagans offline</title>
-  <link rel="icon" href="/pervagans-icon.png" />
+  <title>Ai workspace offline</title>
+  <link rel="icon" href="/aiworkspace-icon.png" />
   <!-- Match the app's saved language + theme BEFORE first paint (no flash).
-       Keys mirror ui-context.tsx: "pervagans:locale" / "pervagans:theme". A
+       Keys mirror ui-context.tsx: "aiworkspace:locale" / "aiworkspace:theme". A
        static offline page can't reach React state, so read them directly. -->
   <script>
     (function () {
       try {
         var de = document.documentElement;
-        var loc = localStorage.getItem("pervagans:locale");
+        var loc = localStorage.getItem("aiworkspace:locale");
         var ar = loc === "ar";
         de.lang = ar ? "ar" : "en";
         de.dir = ar ? "rtl" : "ltr";
         de.setAttribute("data-lang", ar ? "ar" : "en");
-        var th = localStorage.getItem("pervagans:theme");
+        var th = localStorage.getItem("aiworkspace:theme");
         var dark = th === "dark" ? true
           : th === "light" ? false
           : !matchMedia("(prefers-color-scheme: light)").matches; // system/unset → follow OS, default dark
@@ -140,8 +140,8 @@
       <span data-ar>لا يوجد اتصال بالإنترنت</span>
     </h1>
     <p>
-      <span data-en>It looks like your connection dropped. Pervagans will reconnect automatically the moment you're back online.</span>
-      <span data-ar>يبدو أن اتصالك بالإنترنت قد انقطع. سيعيد Pervagans الاتصال تلقائيًا بمجرد عودتك إلى الإنترنت.</span>
+      <span data-en>It looks like your connection dropped. Ai workspace will reconnect automatically the moment you're back online.</span>
+      <span data-ar>يبدو أن اتصالك بالإنترنت قد انقطع. سيعيد Ai workspace الاتصال تلقائيًا بمجرد عودتك إلى الإنترنت.</span>
     </p>
 
     <button class="btn" type="button" onclick="location.reload()">

@@ -543,7 +543,7 @@ export function FeatureChat({
             // Same custom event as the home page so the sub-sidebar
             // history list surfaces the new chat without waiting for
             // the next route push.
-            window.dispatchEvent(new CustomEvent("pervagans:chat-created", { detail: { id: created.id } }));
+            window.dispatchEvent(new CustomEvent("aiworkspace:chat-created", { detail: { id: created.id } }));
           }
         } catch {
           // Persistence is best-effort, but a failed create means the whole
@@ -769,7 +769,7 @@ export function FeatureChat({
         chatsApi.append(activeChatId, { role: "assistant", content: finalContent, citations: cites ?? [] }).catch(() => {});
       }
       // Sub-sidebar history refresh is now driven by the
-      // `pervagans:chat-created` window event the create branch above
+      // `aiworkspace:chat-created` window event the create branch above
       // dispatches (round 27) — pathname doesn't change on
       // replaceState so the previous pathname-keyed effect couldn't
       // see the new chat until the next real route push.
@@ -1485,7 +1485,7 @@ function Transcript({ messages, endRef, sending = false, onRegenerate, onRetry, 
           }
           return (
             <div key={m.id} className="msg msg-assistant msg-loading">
-              <img src="/pervagans-icon.png" alt="" className="msg-loading-mark" width={40} height={40} aria-hidden="true" />
+              <img src="/aiworkspace-icon.png" alt="" className="msg-loading-mark" width={40} height={40} aria-hidden="true" />
               <span className="msg-loading-dots" aria-label={s.generating}><span /><span /><span /></span>
               {m.hint ? <span className="msg-loading-hint">{m.hint}</span> : null}
             </div>

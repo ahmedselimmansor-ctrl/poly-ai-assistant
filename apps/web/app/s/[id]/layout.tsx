@@ -21,7 +21,7 @@ export async function generateMetadata(
   const path = `/s/${id}`;
   const title = "Shared answer";
   const description =
-    "A shared, read-only Pervagans answer. Remix the question in Pervagans or create a free account on an AI workspace in English and Arabic.";
+    "A shared, read-only Ai workspace answer. Remix the question in Ai workspace or create a free account on an AI workspace in English and Arabic.";
   return {
     title,
     description,

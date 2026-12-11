@@ -216,7 +216,7 @@ function treeNodeToChatMessage(n: TreeNode): ChatMessage {
 type BranchNavInfo = { index: number; total: number; prevLeaf: string | null; nextLeaf: string | null };
 
 // Branch instructions handed from the Transcript's edit/regenerate handlers to
-// the Composer's send() via the pervagans:retry event. Absent on a normal turn
+// the Composer's send() via the aiworkspace:retry event. Absent on a normal turn
 // (and on the failed-turn Retry), which keeps send()'s default path byte-identical.
 type SendOpts = {
   // Branch the USER turn under this server message id (editing a non-first turn).
@@ -578,7 +578,7 @@ function DashboardInner() {
   }, [chatIdParam, nonceParam]);
 
   // After a branch turn commits (edit / regenerate persisted a new sibling), the
-  // Composer dispatches pervagans:reload-tree so we re-pull the authoritative
+  // Composer dispatches aiworkspace:reload-tree so we re-pull the authoritative
   // tree and surface the < N/M > switcher. Guarded to the still-open chat, and
   // skipped while a fresh send is streaming (so it can't clobber optimistic rows).
   useEffect(() => {
@@ -593,8 +593,8 @@ function DashboardInner() {
       if (!detail.force && !treeRef.current) return;
       void loadTree(cid, true); // guardSending: bail if a new turn starts mid-fetch
     };
-    window.addEventListener("pervagans:reload-tree", onReload as EventListener);
-    return () => window.removeEventListener("pervagans:reload-tree", onReload as EventListener);
+    window.addEventListener("aiworkspace:reload-tree", onReload as EventListener);
+    return () => window.removeEventListener("aiworkspace:reload-tree", onReload as EventListener);
   }, [loadTree]);
 
   // Per-message version-switcher info for the active path (null when the chat has
@@ -617,11 +617,11 @@ function DashboardInner() {
         ) : (
           <div className="greet-wrap">
             {/* Home hero: the brand icon sits BESIDE the time-of-day greeting.
-              * The "Pervagans" wordmark and the tagline were removed at the
+              * The "Ai workspace" wordmark and the tagline were removed at the
               * owner's request — the sidebar already carries the wordmark, so the
               * hero reads clean: just the mark + a personal greeting. */}
             <div className="greet-row">
-              <img src="/pervagans-icon.png" alt="" aria-hidden="true" className="brand-greet-icon" width={56} height={56} decoding="async" fetchPriority="high" />
+              <img src="/aiworkspace-icon.png" alt="" aria-hidden="true" className="brand-greet-icon" width={56} height={56} decoding="async" fetchPriority="high" />
               <span className="greet-hello" dir="auto">
                 {greetingFor(new Date().getHours(), (user?.preferredName || user?.displayName)?.split(" ")[0], locale === "ar")}
               </span>
@@ -644,8 +644,8 @@ function DashboardInner() {
               }}
             >
               {locale === "ar"
-                ? "بيرفاجانس: مساحة عمل ذكاء اصطناعي بالعربية والإنجليزية للدردشة مع Claude وGPT وتوليد الصور"
-                : "Pervagans: AI workspace in English and Arabic for chat with Claude and GPT, plus image generation"}
+                ? "Ai workspace: مساحة عمل ذكاء اصطناعي بالعربية والإنجليزية للدردشة مع Claude وGPT وتوليد الصور"
+                : "Ai workspace: AI workspace in English and Arabic for chat with Claude and GPT, plus image generation"}
             </h1>
           </div>
         )}
@@ -1182,7 +1182,7 @@ function Transcript({
   function dispatchRetry(prompt: string, opts?: SendOpts) {
     if (typeof window === "undefined") return;
     requestAnimationFrame(() =>
-      window.dispatchEvent(new CustomEvent("pervagans:retry", { detail: { prompt, opts } })),
+      window.dispatchEvent(new CustomEvent("aiworkspace:retry", { detail: { prompt, opts } })),
     );
   }
 
@@ -1872,7 +1872,7 @@ const Composer = memo(function Composer({
   }, []);
 
   // Retry affordance: a failed assistant turn renders a Retry button that
-  // dispatches pervagans:retry with the original prompt; re-send it (via a ref
+  // dispatches aiworkspace:retry with the original prompt; re-send it (via a ref
   // so the listener always calls the latest send closure).
   const sendRef = useRef<(t?: string, opts?: SendOpts) => void>(() => {});
   useEffect(() => {
@@ -1883,8 +1883,8 @@ const Composer = memo(function Composer({
       // (absent on a plain failed-turn Retry → normal send path).
       if (typeof prompt === "string" && prompt) sendRef.current(prompt, detail?.opts);
     };
-    window.addEventListener("pervagans:retry", onRetry as EventListener);
-    return () => window.removeEventListener("pervagans:retry", onRetry as EventListener);
+    window.addEventListener("aiworkspace:retry", onRetry as EventListener);
+    return () => window.removeEventListener("aiworkspace:retry", onRetry as EventListener);
   }, []);
 
   // Stop the in-flight chat/agent stream (the composer's send button flips to a
@@ -2362,7 +2362,7 @@ const Composer = memo(function Composer({
             url.searchParams.set("c", created.id);
             url.searchParams.delete("n");
             window.history.replaceState({}, "", url.toString());
-            window.dispatchEvent(new CustomEvent("pervagans:chat-created", { detail: { id: created.id } }));
+            window.dispatchEvent(new CustomEvent("aiworkspace:chat-created", { detail: { id: created.id } }));
           }
         } catch { /* persistence is best-effort */ }
       }
@@ -2788,7 +2788,7 @@ const Composer = memo(function Composer({
             // costs nothing. On failure we skip the reload so the live (unsaved)
             // answer stays visible instead of being dropped.
             if (typeof window !== "undefined") {
-              window.dispatchEvent(new CustomEvent("pervagans:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
+              window.dispatchEvent(new CustomEvent("aiworkspace:reload-tree", { detail: { chatId: cid, force: isBranchTurn } }));
             }
           })
           .catch(() => {});

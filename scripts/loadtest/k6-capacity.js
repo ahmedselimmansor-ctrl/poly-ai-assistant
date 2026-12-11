@@ -1,4 +1,4 @@
-// Capacity / "will the server survive load" test for pervagans.com.
+// Capacity / "will the server survive load" test for aiworkspace.com.
 //
 // Run with the k6 load-testing tool (https://k6.io — single static binary,
 // no root/install needed: download the linux-amd64 tarball from
@@ -9,7 +9,7 @@
 // ── WHY THREE SEPARATE SCENARIOS, NOT ONE BIG HAMMER ────────────────────
 // This app's real bottleneck isn't raw HTTP throughput — it's ONE modest
 // (1 vCPU / 3.75GB) Cloud SQL instance behind a backend connection pool
-// capped at 50 conns/pod x up to 8 autoscaled pods (see infra/helm/pervagans
+// capped at 50 conns/pod x up to 8 autoscaled pods (see infra/helm/aiworkspace
 // /values.yaml backend.autoscaling and backend/internal/db/db.go
 // DB_MAX_CONNS). Frontend page loads never touch that pool at all, and the
 // AI chat endpoints cost real money per call AND share a single per-IP rate
@@ -31,7 +31,7 @@
 //
 // ── HOW TO RUN SAFELY AGAINST PRODUCTION ────────────────────────────────
 //   - Start with LOW numbers (the defaults below) and watch `kubectl top
-//     pods -n pervagans`, the HPA (`kubectl get hpa -n pervagans`), and
+//     pods -n aiworkspace`, the HPA (`kubectl get hpa -n aiworkspace`), and
 //     Cloud SQL CPU/connections in the GCP console WHILE it runs.
 //   - Increase MAX_VUS gradually between runs, not all at once.
 //   - Prefer a low-traffic hour for the first few runs.
@@ -40,7 +40,7 @@
 //     the k6 summary right before it happened.
 //
 // ── ENV VARS ─────────────────────────────────────────────────────────────
-//   BASE_URL        default https://pervagans.com — point at a staging
+//   BASE_URL        default https://aiworkspace.com — point at a staging
 //                   environment instead if one exists; there currently
 //                   isn't one for this project, hence the prod default.
 //   MAX_VUS         peak virtual users for `browse` and `db_pool` (default 30)
@@ -54,8 +54,8 @@
 //                   no login needed.
 //
 // Example:
-//   ALLOW_PROD=1 BASE_URL=https://pervagans.com MAX_VUS=10 DURATION=2m ./k6 run scripts/loadtest/k6-capacity.js
-//   TEST_EMAIL=loadtest@pervagans.com TEST_PASSWORD='...' MAX_VUS=50 ./k6 run scripts/loadtest/k6-capacity.js
+//   ALLOW_PROD=1 BASE_URL=https://aiworkspace.com MAX_VUS=10 DURATION=2m ./k6 run scripts/loadtest/k6-capacity.js
+//   TEST_EMAIL=loadtest@aiworkspace.com TEST_PASSWORD='...' MAX_VUS=50 ./k6 run scripts/loadtest/k6-capacity.js
 //   RUN_CHAT=1 ./k6 run scripts/loadtest/k6-capacity.js
 
 import http from "k6/http";
@@ -64,11 +64,11 @@ import { Rate, Trend } from "k6/metrics";
 
 // Defaults to LOCALHOST on purpose. A load-test script whose no-argument form
 // hammers production is a footgun: `./k6 run scripts/loadtest/k6-capacity.js`
-// with nothing set used to drive real traffic at pervagans.com, and the
+// with nothing set used to drive real traffic at aiworkspace.com, and the
 // chat_smoke scenario spends real LLM money. Pointing it at the live site is
 // now a deliberate two-part act — the origin AND the opt-in flag.
 const BASE_URL = (__ENV.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-if (/pervagans\.com/i.test(BASE_URL) && __ENV.ALLOW_PROD !== "1") {
+if (/aiworkspace\.com/i.test(BASE_URL) && __ENV.ALLOW_PROD !== "1") {
   throw new Error(
     `Refusing to load-test ${BASE_URL} without ALLOW_PROD=1. ` +
     `Re-run as: ALLOW_PROD=1 BASE_URL=${BASE_URL} ./k6 run scripts/loadtest/k6-capacity.js`,
@@ -167,9 +167,9 @@ export function setup() {
     return { sessionCookie: null };
   }
   const setCookie = res.headers["Set-Cookie"] || "";
-  const match = /pervagans_session=([^;]+)/.exec(setCookie);
+  const match = /aiworkspace_session=([^;]+)/.exec(setCookie);
   if (!match) {
-    console.error("[setup] login succeeded but no pervagans_session cookie found — db_pool scenario SKIPPED.");
+    console.error("[setup] login succeeded but no aiworkspace_session cookie found — db_pool scenario SKIPPED.");
     return { sessionCookie: null };
   }
   console.log("[setup] test-account session acquired for db_pool scenario.");
@@ -206,7 +206,7 @@ export function dbPool(data) {
     return;
   }
   const res = http.get(`${BASE_URL}/api/backend/api/auth/me`, {
-    headers: { Cookie: `pervagans_session=${data.sessionCookie}` },
+    headers: { Cookie: `aiworkspace_session=${data.sessionCookie}` },
     tags: { name: "db_pool" },
   });
   const ok = check(res, {

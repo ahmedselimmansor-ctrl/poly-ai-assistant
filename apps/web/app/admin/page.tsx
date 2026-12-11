@@ -387,7 +387,7 @@ export default function AdminPage() {
             <IconBolt />
           </span>
           <span className="admin-brand-text">
-            <strong>Pervagans</strong>
+            <strong>Ai workspace</strong>
             <span>{ar ? "الإدارة" : "Admin"}</span>
           </span>
           <button

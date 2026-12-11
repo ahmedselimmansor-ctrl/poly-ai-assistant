@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/pervagans/backend/internal/audit"
-	"github.com/pervagans/backend/internal/email"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/audit"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/email"
 	"github.com/go-chi/chi/v5"
 )
 

@@ -80,10 +80,10 @@ func TestEncodeDecodeBase32Roundtrip(t *testing.T) {
 }
 
 func TestOtpauthURI_FormatsForAuthenticatorApps(t *testing.T) {
-	u := OtpauthURI("Pervagans", "user@example.com", "JBSWY3DPEHPK3PXP")
+	u := OtpauthURI("Ai workspace", "user@example.com", "JBSWY3DPEHPK3PXP")
 	// Smoke check — Google Authenticator parses any URI that starts
 	// with otpauth://totp/, has a secret= query, and an issuer=.
-	for _, want := range []string{"otpauth://totp/", "secret=JBSWY3DPEHPK3PXP", "issuer=Pervagans", "algorithm=SHA1", "digits=6", "period=30"} {
+	for _, want := range []string{"otpauth://totp/", "secret=JBSWY3DPEHPK3PXP", "issuer=Ai+workspace", "algorithm=SHA1", "digits=6", "period=30"} {
 		if !contains(u, want) {
 			t.Errorf("OtpauthURI missing %q: %s", want, u)
 		}

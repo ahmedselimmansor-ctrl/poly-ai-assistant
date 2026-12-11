@@ -1,7 +1,7 @@
 // Package share — public, read-only snapshots of an assistant answer for the
 // zero-login trial's viral loop (P4). "Share" stores {title, content,
 // citations} and returns a short id; GET /api/share/{id} returns it with NO
-// account (rendered at /s/{id}), and a "Remix in Pervagans" CTA bounces back
+// account (rendered at /s/{id}), and a "Remix in Ai workspace" CTA bounces back
 // into /try. Anonymous users may create shares (user_id nullable); abuse is
 // bounded by an IP rate limiter (in main.go) + size caps here.
 package share
@@ -14,8 +14,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/pervagans/backend/internal/auth"
-	"github.com/pervagans/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
 )

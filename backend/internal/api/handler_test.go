@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"github.com/pervagans/backend/internal/llm"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/llm"
 )
 
 // Image model ids must be rejected by the text chat stream endpoint until a

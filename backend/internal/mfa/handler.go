@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/pervagans/backend/internal/audit"
-	"github.com/pervagans/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/audit"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
 	"github.com/go-chi/chi/v5"
 )
 

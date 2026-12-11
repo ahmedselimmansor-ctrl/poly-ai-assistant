@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/pervagans/backend/internal/billing"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/billing"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
 	"golang.org/x/sync/errgroup"

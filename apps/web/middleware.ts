@@ -41,7 +41,7 @@ const FEATURE_PUBLIC = /^\/features\/(image|presentation)(\/|$)/;
 // cookie just costs one extra round-trip rather than being an open door.
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
-  const hasSession = req.cookies.has("pervagans_session");
+  const hasSession = req.cookies.has("aiworkspace_session");
 
   // NOTE: an earlier `x-pathname` response header (set on every page response for
   // the root layout to read via headers()) was removed — the layout never calls

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELS, getModel, modelsByType, planLabel, TYPE_LABEL, type ModelType, type PlanTier } from "../catalog";
 
-const SITE = "https://pervagans.com";
+const SITE = "https://aiworkspace.com";
 
 // Real monthly USD entry price per plan tier, mirroring /pricing. Tiers
 // restructured from five down to three (free/pro/max, see PLAN_ORDER in
@@ -35,11 +35,11 @@ export async function generateMetadata(
   const { slug } = await params;
   const m = getModel(slug);
   if (!m) return { title: "Model not found" };
-  const isFirstParty = m.maker === "Pervagans";
+  const isFirstParty = m.maker === "Ai workspace";
   const title = isFirstParty
     ? `${m.name}: ${TYPE_LABEL[m.type].en}`
     : `${m.name}: ${TYPE_LABEL[m.type].en} by ${m.maker}`;
-  const description = `${m.name}${isFirstParty ? "" : ` by ${m.maker}`} in Pervagans, the all-in-one AI workspace. ${m.taglineEn} ${m.plan === "free" ? "Included free." : `Available on ${planLabel(m.plan)}.`}`;
+  const description = `${m.name}${isFirstParty ? "" : ` by ${m.maker}`} in Ai workspace, the all-in-one AI workspace. ${m.taglineEn} ${m.plan === "free" ? "Included free." : `Available on ${planLabel(m.plan)}.`}`;
   return {
     title,
     description,
@@ -47,12 +47,12 @@ export async function generateMetadata(
       canonical: `/models/${m.slug}`,
       languages: { en: `/models/${m.slug}`, ar: `/ar/models/${m.slug}`, "x-default": `/models/${m.slug}` },
     },
-    openGraph: { title, description, url: `${SITE}/models/${m.slug}`, type: "article", siteName: "Pervagans", locale: "en_US", alternateLocale: ["ar_AR"] },
+    openGraph: { title, description, url: `${SITE}/models/${m.slug}`, type: "article", siteName: "Ai workspace", locale: "en_US", alternateLocale: ["ar_AR"] },
     // Re-declare card + brand handles: a page-level twitter object replaces the
     // root layout's block wholesale (it is NOT deep-merged), so without these
-    // every model page would lose the large-image card type and @Pervagans_Ai
+    // every model page would lose the large-image card type and @aiworkspace
     // attribution.
-    twitter: { card: "summary_large_image", site: "@Pervagans_Ai", creator: "@Pervagans_Ai", title, description },
+    twitter: { card: "summary_large_image", site: "@aiworkspace", creator: "@aiworkspace", title, description },
   };
 }
 
@@ -128,7 +128,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         "@type": "SoftwareApplication",
         "@id": `${SITE}/models/${m.slug}#software`,
         url: `${SITE}/models/${m.slug}`,
-        name: `${m.name} in Pervagans`,
+        name: `${m.name} in Ai workspace`,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web, Windows",
         inLanguage: "en",
@@ -152,8 +152,8 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
             acceptedAnswer: {
               "@type": "Answer",
               text: m.type === "chat"
-                ? `Sign in to Pervagans, open a chat or Project, and select ${m.name} from the model picker. You can switch freely between ${TEXT_MODEL_COUNT} text models mid-chat, and they all draw from the same shared credit pool.`
-                : `Sign in to Pervagans, open the ${TYPE_LABEL[m.type].en.toLowerCase()} feature, and describe what you want. ${m.name} generates it in your workspace and saves to your Gallery, all from the same shared credit pool.`,
+                ? `Sign in to Ai workspace, open a chat or Project, and select ${m.name} from the model picker. You can switch freely between ${TEXT_MODEL_COUNT} text models mid-chat, and they all draw from the same shared credit pool.`
+                : `Sign in to Ai workspace, open the ${TYPE_LABEL[m.type].en.toLowerCase()} feature, and describe what you want. ${m.name} generates it in your workspace and saves to your Gallery, all from the same shared credit pool.`,
             },
           },
           {
@@ -162,8 +162,8 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
             acceptedAnswer: {
               "@type": "Answer",
               text: isFree
-                ? `Yes. ${m.name} is included in the Pervagans Free plan with ${FREE_CREDITS} monthly credits, no credit card required.`
-                : `${m.name} is available on the Pervagans ${planLabel(m.plan)} plan ($${PLAN_PRICE[m.plan]}/mo). Start free with ${FREE_CREDITS} monthly credits on the core models, then upgrade when you need ${m.name}.`,
+                ? `Yes. ${m.name} is included in the Ai workspace Free plan with ${FREE_CREDITS} monthly credits, no credit card required.`
+                : `${m.name} is available on the Ai workspace ${planLabel(m.plan)} plan ($${PLAN_PRICE[m.plan]}/mo). Start free with ${FREE_CREDITS} monthly credits on the core models, then upgrade when you need ${m.name}.`,
             },
           },
         ],
@@ -251,11 +251,11 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      {/* How to use in Pervagans */}
+      {/* How to use in Ai workspace */}
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-kicker">In Pervagans</span>
+            <span className="mkt-kicker">In Ai workspace</span>
             <h2 className="mkt-h2">Use {m.name} without juggling tools</h2>
             <p className="mkt-sub">
               {m.name} lives in the same workspace as Presentation, Deep Research, Projects and
@@ -304,7 +304,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       {related.length > 0 && (
         <section className="mkt-section" style={{ paddingTop: 0 }}>
           <div className="mkt-wrap">
-            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>Other {TYPE_LABEL[m.type].en.toLowerCase()}s in Pervagans</h2>
+            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>Other {TYPE_LABEL[m.type].en.toLowerCase()}s in Ai workspace</h2>
             <div className="mkt-grid">
               {related.map((r) => (
                 <Link key={r.slug} href={`/models/${r.slug}`} className="mkt-card mkt-card--link" style={{ textDecoration: "none", minWidth: 0 }}>
@@ -328,7 +328,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">{isFree ? `Start with ${m.name} free` : `Get ${m.name} in Pervagans`}</h2>
+            <h2 className="mkt-h2">{isFree ? `Start with ${m.name} free` : `Get ${m.name} in Ai workspace`}</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               {isFree
                 ? `${m.name} is included free. Create your account in seconds, no credit card required.`

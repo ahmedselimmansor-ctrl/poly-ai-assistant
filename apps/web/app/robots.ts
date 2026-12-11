@@ -45,7 +45,7 @@ export default function robots(): MetadataRoute.Robots {
         "/ar/verify-email",
       ],
     },
-    sitemap: "https://pervagans.com/sitemap.xml",
-    host: "https://pervagans.com",
+    sitemap: "https://aiworkspace.com/sitemap.xml",
+    host: "https://aiworkspace.com",
   };
 }

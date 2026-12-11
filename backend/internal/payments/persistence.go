@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/pervagans/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -16,8 +16,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/pervagans/backend/internal/metrics"
-	"github.com/pervagans/backend/internal/tracing"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/metrics"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/tracing"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )

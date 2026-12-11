@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { USE_CASES, getUseCase } from "../../../(marketing)/use-cases/catalog";
 
-const SITE = "https://pervagans.com";
+const SITE = "https://aiworkspace.com";
 
 /* DES-15 (المرآة العربية): هوية بصرية لكل شريحة، منسوخة من القالب الإنجليزي في
    (marketing)/use-cases/[slug]/page.tsx كي تقرأ الصفحات العربية بغنى الصفحات
@@ -63,7 +63,7 @@ export async function generateMetadata(
   const { slug } = await params;
   const u = getUseCase(slug);
   if (!u) return { title: "حالة الاستخدام غير موجودة" };
-  const title = `Pervagans ${u.nameArFor}`;
+  const title = `Ai workspace ${u.nameArFor}`;
   const description = `${u.taglineAr} ${u.introAr}`;
   return {
     title,
@@ -104,7 +104,7 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
         mainEntity: [
           {
             "@type": "Question",
-            name: `كيف يساعد Pervagans ${u.nameAr}؟`,
+            name: `كيف يساعد Ai workspace ${u.nameAr}؟`,
             acceptedAnswer: {
               "@type": "Answer",
               text: `${u.introAr}`,
@@ -115,7 +115,7 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
             name: `هل يمكنني البدء مجانًا؟`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `نعم. ابدأ بخطة Pervagans المجانية بـ 200 رصيد شهري، دون بطاقة، وترقَّ عندما تحتاج. العروض التقديمية والبحث المعمّق وProjects وArtifacts متاحة كلّها على رصيد credits مشترك واحد، على الويب وعلى تطبيق سطح المكتب لـ Windows.`,
+              text: `نعم. ابدأ بخطة Ai workspace المجانية بـ 200 رصيد شهري، دون بطاقة، وترقَّ عندما تحتاج. العروض التقديمية والبحث المعمّق وProjects وArtifacts متاحة كلّها على رصيد credits مشترك واحد، على الويب وعلى تطبيق سطح المكتب لـ Windows.`,
             },
           },
         ],
@@ -133,7 +133,7 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
           <div className="mkt-row">
             <div>
               <span className="mkt-eyebrow">حالة استخدام</span>
-              <h1 className="mkt-h1" style={{ marginTop: 16 }}>Pervagans {u.nameArFor}</h1>
+              <h1 className="mkt-h1" style={{ marginTop: 16 }}>Ai workspace {u.nameArFor}</h1>
               <p className="mkt-lede">{u.taglineAr}</p>
               <p className="mkt-sub" style={{ marginTop: 14 }}>{u.introAr}</p>
               <div className="mkt-cta-row">
@@ -222,11 +222,11 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      {/* في Pervagans */}
+      {/* في Ai workspace */}
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-kicker">في Pervagans</span>
+            <span className="mkt-kicker">في Ai workspace</span>
             <h2 className="mkt-h2">كل ذلك في مساحة عمل واحدة</h2>
             <p className="mkt-sub">
               دون التنقّل بين الأدوات. العروض التقديمية القابلة للتحرير، والبحث المعمّق الموثَّق
@@ -259,7 +259,7 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
       {related.length > 0 && (
         <section className="mkt-section" style={{ paddingTop: 0 }}>
           <div className="mkt-wrap">
-            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>حالات استخدام أخرى في Pervagans</h2>
+            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>حالات استخدام أخرى في Ai workspace</h2>
             <div className="mkt-grid mkt-grid--3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/ar/use-cases/${r.slug}`} className="mkt-card" style={{ textDecoration: "none" }}>
@@ -277,7 +277,7 @@ export default async function ArabicUseCasePage({ params }: { params: Promise<{ 
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">جرّب Pervagans {u.nameArFor}</h2>
+            <h2 className="mkt-h2">جرّب Ai workspace {u.nameArFor}</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               ابدأ مجانًا بالنماذج الأساسية، دون بطاقة. عروض وتقارير ومشاريع في مساحة واحدة، وعلى
               رصيد مشترك واحد، لكل عملك.

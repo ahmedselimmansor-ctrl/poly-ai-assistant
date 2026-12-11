@@ -1,7 +1,7 @@
 # AKS-specific values overlay. Use with:
-#   helm install pervagans ./infra/helm/pervagans \
-#     -n pervagans --create-namespace \
-#     -f infra/helm/pervagans/values-aks.yaml \
+#   helm install aiworkspace ./infra/helm/aiworkspace \
+#     -n aiworkspace --create-namespace \
+#     -f infra/helm/aiworkspace/values-aks.yaml \
 #     --set image.registry=youracr.azurecr.io \
 #     --set ingress.host=app.yourdomain.com \
 #     --set ingress.tls.issuer=letsencrypt-prod

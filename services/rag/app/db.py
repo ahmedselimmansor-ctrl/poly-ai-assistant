@@ -27,7 +27,7 @@ engine = create_async_engine(
     connect_args={
         "server_settings": {
             "statement_timeout": str(_settings.db_statement_timeout_ms),
-            "application_name": "pervagans-rag",
+            "application_name": "aiworkspace-rag",
         }
     },
 )

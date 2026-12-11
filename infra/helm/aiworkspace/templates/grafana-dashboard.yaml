@@ -9,9 +9,9 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}-dashboards
   labels:
-    {{- include "pervagans.labels" . | nindent 4 }}
+    {{- include "aiworkspace.labels" . | nindent 4 }}
     {{ .Values.monitoring.grafanaDashboard.label }}: {{ .Values.monitoring.grafanaDashboard.labelValue | quote }}
 data:
-  pervagans-overview.json: |-
-    {{- .Files.Get "dashboards/pervagans-overview.json" | nindent 4 }}
+  aiworkspace-overview.json: |-
+    {{- .Files.Get "dashboards/aiworkspace-overview.json" | nindent 4 }}
 {{- end }}

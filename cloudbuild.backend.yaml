@@ -10,7 +10,7 @@ options:
 
 substitutions:
   _REGION: us-central1
-  _REPO: pervagans
+  _REPO: aiworkspace
   _TAG: v555
 
 images:

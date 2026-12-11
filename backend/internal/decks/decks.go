@@ -22,10 +22,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/pervagans/backend/internal/auth"
-	"github.com/pervagans/backend/internal/db"
-	"github.com/pervagans/backend/internal/llm"
-	"github.com/pervagans/backend/internal/projects"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/db"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/llm"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/projects"
 )
 
 // deckModel runs the structured generation: Claude Sonnet 4.6 (routed to the
@@ -110,7 +110,7 @@ const (
 	// maxContextChars caps the uploaded-brief text merged into the prompt.
 	maxContextChars = 16000
 	// maxUploadBytes bounds the brief upload, read fully into memory. Backend
-	// pod limit is 2Gi (infra/helm/pervagans/values.yaml backend.resources),
+	// pod limit is 2Gi (infra/helm/aiworkspace/values.yaml backend.resources),
 	// so 100MiB leaves ample headroom even under concurrent uploads.
 	maxUploadBytes = 100 << 20
 	// maxRefImages caps how many reference images a user can attach to guide

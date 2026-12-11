@@ -6,7 +6,7 @@
 // Instead this PUBLIC, unauthenticated route streams the object through the
 // backend using the same keyless Workload-Identity ADC the media service uses.
 //
-// The clean entry point users see is https://pervagans.com/download/windows,
+// The clean entry point users see is https://aiworkspace.com/download/windows,
 // which 302s to /api/backend/api/desktop/windows (this route). The backend is a
 // ClusterIP reachable only through the frontend's /api/backend proxy, so the
 // stream rides that hop.
@@ -31,14 +31,14 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/pervagans/backend/internal/blob"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/blob"
 )
 
 const (
 	// Separate from the media bucket on purpose — no lifecycle/TTL rule can
 	// silently reap the installer.
-	defaultBucket = "pervagans-desktop"
-	defaultObject = "Pervagans-Setup-1.0.0.exe"
+	defaultBucket = "aiworkspace-desktop"
+	defaultObject = "Ai-Workspace-Setup-1.0.0.exe"
 	// electron-updater's generic provider fetches "<publish.url>/latest.yml" on
 	// every update check. We serve it from the SAME bucket as the installer
 	// (operator uploads electron-builder's generated dist/latest.yml alongside
@@ -103,7 +103,7 @@ func safeFilename(name string) string {
 		}
 	}
 	if b.Len() == 0 {
-		return "Pervagans-Setup.exe"
+		return "Ai-Workspace-Setup.exe"
 	}
 	return b.String()
 }

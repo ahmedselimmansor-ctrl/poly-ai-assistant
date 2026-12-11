@@ -78,7 +78,7 @@ export default function SignupPage() {
   return (
     <div className="auth-shell" dir={dir}>
       <form className="auth-card" onSubmit={submit}>
-        <div className="auth-brand"><img src="/pervagans-icon.png" alt="" className="auth-brand-icon" /></div>
+        <div className="auth-brand"><img src="/aiworkspace-icon.png" alt="" className="auth-brand-icon" /></div>
         <h1>{s.createAccount}</h1>
         <p className="lead">{s.signUpToContinue}</p>
         <div className="auth-field">

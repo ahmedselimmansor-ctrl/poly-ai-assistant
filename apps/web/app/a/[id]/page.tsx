@@ -137,7 +137,7 @@ export default function PublicArtifactPage() {
   return (
     <div className="art-public" dir={ar ? "rtl" : "ltr"}>
       <div className="art-public-inner art-public-bar">
-        <Link href="/" className="art-public-mark">Pervagans</Link>
+        <Link href="/" className="art-public-mark">Ai workspace</Link>
         <Link href="/signup" className="art-public-cta">{ar ? "إنشاء حساب" : "Sign up"}</Link>
       </div>
 
@@ -150,7 +150,7 @@ export default function PublicArtifactPage() {
                 ? "ربما أوقف صاحب العمل المشاركة، أو أن الرابط غير صحيح."
                 : "The owner may have stopped sharing it, or the link is incorrect."}
             </p>
-            <Link href="/" className="art-empty-cta">{ar ? "جرّب Pervagans" : "Try Pervagans"}</Link>
+            <Link href="/" className="art-empty-cta">{ar ? "جرّب Ai workspace" : "Try Ai workspace"}</Link>
           </div>
         </div>
       ) : loadError ? (
@@ -182,7 +182,7 @@ export default function PublicArtifactPage() {
           <div className="art-public-inner">
             <div className="art-public-sheet">
               <div className="art-public-head">
-                <span className="art-public-kicker">{ar ? "عمل مُشارَك من Pervagans" : "A shared Pervagans artifact"}</span>
+                <span className="art-public-kicker">{ar ? "عمل مُشارَك من Ai workspace" : "A shared Ai workspace artifact"}</span>
                 <h1 className="art-public-title" dir="auto">{title}</h1>
               </div>
               <div className="art-public-body">
@@ -210,7 +210,7 @@ export default function PublicArtifactPage() {
 
           <div className="art-public-inner art-public-foot">
             <span>{ar ? "صُنع باستخدام" : "Made with"}</span>
-            <Link href="/">Pervagans</Link>
+            <Link href="/">Ai workspace</Link>
           </div>
         </>
       )}

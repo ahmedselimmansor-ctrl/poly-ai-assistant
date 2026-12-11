@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/pervagans/backend/internal/auth"
+	"github.com/ahmedselimmansor-ctrl/ai-workspace-all-in-one/backend/internal/auth"
 	"github.com/go-chi/chi/v5"
 )
 
@@ -80,7 +80,7 @@ func isAllowedReturn(raw, publicBase string) bool {
 	}
 	// strings.HasPrefix is intentional: PUBLIC_BASE_URL is the app origin (no
 	// trailing slash) and we require the URL to start with that origin + "/" so
-	// "https://app.pervagans.com.evil.com/x" can't match.
+	// "https://app.aiworkspace.com.evil.com/x" can't match.
 	return strings.HasPrefix(raw, publicBase+"/")
 }
 

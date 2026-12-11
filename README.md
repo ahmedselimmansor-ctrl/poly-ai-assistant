@@ -1,4 +1,4 @@
-# Pervagans
+# Ai workspace
 
 A bilingual **English / Arabic** AI workspace with full right-to-left support.
 
@@ -386,7 +386,7 @@ backend/               Go 1.24 · chi · pgx , API, auth, chat, billing, decks
 services/
   rag/                 FastAPI · LangGraph · SQLAlchemy · pgvector
 infra/
-  helm/pervagans/      the chart that deploys the stack
+  helm/aiworkspace/    the chart that deploys the stack
   k8s/
 ```
 
@@ -431,4 +431,4 @@ cd services/rag && uv sync && uv run uvicorn app.main:app --reload
 
 ## License
 
-Proprietary , © 2026 Pervagans AI. All rights reserved.
+Proprietary , © 2026 Ai workspace. All rights reserved.

@@ -11,16 +11,16 @@ const TEXT_MODEL_COUNT = modelsByType("chat").length;
 export const metadata: Metadata = {
   title: `نماذج الذكاء الاصطناعي: ${TEXT_MODEL_COUNT} نموذجًا نصّيًّا في مساحة واحدة`,
   description:
-    `Pervagans يجمع ${TEXT_MODEL_COUNT} نموذجًا نصّيًّا رائدًا: Claude وGPT وGemini وGrok وQwen، خلف العروض التقديمية والبحث المعمّق وProjects وArtifacts، على رصيد credits مشترك.`,
+    `Ai workspace يجمع ${TEXT_MODEL_COUNT} نموذجًا نصّيًّا رائدًا: Claude وGPT وGemini وGrok وQwen، خلف العروض التقديمية والبحث المعمّق وProjects وArtifacts، على رصيد credits مشترك.`,
   alternates: {
     canonical: "/ar/models",
     languages: { en: "/models", ar: "/ar/models", "x-default": "/models" },
   },
   openGraph: {
-    title: `نماذج Pervagans: ${TEXT_MODEL_COUNT} نموذجًا نصّيًّا باشتراك واحد`,
+    title: `نماذج Ai workspace: ${TEXT_MODEL_COUNT} نموذجًا نصّيًّا باشتراك واحد`,
     description:
       "Claude و GPT و Gemini و Grok و Qwen للمحادثة، وخلفها العروض التقديمية والبحث المعمّق وProjects وArtifacts، على رصيد مشترك واحد وعلى الويب وسطح المكتب.",
-    url: "https://pervagans.com/ar/models",
+    url: "https://aiworkspace.com/ar/models",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
@@ -33,29 +33,29 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "النماذج", item: "https://pervagans.com/ar/models" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "النماذج", item: "https://aiworkspace.com/ar/models" },
       ],
     },
     {
       "@type": "CollectionPage",
-      "@id": "https://pervagans.com/ar/models#webpage",
-      url: "https://pervagans.com/ar/models",
-      name: "نماذج الذكاء الاصطناعي المتاحة في Pervagans",
+      "@id": "https://aiworkspace.com/ar/models#webpage",
+      url: "https://aiworkspace.com/ar/models",
+      name: "نماذج الذكاء الاصطناعي المتاحة في Ai workspace",
       inLanguage: "ar",
-      mainEntity: { "@id": "https://pervagans.com/ar/models#models" },
+      mainEntity: { "@id": "https://aiworkspace.com/ar/models#models" },
     },
     {
       "@type": "ItemList",
-      "@id": "https://pervagans.com/ar/models#models",
-      name: "نماذج الذكاء الاصطناعي المتاحة في Pervagans",
+      "@id": "https://aiworkspace.com/ar/models#models",
+      name: "نماذج الذكاء الاصطناعي المتاحة في Ai workspace",
       numberOfItems: MODELS.length,
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: MODELS.map((m, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: m.name,
-        item: `https://pervagans.com/ar/models/${m.slug}`,
+        item: `https://aiworkspace.com/ar/models/${m.slug}`,
       })),
     },
   ],
@@ -101,7 +101,7 @@ export default function ArabicModelsPage() {
           <span className="mkt-eyebrow">كل أفضل النماذج في مكان واحد</span>
           <h1 className="mkt-h1">كل نموذج ذكاء اصطناعي رائد في مساحة عمل واحدة</h1>
           <p className="mkt-lede">
-            توقّف عن الدفع والتنقّل بين أدوات منفصلة. يجمع <bdi>Pervagans</bdi> {TEXT_MODEL_COUNT} نموذجًا
+            توقّف عن الدفع والتنقّل بين أدوات منفصلة. يجمع <bdi>Ai workspace</bdi> {TEXT_MODEL_COUNT} نموذجًا
             نصّيًّا رائدًا: Claude وGPT وGemini وGrok وQwen، ويشغّل بها العروض التقديمية
             والبحث المعمّق و<bdi>Projects</bdi> و<bdi>Artifacts</bdi> على رصيد <bdi>credits</bdi> مشترك واحد. اختر النموذج
             المناسب لكل مهمّة، وبدّل بحرّية في نصّ المحادثة.

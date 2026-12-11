@@ -4,22 +4,22 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy: how we handle your data",
   description:
-    "How Pervagans collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
+    "How Ai workspace collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
   alternates: {
     canonical: "/privacy",
     languages: { ar: "/ar/privacy", en: "/privacy", "x-default": "/privacy" },
   },
   openGraph: {
-    title: "Privacy Policy · Pervagans",
+    title: "Privacy Policy · Ai workspace",
     description:
-      "How Pervagans collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
-    url: "https://pervagans.com/privacy",
+      "How Ai workspace collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
+    url: "https://aiworkspace.com/privacy",
     type: "website",
   },
   twitter: {
-    title: "Privacy Policy · Pervagans",
+    title: "Privacy Policy · Ai workspace",
     description:
-      "How Pervagans collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
+      "How Ai workspace collects, uses and protects your data on the web and in the Android app: AI model providers, payment processing, data retention, account deletion, your privacy rights, and security.",
   },
 };
 
@@ -29,18 +29,18 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://pervagans.com/privacy" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://aiworkspace.com/privacy" },
       ],
     },
     {
       "@type": "WebPage",
       name: "Privacy Policy",
-      url: "https://pervagans.com/privacy",
+      url: "https://aiworkspace.com/privacy",
       description:
-        "How Pervagans, an AI workspace in English and Arabic, collects, uses, shares and protects your personal information on the web and in the Android app (com.pervagans.app).",
-      isPartOf: { "@type": "WebSite", name: "Pervagans", url: "https://pervagans.com/" },
-      publisher: { "@type": "Organization", name: "Pervagans", url: "https://pervagans.com/" },
+        "How Ai workspace, an AI workspace in English and Arabic, collects, uses, shares and protects your personal information on the web and in the Android app (com.aiworkspace.app).",
+      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
+      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
       dateModified: "2026-08-05",
     },
   ],
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
                   <ol>
                     <li><a href="#introduction">Introduction</a></li>
                     <li><a href="#information-we-collect">Information we collect</a></li>
-                    <li><a href="#mobile-app">The Pervagans Android app</a></li>
+                    <li><a href="#mobile-app">The Ai workspace Android app</a></li>
                     <li><a href="#how-we-use-information">How we use information</a></li>
                     <li><a href="#ai-model-providers">AI model providers</a></li>
                     <li><a href="#payments">Payments</a></li>
@@ -95,22 +95,22 @@ export default function PrivacyPage() {
             <div className="mkt-doc-card mkt-legal">
             <h2 className="mkt-h2" id="introduction">Introduction</h2>
             <p>
-              This Privacy Policy explains how Pervagans (&ldquo;Pervagans&rdquo;,
+              This Privacy Policy explains how Ai workspace (&ldquo;Ai workspace&rdquo;,
               &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) collects, uses, shares and
               protects your personal information when you use our website at{" "}
-              <Link href="/">pervagans.com</Link>, our Android app, and the related services
-              (together, the &ldquo;Service&rdquo;). Pervagans is an all-in-one AI workspace in Arabic
+              <Link href="/">aiworkspace.com</Link>, our Android app, and the related services
+              (together, the &ldquo;Service&rdquo;). Ai workspace is an all-in-one AI workspace in Arabic
               and English (with full right-to-left support) offering multi-model chat across leading
               text models (with web search, deep research and cited answers), Projects with
               file-grounded knowledge and memory, built-in image generation, and AI
               presentations.
             </p>
             <p>
-              The Service is available both through your browser and through the native Pervagans
-              app for Android (package <strong>com.pervagans.app</strong>), published on Google
+              The Service is available both through your browser and through the native Ai workspace
+              app for Android (package <strong>com.aiworkspace.app</strong>), published on Google
               Play. This policy covers both: they share one account and one backend, so everything
               below applies however you reach us. The section{" "}
-              <a href="#mobile-app">The Pervagans Android app</a> describes what is specific to the
+              <a href="#mobile-app">The Ai workspace Android app</a> describes what is specific to the
               app.
             </p>
             <p>
@@ -153,11 +153,11 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
-            <h2 className="mkt-h2" id="mobile-app">The Pervagans Android app</h2>
+            <h2 className="mkt-h2" id="mobile-app">The Ai workspace Android app</h2>
             <p>
-              The Android app (<strong>com.pervagans.app</strong>) is a native app that talks to the
-              same Pervagans backend as the website. Everything above applies to it; this section
-              describes what is specific to using Pervagans on an Android device.
+              The Android app (<strong>com.aiworkspace.app</strong>) is a native app that talks to the
+              same Ai workspace backend as the website. Everything above applies to it; this section
+              describes what is specific to using Ai workspace on an Android device.
             </p>
             <ul>
               <li>
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
                 your Google account&rsquo;s email address, whether Google has verified that
                 address, your name, and Google&rsquo;s stable account identifier; we store the
                 email address, the account identifier and the name to create or find your
-                Pervagans account. We never receive your Google password, and we do not request
+                Ai workspace account. We never receive your Google password, and we do not request
                 access to your Gmail, Drive, Contacts or any other Google service. You can also
                 sign in with an email address and password instead.
               </li>
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Images you save to your gallery.</strong> When you save or share a
                 generated image, the app downloads it over your signed-in connection and writes it
-                into your device gallery (Pictures/Pervagans) or hands it to the app you choose to
+                into your device gallery (Pictures/Ai workspace) or hands it to the app you choose to
                 share with. Those files then belong to you and your device; we do not read them
                 back, and we never scan your gallery.
               </li>
@@ -250,7 +250,7 @@ export default function PrivacyPage() {
             </p>
             <p>
               When you make a purchase, your payment details (such as card information) are collected
-              and processed directly by Polar, not by Pervagans. We do not store your
+              and processed directly by Polar, not by Ai workspace. We do not store your
               full payment card numbers. Polar&rsquo;s handling of your information is governed
               by its own privacy policy. We receive limited billing-related information from the
               processor (such as your plan, transaction status and the country used for tax purposes)
@@ -273,7 +273,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Legal and safety.</strong> When required to comply with applicable law, legal
                 process or governmental request, or to protect the rights, property or safety of
-                Pervagans, our users or others.
+                Ai workspace, our users or others.
               </li>
               <li>
                 <strong>Business transfers.</strong> In connection with a merger, acquisition,
@@ -295,7 +295,7 @@ export default function PrivacyPage() {
 
             <h2 className="mkt-h2" id="account-deletion">Deleting your account</h2>
             <p>
-              You can ask us to delete your Pervagans account and its data at any time, whether you
+              You can ask us to delete your Ai workspace account and its data at any time, whether you
               signed up on the web or in the Android app. Deleting the account destroys the account
               itself and the content attached to it: your chats, Projects and their files, your
               generated images and your presentations. It cannot be undone. Uninstalling the
@@ -330,7 +330,7 @@ export default function PrivacyPage() {
             </ul>
             <p>
               To exercise any of these rights, contact us at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a>. We will respond within
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. We will respond within
               the timeframes required by applicable law and may need to verify your identity. You also
               have the right to lodge a complaint with your local data protection authority.
             </p>
@@ -356,7 +356,7 @@ export default function PrivacyPage() {
 
             <h2 className="mkt-h2" id="international-transfers">International transfers</h2>
             <p>
-              Pervagans operates globally and our service providers, including AI model providers and
+              Ai workspace operates globally and our service providers, including AI model providers and
               our payment processor, may be located in countries other than your own. This means your
               information may be transferred to, stored in and processed in countries whose data
               protection laws differ from those in your jurisdiction. Where required, we put in place
@@ -377,7 +377,7 @@ export default function PrivacyPage() {
             <p>
               If you have any questions, requests or concerns about this Privacy Policy or how we
               handle your information, please contact us at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a>. To delete your
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. To delete your
               account and data, see <Link href="/account-deletion">Account Deletion</Link>. You can
               also review our <Link href="/about">company information</Link> and{" "}
               <Link href="/pricing">plans and pricing</Link>.

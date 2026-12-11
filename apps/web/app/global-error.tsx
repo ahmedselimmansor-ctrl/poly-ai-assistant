@@ -5,7 +5,7 @@ import { I } from "./icons";
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   let locale = "en";
   try {
-    if (typeof localStorage !== "undefined") locale = localStorage.getItem("pervagans:locale") || "en";
+    if (typeof localStorage !== "undefined") locale = localStorage.getItem("aiworkspace:locale") || "en";
   } catch {
     // localStorage may be unavailable (private mode / SSR) — fall back to "en".
   }
@@ -30,7 +30,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       >
         <div role="alert" style={{ padding: 24, maxWidth: 480, textAlign: "center" }}>
           <span aria-hidden="true" style={{ display: "inline-block", width: 32, height: 32, marginBottom: 8 }}>{I.star}</span>
-          <h2 style={{ fontSize: 20, margin: "0 0 8px" }}>Pervagans</h2>
+          <h2 style={{ fontSize: 20, margin: "0 0 8px" }}>Ai workspace</h2>
           <p style={{ fontSize: 14, opacity: 0.8, margin: "0 0 16px" }}>
             {ar
               ? "حدث خطأ غير متوقع. حاول إعادة تحميل الصفحة."

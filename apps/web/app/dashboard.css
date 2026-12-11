@@ -241,7 +241,7 @@ a { color: inherit; text-decoration: none; }
 /* Railed head: brand moved to the NavRail, so the chat sidebar head holds only
  * the collapse toggle — keep it compact and end-aligned. */
 .sb-head-railed { height: auto; min-height: 0; padding: 12px 12px 6px; justify-content: space-between; }
-/* Brand icon + "Pervagans" wordmark in the chat sidebar head (links home). */
+/* Brand icon + "Ai workspace" wordmark in the chat sidebar head (links home). */
 .sb-brand-link { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
 .sb-wordmark { font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; color: var(--ink); line-height: 1; white-space: nowrap; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {

@@ -200,14 +200,14 @@ export const I = {
     </svg>
   ),
   // Primary brand mark — uses the rasterized asset shipped at
-  // /public/pervagans-icon.png so the logo is pixel-identical to the brief.
+  // /public/aiworkspace-icon.png so the logo is pixel-identical to the brief.
   // (An earlier SVG approximation lived here but always read as "close, not
   // matching" — the PNG is the canonical version.)
   discLogo: (
     <img
       className="disc-logo"
-      src="/pervagans-icon.png"
-      alt="Pervagans"
+      src="/aiworkspace-icon.png"
+      alt="Ai workspace"
       width={44}
       height={44}
       // The asset has a near-black rounded-square background that merges

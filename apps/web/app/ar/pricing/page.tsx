@@ -3,31 +3,31 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 import PricingPlans from "./PricingPlans";
 
-// واجهة Pervagans لغتان اثنتان لا غير: العربية والإنجليزية (‏Locale في
+// واجهة Ai workspace لغتان اثنتان لا غير: العربية والإنجليزية (‏Locale في
 // app/i18n.ts هو "en" | "ar"). أي نصّ هنا يَعِد بأكثر من ذلك وعدٌ كاذب، وقد
 // سبق أن تسلّل إلى هذه الصفحة ادّعاءٌ بعدد أكبر من اللغات، فلا تُوسِّع العدد.
 export const metadata: Metadata = {
-  // العنوان يمرّ عبر قالب layout.tsx الذي يضيف « · Pervagans»، فالحدّ العملي ~60
+  // العنوان يمرّ عبر قالب layout.tsx الذي يضيف « · Ai workspace»، فالحدّ العملي ~60
   // حرفًا. دعم اللغتين ليس ادّعاء الصفحة الأول، والإمكانات هي ما يُقارَن عليه.
   title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي",
   description:
-    "أسعار Pervagans: ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا. رصيد credits واحد مشترك للعروض والبحث المعمّق والمشاريع والصور.",
+    "أسعار Ai workspace: ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا. رصيد credits واحد مشترك للعروض والبحث المعمّق والمشاريع والصور.",
   alternates: {
     canonical: "/ar/pricing",
     languages: { ar: "/ar/pricing", en: "/pricing", "x-default": "/pricing" },
   },
   openGraph: {
-    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Pervagans",
+    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Ai workspace",
     description:
       "أسعار بسيطة تنمو معك. العروض والبحث المعمّق وProjects وArtifacts في كل خطة. ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا.",
-    url: "https://pervagans.com/ar/pricing",
+    url: "https://aiworkspace.com/ar/pricing",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Pervagans",
+    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Ai workspace",
     description:
       "أسعار بسيطة تنمو معك. ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا.",
   },
@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: "هل تطبيق سطح المكتب مشمول في كل الخطط؟",
-    a: "نعم، وتنزيله مجاني. تطبيق Pervagans لسطح المكتب متاح لـ Windows من صفحة /download بمثبِّت بنقرة واحدة، ويعمل بالحساب نفسه ورصيد credits نفسه. لا يوجد اشتراك منفصل له، ولا فرق في الإمكانات بينه وبين الويب.",
+    a: "نعم، وتنزيله مجاني. تطبيق Ai workspace لسطح المكتب متاح لـ Windows من صفحة /download بمثبِّت بنقرة واحدة، ويعمل بالحساب نفسه ورصيد credits نفسه. لا يوجد اشتراك منفصل له، ولا فرق في الإمكانات بينه وبين الويب.",
   },
   {
     q: "هل يمكنني تغيير خطّتي لاحقًا؟",
@@ -75,17 +75,17 @@ const SCHEMA = {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "https://pervagans.com/ar/pricing#breadcrumb",
+      "@id": "https://aiworkspace.com/ar/pricing#breadcrumb",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "الأسعار", item: "https://pervagans.com/ar/pricing" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "الأسعار", item: "https://aiworkspace.com/ar/pricing" },
       ],
     },
     {
       // شذرة عروض فقط، تُدمج عبر @id في عقدة SoftwareApplication المعرَّفة في
       // التخطيط الجذري، فيرى الزاحف كيانًا واحدًا للمنتج لا نوعين متنازعين
       // على المعرّف نفسه. الأسعار مطابقة لـ backend/internal/billing/plans.go.
-      "@id": "https://pervagans.com/#app",
+      "@id": "https://aiworkspace.com/#app",
       offers: {
         "@type": "AggregateOffer",
         lowPrice: "0",
@@ -99,7 +99,7 @@ const SCHEMA = {
             price: "0",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://pervagans.com/ar/pricing",
+            url: "https://aiworkspace.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -108,7 +108,7 @@ const SCHEMA = {
             price: "20",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://pervagans.com/ar/pricing",
+            url: "https://aiworkspace.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -117,7 +117,7 @@ const SCHEMA = {
             price: "167",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://pervagans.com/ar/pricing",
+            url: "https://aiworkspace.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
         ],
@@ -125,7 +125,7 @@ const SCHEMA = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://pervagans.com/ar/pricing#faq",
+      "@id": "https://aiworkspace.com/ar/pricing#faq",
       inLanguage: "ar",
       mainEntity: FAQ.map((f) => ({
         "@type": "Question",
@@ -184,7 +184,7 @@ export default function ArabicPricingPage() {
             <h2 className="mkt-h2">وحدة واحدة بسيطة لكل استخدامك للذكاء الاصطناعي</h2>
             <p className="mkt-sub">
               بدل مطاردة عدّادات منفصلة للمحادثة والصور والبحث، يستخدم{" "}
-              <bdi dir="ltr" lang="en">Pervagans</bdi> رصيدًا واحدًا مشتركًا، فتعرف دائمًا أين تقف.
+              <bdi dir="ltr" lang="en">Ai workspace</bdi> رصيدًا واحدًا مشتركًا، فتعرف دائمًا أين تقف.
             </p>
           </div>
 
@@ -421,7 +421,7 @@ export default function ArabicPricingPage() {
             <span className="mkt-kicker">الأسئلة الشائعة</span>
             <h2 className="mkt-h2">أسئلة الأسعار، مُجابة</h2>
             <p className="mkt-sub">
-              ما زلت تقارن؟ اعرف المزيد <Link href="/ar/about">عن Pervagans</Link> أو{" "}
+              ما زلت تقارن؟ اعرف المزيد <Link href="/ar/about">عن Ai workspace</Link> أو{" "}
               <Link href="/signup">ابدأ مجانًا</Link> مباشرةً.
             </p>
           </div>

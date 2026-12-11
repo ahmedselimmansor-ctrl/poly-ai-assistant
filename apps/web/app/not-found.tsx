@@ -5,12 +5,12 @@ import { I } from "./icons";
 
 export default function NotFound() {
   // Match the pre-paint locale convention (ui-context persists the raw string
-  // under "pervagans:locale", read in layout.tsx's PRE_PAINT_SCRIPT). Default to
+  // under "aiworkspace:locale", read in layout.tsx's PRE_PAINT_SCRIPT). Default to
   // "en" pre-mount to avoid a flash.
   const [ar, setAr] = useState(false);
   useEffect(() => {
     try {
-      setAr(localStorage.getItem("pervagans:locale") === "ar");
+      setAr(localStorage.getItem("aiworkspace:locale") === "ar");
     } catch {
       // localStorage unavailable — keep the "en" default.
     }

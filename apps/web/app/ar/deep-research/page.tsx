@@ -3,13 +3,13 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 
 export const metadata: Metadata = {
-  // العنوان وحده يمرّ عبر قالب layout.tsx («%s · Pervagans»)، فالحدّ العملي
+  // العنوان وحده يمرّ عبر قالب layout.tsx («%s · Ai workspace»)، فالحدّ العملي
   // للعنوان هنا نحو 48 حرفًا كي يبقى المجموع تحت ~60 حرفًا فلا يُقتطع.
   title: "البحث المعمّق: تقرير مُوثَّق لا ردّ محادثة",
   description:
     // حدّ مقتطف نتائج البحث نحو 155 حرفًا. اسم المنتج يظهر مرّة واحدة، والبقية
     // وصف لما يخرج به البحث المعمّق فعلًا: بنية التقرير والاستشهادات والمنصّات.
-    "فعّل البحث المعمّق فيجري Pervagans عدّة عمليات بحث ثم يكتب تقريرًا مهيكلًا: ملخص تنفيذي، وجداول مقارنة، واستشهادات داخل النص. على الويب وعلى Windows.",
+    "فعّل البحث المعمّق فيجري Ai workspace عدّة عمليات بحث ثم يكتب تقريرًا مهيكلًا: ملخص تنفيذي، وجداول مقارنة، واستشهادات داخل النص. على الويب وعلى Windows.",
   alternates: {
     canonical: "/ar/deep-research",
     languages: {
@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "البحث المعمّق في Pervagans: تقرير بحثي مُوثَّق",
+    title: "البحث المعمّق في Ai workspace: تقرير بحثي مُوثَّق",
     description:
       "عدّة عمليات بحث متمايزة، ثم تقرير مهيكل بملخص تنفيذي وجداول مقارنة واستشهادات داخل النص. من صندوق المحادثة نفسه، على الويب وعلى Windows.",
-    url: "https://pervagans.com/ar/deep-research",
+    url: "https://aiworkspace.com/ar/deep-research",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "البحث المعمّق في Pervagans: تقرير بحثي مُوثَّق",
+    title: "البحث المعمّق في Ai workspace: تقرير بحثي مُوثَّق",
     description:
       "زرّ واحد في صندوق المحادثة يحوّل السؤال إلى تقرير مهيكل: ملخص تنفيذي، وجداول مقارنة، واستشهادات داخل النص.",
   },
@@ -41,21 +41,21 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "المنتج", item: "https://pervagans.com/ar/product" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "المنتج", item: "https://aiworkspace.com/ar/product" },
         {
           "@type": "ListItem",
           position: 3,
           name: "البحث المعمّق",
-          item: "https://pervagans.com/ar/deep-research",
+          item: "https://aiworkspace.com/ar/deep-research",
         },
       ],
     },
     {
       "@type": "WebPage",
-      "@id": "https://pervagans.com/ar/deep-research#webpage",
-      url: "https://pervagans.com/ar/deep-research",
-      name: "البحث المعمّق في Pervagans",
+      "@id": "https://aiworkspace.com/ar/deep-research#webpage",
+      url: "https://aiworkspace.com/ar/deep-research",
+      name: "البحث المعمّق في Ai workspace",
       inLanguage: "ar",
       description:
         "البحث المعمّق زرّ في صندوق المحادثة يشغّل عدّة عمليات بحث متمايزة قبل الكتابة، ثم يخرج بتقرير مهيكل: عنوان، وملخص تنفيذي، وأقسام مرتّبة، وخلاصة، مع جداول مقارنة واستشهادات داخل النص.",
@@ -66,7 +66,7 @@ const SCHEMA = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "ما هو البحث المعمّق في Pervagans؟",
+          name: "ما هو البحث المعمّق في Ai workspace؟",
           acceptedAnswer: {
             "@type": "Answer",
             text: "البحث المعمّق زرّ في صندوق المحادثة إلى جوار البحث على الويب. عند تشغيله يجري النموذج عدّة عمليات بحث متمايزة تغطّي أسئلة فرعية ووجهات نظر مختلفة قبل أن يبدأ الكتابة، ثم يجمع ما وجده في تقرير واحد مهيكل بدل ردّ محادثة عابر.",
@@ -117,7 +117,7 @@ const SCHEMA = {
           name: "أين يمكنني تشغيله؟",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "على الويب في pervagans.com، وفي تطبيق سطح المكتب لنظام Windows الذي يفتح مساحة العمل نفسها في نافذة مستقلّة ويحدّث نفسه تلقائيًّا. التنزيل من صفحة /download.",
+            text: "على الويب في aiworkspace.com، وفي تطبيق سطح المكتب لنظام Windows الذي يفتح مساحة العمل نفسها في نافذة مستقلّة ويحدّث نفسه تلقائيًّا. التنزيل من صفحة /download.",
           },
         },
       ],
@@ -140,7 +140,7 @@ export default function ArabicDeepResearchPage() {
             <span className="mkt-eyebrow">البحث المعمّق · داخل مساحة العمل</span>
             <h1 className="mkt-h1">تقرير بحثي مُحكم، من صندوق المحادثة نفسه</h1>
             <p className="mkt-lede">
-              شغّل البحث المعمّق، فيجري <bdi dir="ltr" lang="en">Pervagans</bdi> عدّة عمليات بحث
+              شغّل البحث المعمّق، فيجري <bdi dir="ltr" lang="en">Ai workspace</bdi> عدّة عمليات بحث
               متمايزة تغطّي أسئلة فرعية ووجهات نظر مختلفة قبل أن يكتب حرفًا واحدًا،
               ثم يجمعها في تقرير مهيكل: عنوان، و«ملخص تنفيذي» يضع الخلاصة أولًا،
               وأقسام مرتّبة، و«الخلاصة».
@@ -430,7 +430,7 @@ export default function ArabicDeepResearchPage() {
                   على الويب، وفي نافذة سطح المكتب
                 </h3>
                 <p className="mkt-sub" style={{ marginTop: 12 }}>
-                  افتح <bdi dir="ltr" lang="en">pervagans.com</bdi> في المتصفّح، أو ثبّت تطبيق سطح المكتب
+                  افتح <bdi dir="ltr" lang="en">aiworkspace.com</bdi> في المتصفّح، أو ثبّت تطبيق سطح المكتب
                   لنظام <bdi dir="ltr" lang="en">Windows</bdi> فتحصل على مساحة العمل نفسها في نافذة مستقلّة
                   بلا شريط متصفّح، ويحدّث نفسه تلقائيًّا.
                 </p>
@@ -505,7 +505,7 @@ export default function ArabicDeepResearchPage() {
               CSS reset فهامش UA الافتراضي كان سيفتح فجوة داخل اللوحة. */}
           <div className="mkt-faq" style={{ marginTop: 32 }}>
             <details className="mkt-faq-item">
-              <summary><span>ما هو البحث المعمّق في <bdi dir="ltr" lang="en">Pervagans</bdi>؟</span></summary>
+              <summary><span>ما هو البحث المعمّق في <bdi dir="ltr" lang="en">Ai workspace</bdi>؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
                   زرّ في صندوق المحادثة إلى جوار البحث على الويب. عند تشغيله يجري
@@ -572,7 +572,7 @@ export default function ArabicDeepResearchPage() {
               <summary><span>أين يمكنني تشغيله؟</span></summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  على الويب في <bdi dir="ltr" lang="en">pervagans.com</bdi>، وفي تطبيق سطح المكتب
+                  على الويب في <bdi dir="ltr" lang="en">aiworkspace.com</bdi>، وفي تطبيق سطح المكتب
                   لنظام <bdi dir="ltr" lang="en">Windows</bdi> الذي يفتح مساحة العمل نفسها في نافذة
                   مستقلّة ويحدّث نفسه تلقائيًّا. التنزيل من{" "}
                   <Link href="/download" hrefLang="en" lang="en" style={{ color: "var(--cyan)" }}>

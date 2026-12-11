@@ -1,4 +1,4 @@
-# Pervagans AI — Web
+# Ai workspace — Web
 
 The Next.js 14 (App Router) dashboard. This is the canonical client — the
 Desktop app loads the deployed version of this app inside a native shell.
@@ -24,7 +24,7 @@ npm run build        # produces .next/standalone/
 
 ```bash
 # Image is built by infra/k8s/build-and-push.sh and rolled out via the
-# Helm chart in infra/helm/pervagans (deployment name stays `frontend`
+# Helm chart in infra/helm/aiworkspace (deployment name stays `frontend`
 # for backwards compatibility).
 docker build -t ghcr.io/<org>/frontend:latest -f Dockerfile .
 ```

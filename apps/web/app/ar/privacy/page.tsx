@@ -12,24 +12,24 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "سياسة الخصوصية: كيف نتعامل مع بياناتك",
   description:
-    "كيف يجمع Pervagans بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
+    "كيف يجمع Ai workspace بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
   alternates: {
     canonical: "/ar/privacy",
     languages: { ar: "/ar/privacy", en: "/privacy", "x-default": "/privacy" },
   },
   openGraph: {
-    title: "سياسة الخصوصية · Pervagans",
+    title: "سياسة الخصوصية · Ai workspace",
     description:
-      "كيف يجمع Pervagans بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
-    url: "https://pervagans.com/ar/privacy",
+      "كيف يجمع Ai workspace بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
+    url: "https://aiworkspace.com/ar/privacy",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
-    title: "سياسة الخصوصية · Pervagans",
+    title: "سياسة الخصوصية · Ai workspace",
     description:
-      "كيف يجمع Pervagans بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
+      "كيف يجمع Ai workspace بياناتك ويستخدمها ويحميها على الويب وفي تطبيق أندرويد: مزوّدو نماذج الذكاء الاصطناعي، ومعالجة المدفوعات، والاحتفاظ بالبيانات، وحذف الحساب، وحقوق الخصوصية، والأمان.",
   },
 };
 
@@ -39,19 +39,19 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "سياسة الخصوصية", item: "https://pervagans.com/ar/privacy" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "سياسة الخصوصية", item: "https://aiworkspace.com/ar/privacy" },
       ],
     },
     {
       "@type": "WebPage",
       name: "سياسة الخصوصية",
-      url: "https://pervagans.com/ar/privacy",
+      url: "https://aiworkspace.com/ar/privacy",
       inLanguage: "ar",
       description:
-        "كيف يجمع Pervagans، وهو مساحة عمل بالذكاء الاصطناعي بالعربية والإنجليزية، معلوماتك الشخصية ويستخدمها ويشاركها ويحميها على الويب وفي تطبيق أندرويد (com.pervagans.app).",
-      isPartOf: { "@type": "WebSite", name: "Pervagans", url: "https://pervagans.com/" },
-      publisher: { "@type": "Organization", name: "Pervagans", url: "https://pervagans.com/" },
+        "كيف يجمع Ai workspace، وهو مساحة عمل بالذكاء الاصطناعي بالعربية والإنجليزية، معلوماتك الشخصية ويستخدمها ويشاركها ويحميها على الويب وفي تطبيق أندرويد (com.aiworkspace.app).",
+      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
+      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
       dateModified: "2026-08-05",
     },
   ],
@@ -85,7 +85,7 @@ export default function ArabicPrivacyPage() {
                   <ol>
                     <li><a href="#introduction">مقدّمة</a></li>
                     <li><a href="#information-we-collect">المعلومات التي نجمعها</a></li>
-                    <li><a href="#mobile-app">تطبيق أندرويد من Pervagans</a></li>
+                    <li><a href="#mobile-app">تطبيق أندرويد من Ai workspace</a></li>
                     <li><a href="#how-we-use-information">كيف نستخدم المعلومات</a></li>
                     <li><a href="#ai-model-providers">مزوّدو نماذج الذكاء الاصطناعي</a></li>
                     <li><a href="#payments">المدفوعات</a></li>
@@ -106,22 +106,22 @@ export default function ArabicPrivacyPage() {
             <div className="mkt-doc-card mkt-legal">
             <h2 className="mkt-h2" id="introduction">مقدّمة</h2>
             <p>
-              توضّح سياسة الخصوصية هذه كيف يجمع <bdi dir="ltr" lang="en">Pervagans</bdi> (&laquo;Pervagans&raquo;،
+              توضّح سياسة الخصوصية هذه كيف يجمع <bdi dir="ltr" lang="en">Ai workspace</bdi> (&laquo;Ai workspace&raquo;،
               &laquo;نحن&raquo; أو &laquo;لنا&raquo;) معلوماتك الشخصية ويستخدمها ويشاركها
               ويحميها عند استخدامك لموقعنا على{" "}
-              <Link href="/"><bdi dir="ltr" lang="en">pervagans.com</bdi></Link>، وتطبيقنا على أندرويد، والخدمات المرتبطة بهما (يُشار إليها معًا بـ
-              &laquo;الخدمة&raquo;). <bdi dir="ltr" lang="en">Pervagans</bdi> هو مساحة عمل موحّدة بالذكاء الاصطناعي
+              <Link href="/"><bdi dir="ltr" lang="en">aiworkspace.com</bdi></Link>، وتطبيقنا على أندرويد، والخدمات المرتبطة بهما (يُشار إليها معًا بـ
+              &laquo;الخدمة&raquo;). <bdi dir="ltr" lang="en">Ai workspace</bdi> هو مساحة عمل موحّدة بالذكاء الاصطناعي
               بالعربية والإنجليزية (بدعم كامل للكتابة من اليمين إلى اليسار)، وتوفّر
               محادثة متعدّدة النماذج عبر أبرز النماذج النصّية (مع البحث على الويب والبحث المعمّق
               والإجابات المرفقة بالمصادر)، ومشاريع <bdi dir="ltr" lang="en">Projects</bdi> بمعرفة مؤسَّسة على ملفاتك وذاكرة،
               وتوليدًا مدمجًا للصور، وعروضًا تقديمية بالذكاء الاصطناعي.
             </p>
             <p>
-              وتتوفّر الخدمة عبر متصفّحك وعبر تطبيق <bdi dir="ltr" lang="en">Pervagans</bdi> الأصلي لأندرويد (الحزمة{" "}
-              <bdi dir="ltr" lang="en">com.pervagans.app</bdi>) المنشور على <bdi dir="ltr" lang="en">Google Play</bdi>. وتغطّي هذه السياسة
+              وتتوفّر الخدمة عبر متصفّحك وعبر تطبيق <bdi dir="ltr" lang="en">Ai workspace</bdi> الأصلي لأندرويد (الحزمة{" "}
+              <bdi dir="ltr" lang="en">com.aiworkspace.app</bdi>) المنشور على <bdi dir="ltr" lang="en">Google Play</bdi>. وتغطّي هذه السياسة
               الاثنين معًا: فهما يتشاركان الحساب نفسه والخادم نفسه، لذا ينطبق كل ما يلي أيًّا كانت
               الطريقة التي تصل بها إلينا. ويوضّح قسم{" "}
-              <a href="#mobile-app">تطبيق أندرويد من Pervagans</a> ما يخصّ التطبيق تحديدًا.
+              <a href="#mobile-app">تطبيق أندرويد من Ai workspace</a> ما يخصّ التطبيق تحديدًا.
             </p>
             <p>
               بإنشائك حسابًا أو استخدامك للخدمة، فإنك توافق على الممارسات الموضّحة في هذه
@@ -163,11 +163,11 @@ export default function ArabicPrivacyPage() {
               </li>
             </ul>
 
-            <h2 className="mkt-h2" id="mobile-app">تطبيق أندرويد من <bdi dir="ltr" lang="en">Pervagans</bdi></h2>
+            <h2 className="mkt-h2" id="mobile-app">تطبيق أندرويد من <bdi dir="ltr" lang="en">Ai workspace</bdi></h2>
             <p>
-              تطبيق أندرويد (<bdi dir="ltr" lang="en">com.pervagans.app</bdi>) تطبيق أصلي يتّصل بالخادم نفسه الذي
+              تطبيق أندرويد (<bdi dir="ltr" lang="en">com.aiworkspace.app</bdi>) تطبيق أصلي يتّصل بالخادم نفسه الذي
               يخدم الموقع. وينطبق عليه كل ما سبق؛ ويصف هذا القسم ما يخصّ استخدام{" "}
-              <bdi dir="ltr" lang="en">Pervagans</bdi> على جهاز أندرويد تحديدًا.
+              <bdi dir="ltr" lang="en">Ai workspace</bdi> على جهاز أندرويد تحديدًا.
             </p>
             <ul>
               <li>
@@ -178,7 +178,7 @@ export default function ArabicPrivacyPage() {
                 المُتحقَّق منه نقرأ عنوان البريد الإلكتروني لحسابك على <bdi dir="ltr" lang="en">Google</bdi>، وما إذا كانت{" "}
                 <bdi dir="ltr" lang="en">Google</bdi> قد تحقّقت من هذا العنوان، واسمك، ومعرّف الحساب الثابت لدى{" "}
                 <bdi dir="ltr" lang="en">Google</bdi>؛ ونخزّن عنوان البريد الإلكتروني ومعرّف الحساب والاسم لإنشاء حسابك
-                على <bdi dir="ltr" lang="en">Pervagans</bdi> أو العثور عليه. ولا نتلقّى كلمة مرور <bdi dir="ltr" lang="en">Google</bdi> الخاصة بك
+                على <bdi dir="ltr" lang="en">Ai workspace</bdi> أو العثور عليه. ولا نتلقّى كلمة مرور <bdi dir="ltr" lang="en">Google</bdi> الخاصة بك
                 إطلاقًا، ولا نطلب الوصول إلى <bdi dir="ltr" lang="en">Gmail</bdi> أو <bdi dir="ltr" lang="en">Drive</bdi> أو جهات الاتصال أو أي خدمة
                 أخرى من خدمات <bdi dir="ltr" lang="en">Google</bdi>. ويمكنك بدلًا من ذلك تسجيل الدخول ببريد إلكتروني وكلمة
                 مرور.
@@ -192,7 +192,7 @@ export default function ArabicPrivacyPage() {
               <li>
                 <strong>الصور التي تحفظها في معرضك.</strong> عند حفظك أو مشاركتك صورة مولَّدة،
                 ينزّلها التطبيق عبر اتصالك المسجَّل الدخول ويكتبها في معرض جهازك (ضمن{" "}
-                <bdi dir="ltr" lang="en">Pictures/Pervagans</bdi>) أو يسلّمها للتطبيق الذي تختار المشاركة معه. وتصبح هذه
+                <bdi dir="ltr" lang="en">Pictures/Ai workspace</bdi>) أو يسلّمها للتطبيق الذي تختار المشاركة معه. وتصبح هذه
                 الملفات ملكك وملك جهازك؛ فنحن لا نقرأها مجدّدًا ولا نفحص معرض صورك إطلاقًا.
               </li>
               <li>
@@ -259,7 +259,7 @@ export default function ArabicPrivacyPage() {
             </p>
             <p>
               عند إجرائك عملية شراء، تُجمَع تفاصيل الدفع الخاصة بك (مثل معلومات البطاقة)
-              وتُعالَج مباشرةً لدى معالج المدفوعات لدينا، وليس لدى <bdi dir="ltr" lang="en">Pervagans</bdi>. نحن لا نخزّن
+              وتُعالَج مباشرةً لدى معالج المدفوعات لدينا، وليس لدى <bdi dir="ltr" lang="en">Ai workspace</bdi>. نحن لا نخزّن
               أرقام بطاقات الدفع الكاملة الخاصة بك. وتخضع طريقة تعامل المعالج مع معلوماتك
               لسياسة الخصوصية الخاصة به. ونتلقّى من المعالج معلومات محدودة متعلّقة بالفوترة
               (مثل خطّتك وحالة المعاملة والبلد المستخدَم لأغراض ضريبية) كي نتمكّن من إدارة
@@ -281,7 +281,7 @@ export default function ArabicPrivacyPage() {
               </li>
               <li>
                 <strong>الجوانب القانونية والأمان.</strong> عند الحاجة إلى الامتثال للقانون
-                المعمول به أو للإجراءات القانونية أو الطلبات الحكومية، أو لحماية حقوق <bdi dir="ltr" lang="en">Pervagans</bdi>{" "}
+                المعمول به أو للإجراءات القانونية أو الطلبات الحكومية، أو لحماية حقوق <bdi dir="ltr" lang="en">Ai workspace</bdi>{" "}
                 أو مستخدمينا أو الآخرين أو ممتلكاتهم أو سلامتهم.
               </li>
               <li>
@@ -303,7 +303,7 @@ export default function ArabicPrivacyPage() {
 
             <h2 className="mkt-h2" id="account-deletion">حذف حسابك</h2>
             <p>
-              يمكنك أن تطلب منّا حذف حسابك على <bdi dir="ltr" lang="en">Pervagans</bdi> وبياناته في أي وقت، سواء
+              يمكنك أن تطلب منّا حذف حسابك على <bdi dir="ltr" lang="en">Ai workspace</bdi> وبياناته في أي وقت، سواء
               سجّلت عبر الويب أو عبر تطبيق أندرويد. ويُتلف حذف الحساب الحسابَ نفسه والمحتوى
               المرتبط به (محادثاتك ومشاريعك وملفاتها وصورك المولَّدة وعروضك التقديمية)، ولا يمكن
               التراجع عنه. أمّا إزالة التطبيق فلا تحذف حسابك؛ إنما تزيل ما كان مخزَّنًا على الجهاز
@@ -335,7 +335,7 @@ export default function ArabicPrivacyPage() {
             </ul>
             <p>
               لممارسة أيٍّ من هذه الحقوق، تواصل معنا على{" "}
-              <a href="mailto:support@pervagans.com"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>. وسنردّ ضمن
+              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>. وسنردّ ضمن
               المُدد التي يفرضها القانون المعمول به، وقد نحتاج إلى التحقّق من هويتك. ولك أيضًا
               الحق في تقديم شكوى إلى سلطة حماية البيانات المحلية لديك.
             </p>
@@ -359,7 +359,7 @@ export default function ArabicPrivacyPage() {
 
             <h2 className="mkt-h2" id="international-transfers">عمليات النقل الدولية</h2>
             <p>
-              يعمل <bdi dir="ltr" lang="en">Pervagans</bdi> على نطاق عالمي، وقد يكون مزوّدو الخدمات لدينا، بمن فيهم مزوّدو
+              يعمل <bdi dir="ltr" lang="en">Ai workspace</bdi> على نطاق عالمي، وقد يكون مزوّدو الخدمات لدينا، بمن فيهم مزوّدو
               نماذج الذكاء الاصطناعي ومعالج المدفوعات، متواجدين في بلدان غير بلدك. وهذا يعني أنّ
               معلوماتك قد تُنقَل إلى بلدان تختلف قوانين حماية البيانات فيها عن قوانين
               ولايتك القضائية وتُخزَّن وتُعالَج فيها. وحيثما يُطلَب ذلك، نضع ضمانات مناسبة (مثل
@@ -378,7 +378,7 @@ export default function ArabicPrivacyPage() {
             <p>
               إذا كانت لديك أي أسئلة أو طلبات أو مخاوف بشأن سياسة الخصوصية هذه أو كيفية تعاملنا
               مع معلوماتك، فيرجى التواصل معنا على{" "}
-              <a href="mailto:support@pervagans.com"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>. ولحذف حسابك
+              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>. ولحذف حسابك
               وبياناتك، انظر <Link href="/ar/account-deletion">حذف الحساب</Link>. ويمكنك أيضًا
               الاطلاع على{" "}
               <Link href="/ar/about">معلومات الشركة</Link> و{" "}

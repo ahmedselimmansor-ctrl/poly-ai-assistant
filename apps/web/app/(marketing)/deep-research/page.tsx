@@ -16,17 +16,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Deep Research: Structured, Cited Research Reports · Pervagans",
+    title: "Deep Research: Structured, Cited Research Reports · Ai workspace",
     description:
-      "Turn one toggle on and Pervagans searches several angles, then writes a report with an executive summary, ordered sections and inline citations.",
-    url: "https://pervagans.com/deep-research",
+      "Turn one toggle on and Ai workspace searches several angles, then writes a report with an executive summary, ordered sections and inline citations.",
+    url: "https://aiworkspace.com/deep-research",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deep Research: Structured, Cited Research Reports · Pervagans",
+    title: "Deep Research: Structured, Cited Research Reports · Ai workspace",
     description:
-      "Turn one toggle on and Pervagans searches several angles, then writes a report with an executive summary, ordered sections and inline citations.",
+      "Turn one toggle on and Ai workspace searches several angles, then writes a report with an executive summary, ordered sections and inline citations.",
   },
 };
 
@@ -40,13 +40,13 @@ const SCHEMA = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://pervagans.com/",
+          item: "https://aiworkspace.com/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Deep Research",
-          item: "https://pervagans.com/deep-research",
+          item: "https://aiworkspace.com/deep-research",
         },
       ],
     },
@@ -55,10 +55,10 @@ const SCHEMA = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is Deep Research in Pervagans?",
+          name: "What is Deep Research in Ai workspace?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Deep Research is a toggle in the Pervagans composer, next to web search. With it on, a turn stops behaving like a chat reply and returns a written report instead: a title, an executive summary of 3 to 6 sentences that leads with the bottom line, body sections in a logical order, and a conclusion. Every factual claim carries an inline citation to the source it came from.",
+            text: "Deep Research is a toggle in the Ai workspace composer, next to web search. With it on, a turn stops behaving like a chat reply and returns a written report instead: a title, an executive summary of 3 to 6 sentences that leads with the bottom line, body sections in a logical order, and a conclusion. Every factual claim carries an inline citation to the source it came from.",
           },
         },
         {
@@ -74,7 +74,7 @@ const SCHEMA = {
           name: "How much does a Deep Research run cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "A Deep Research turn costs 3 credits, against 1 credit for an ordinary chat turn. Credits come from the same monthly pool as everything else in Pervagans: 200 credits a month on the Free plan at $0, 1,000 on Pro at $20 a month, and 8,350 on Max at $167 a month.",
+            text: "A Deep Research turn costs 3 credits, against 1 credit for an ordinary chat turn. Credits come from the same monthly pool as everything else in Ai workspace: 200 credits a month on the Free plan at $0, 1,000 on Pro at $20 a month, and 8,350 on Max at $167 a month.",
           },
         },
         {
@@ -114,7 +114,7 @@ const SCHEMA = {
           name: "Does Deep Research work in the desktop app?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Pervagans runs in the browser and as a native Windows desktop app, and Deep Research behaves identically in both. The desktop app loads pervagans.com live, so a product change reaches it without an update step.",
+            text: "Yes. Ai workspace runs in the browser and as a native Windows desktop app, and Deep Research behaves identically in both. The desktop app loads aiworkspace.com live, so a product change reaches it without an update step.",
           },
         },
       ],
@@ -154,7 +154,7 @@ export default function DeepResearchPage() {
             <span className="mkt-eyebrow">Deep Research · one toggle in the composer</span>
             <h1 className="mkt-h1">Ask a hard question, get a research report</h1>
             <p className="mkt-lede">
-              Deep Research sits next to web search in the Pervagans composer.
+              Deep Research sits next to web search in the Ai workspace composer.
               Switch it on and the turn stops behaving like a chat reply: it runs
               several searches across different angles, reads across them, and
               writes a structured report with an executive summary, ordered
@@ -574,7 +574,7 @@ export default function DeepResearchPage() {
             <h2 className="mkt-h2">Research is one of four things you can make</h2>
             <p className="mkt-sub">
               Deep Research shares an account, a credit pool and a set of models
-              with the rest of Pervagans, so a report can turn into a deck, or
+              with the rest of Ai workspace, so a report can turn into a deck, or
               become the grounding for a Project, without leaving the tab.
             </p>
           </div>
@@ -620,7 +620,7 @@ export default function DeepResearchPage() {
 
           <p className="mkt-trust" style={{ textAlign: "center" }}>
             All four run in the browser and in the native Windows desktop app,
-            which loads pervagans.com live so it is current the moment the
+            which loads aiworkspace.com live so it is current the moment the
             product changes. Reports come back in the language you asked in,
             Arabic included, with the summary and conclusion named natively
             (<bdi lang="ar" dir="rtl">ملخص تنفيذي</bdi> and{" "}
@@ -650,10 +650,10 @@ export default function DeepResearchPage() {
               project ships no CSS reset. */}
           <div className="mkt-faq" style={{ marginTop: 32 }}>
             <details className="mkt-faq-item">
-              <summary>What is Deep Research in Pervagans?</summary>
+              <summary>What is Deep Research in Ai workspace?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Deep Research is a toggle in the Pervagans composer, next to
+                  Deep Research is a toggle in the Ai workspace composer, next to
                   web search. With it on, a turn stops behaving like a chat
                   reply and returns a written report instead: a title, an
                   executive summary of 3 to 6 sentences that leads with the
@@ -684,7 +684,7 @@ export default function DeepResearchPage() {
                 <p style={{ margin: 0 }}>
                   A Deep Research turn costs 3 credits, against 1 credit for an
                   ordinary chat turn. Credits come from the same monthly pool as
-                  everything else in Pervagans: 200 credits a month on the Free
+                  everything else in Ai workspace: 200 credits a month on the Free
                   plan at $0, 1,000 on Pro at $20 a month, and 8,350 on Max at
                   $167 a month.
                 </p>
@@ -738,9 +738,9 @@ export default function DeepResearchPage() {
               <summary>Does it work in the desktop app?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Yes. Pervagans runs in the browser and as a native Windows
+                  Yes. Ai workspace runs in the browser and as a native Windows
                   desktop app, and Deep Research behaves identically in both.
-                  The desktop app loads pervagans.com live, so a product change
+                  The desktop app loads aiworkspace.com live, so a product change
                   reaches it without an update step.
                 </p>
               </div>

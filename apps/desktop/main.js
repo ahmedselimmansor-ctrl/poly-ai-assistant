@@ -1,13 +1,13 @@
-// Pervagans Desktop — hardened Electron shell around https://pervagans.com.
+// Ai workspace Desktop — hardened Electron shell around https://aiworkspace.com.
 //
 // Design notes (see apps/desktop/README.md for the full rationale):
-//   * A single persistent session ("persist:pervagans") so the login cookie
+//   * A single persistent session ("persist:aiworkspace") so the login cookie
 //     survives restarts and is shared by the main window AND any OAuth/checkout
 //     child window — so the Set-Cookie always lands in the app, never the
 //     system browser.
 //   * The User-Agent is the default Chrome UA with the "Electron" token
 //     stripped (Google blocks "disallowed_useragent" otherwise) and a
-//     " PervagansDesktop/<v>" token APPENDED so the server can detect the app.
+//     " AiWorkspaceDesktop/<v>" token APPENDED so the server can detect the app.
 //   * Navigation is locked to our own host + the OAuth/checkout providers via
 //     URL-parsed host checks (never string.startsWith). Everything else opens
 //     in the user's real browser.
@@ -20,15 +20,15 @@ const fs = require("fs");
 const windowStateKeeper = require("electron-window-state");
 const { autoUpdater } = require("electron-updater");
 
-const APP_URL = "https://pervagans.com";
+const APP_URL = "https://aiworkspace.com";
 const BG = "#0b0a13"; // aurora-dark base (tokens.css --bg) — kills the white first-paint flash
 const BG_LIGHT = "#fbfbfe"; // tokens.css --bg (light theme)
 const SYMBOL_LIGHT = "#0e0c1a"; // tokens.css --ink (light theme)
 const PRELOAD = path.join(__dirname, "preload.js");
 const SPLASH = path.join(__dirname, "renderer", "splash.html");
 const OFFLINE = path.join(__dirname, "renderer", "offline.html");
-const UPDATE_FEED = "https://pervagans.com/api/desktop/latest.json";
-const DEEP_LINK_SCHEME = "pervagans";
+const UPDATE_FEED = "https://aiworkspace.com/api/desktop/latest.json";
+const DEEP_LINK_SCHEME = "aiworkspace";
 // Height of the custom title-bar strip. MUST stay in sync with the same value
 // in preload.js (--pv-titlebar), which offsets the known full-width top bars
 // and paints the draggable region under the native overlay window controls.
@@ -54,7 +54,7 @@ const SIGNED_BUILD = true;
 const DEFAULT_W = 1280, DEFAULT_H = 832;
 
 // Hosts allowed to render INSIDE the app window.
-const INTERNAL_HOSTS = ["pervagans.com"];
+const INTERNAL_HOSTS = ["aiworkspace.com"];
 // OAuth / checkout providers: allowed in-app (must share our session cookie),
 // but never treated as "our" content. Split into EXACT vs SUFFIX matching so we
 // don't over-allow: a bare "google.com"/"github.com" with suffix matching would
@@ -99,10 +99,10 @@ const authPopups = new WeakSet();
 // "any-https" navigation allowance in guardNav.
 const checkoutPopups = new WeakSet();
 
-// ── URL helpers (parse the host, never startsWith — pervagans.com.evil.com) ──
+// ── URL helpers (parse the host, never startsWith — aiworkspace.com.evil.com) ──
 function hostOf(url) {
   try {
-    // Strip a trailing dot (a syntactically valid FQDN, e.g. "pervagans.com.")
+    // Strip a trailing dot (a syntactically valid FQDN, e.g. "aiworkspace.com.")
     // so it isn't treated as a different, unrecognized host.
     return new URL(url).hostname.toLowerCase().replace(/\.$/, "");
   } catch {
@@ -152,9 +152,9 @@ function openExternal(u) {
   if (isSafeExternalScheme(u)) setImmediate(() => shell.openExternal(u).catch(() => {}));
 }
 
-// ── Deep links (pervagans://…) ────────────────────────────────────────────
+// ── Deep links (aiworkspace://…) ────────────────────────────────────────────
 // Registered as the default handler for the custom scheme so the OS routes
-// pervagans:// links here. Safe to call before/after ready.
+// aiworkspace:// links here. Safe to call before/after ready.
 try { app.setAsDefaultProtocolClient(DEEP_LINK_SCHEME); } catch (_) {}
 
 function extractDeepLink(argv) {
@@ -163,12 +163,12 @@ function extractDeepLink(argv) {
   const hit = argv.find((a) => typeof a === "string" && a.toLowerCase().startsWith(prefix));
   return hit || null;
 }
-// Maps pervagans://<rest> to the equivalent https://pervagans.com/<rest> path
+// Maps aiworkspace://<rest> to the equivalent https://aiworkspace.com/<rest> path
 // so a deep link opens the matching in-app view instead of being dropped.
 function deepLinkToAppURL(link) {
   try {
     const rest = link.slice((DEEP_LINK_SCHEME + "://").length);
-    const target = new URL("https://pervagans.com/" + rest);
+    const target = new URL("https://aiworkspace.com/" + rest);
     return isInternal(target.href) ? target.href : APP_URL;
   } catch {
     return APP_URL;
@@ -206,20 +206,20 @@ function saveTheme(theme) {
   try { fs.writeFileSync(themeFile(), JSON.stringify({ theme })); } catch (_) {}
 }
 
-// Force-pins the taskbar/Alt-Tab title to "Pervagans". preventDefault() alone
+// Force-pins the taskbar/Alt-Tab title to "Ai workspace". preventDefault() alone
 // is documented to block the native title update, but in practice (this
 // Electron version, titleBarStyle:"hidden") the OS-level HWND title still
 // ends up following the page title regardless — so explicitly re-assert it
 // every time as a belt-and-braces fix. Exempts local file:// documents (the
 // offline/crash screen sets its own descriptive <title>, which this would
-// otherwise permanently overwrite back to "Pervagans").
+// otherwise permanently overwrite back to "Ai workspace").
 function wireTitleReassert(win) {
   const wc = win.webContents;
   wc.on("page-title-updated", (e) => {
     e.preventDefault();
     if (win.isDestroyed()) return;
     if (wc.getURL().startsWith("file://")) return;
-    win.setTitle("Pervagans");
+    win.setTitle("Ai workspace");
   });
 }
 
@@ -286,7 +286,7 @@ if (!app.requestSingleInstanceLock()) {
     // link arriving then should still land somewhere instead of being queued
     // with no window ever consuming it.
     // Never target a live OAuth/checkout popup: excluding authPopups and
-    // requiring a genuine internal (pervagans.com) URL means a deep link can't
+    // requiring a genuine internal (aiworkspace.com) URL means a deep link can't
     // loadURL() over an in-flight auth/payment window. If no such window exists,
     // `win` is undefined and we fall through to the pendingDeepLink queue below
     // instead of hijacking a popup.
@@ -359,7 +359,7 @@ app.on("web-contents-created", (_e, contents) => {
       pwc.on("did-navigate", (_e, url) => {
         if (win.isDestroyed()) return;
         const host = hostOf(url);
-        win.setTitle(host ? `Pervagans — ${host}` : "Pervagans");
+        win.setTitle(host ? `Ai workspace — ${host}` : "Ai workspace");
       });
       pwc.on("page-title-updated", (e) => e.preventDefault());
       // The broad "any-https" allowance in guardNav exists only for the
@@ -376,17 +376,17 @@ app.on("web-contents-created", (_e, contents) => {
         if (!isInternal(url) && !isAuth(url)) { hasLeftAuth = true; return; }
         if (hasLeftAuth) { authPopups.delete(pwc); checkoutPopups.delete(pwc); }
       });
-      // Auth/checkout popup: don't redirect it into the main pervagans.com
+      // Auth/checkout popup: don't redirect it into the main aiworkspace.com
       // app mid-flow (that would strand/confuse an in-progress OAuth or
       // 3-DS redirect in a tiny 520x700 window with no titlebar chrome) —
       // just close it and let the user retry the action from the main window.
       wireLoadResilience(win, () => { if (!win.isDestroyed()) win.close(); });
     } else if (isInternal(details.url)) {
-      // A second, full same-origin Pervagans window — give it the exact same
+      // A second, full same-origin Ai workspace window — give it the exact same
       // chrome behavior as the main window: title pin, fullscreen sync, and
       // an offline-screen fallback instead of a dead/blank window on a
       // failed load or renderer crash.
-      win.setTitle("Pervagans");
+      win.setTitle("Ai workspace");
       wireTitleReassert(win);
       wireFullscreenSync(win);
       wireLoadResilience(win);
@@ -402,7 +402,7 @@ app.on("web-contents-created", (_e, contents) => {
   contents.setWindowOpenHandler(({ url }) => {
     if (wantsExternalBrowser(url)) { openExternal(url); return { action: "deny" }; }
     if (isInternal(url)) {
-      // Our own target=_blank / window.open — open a real second Pervagans
+      // Our own target=_blank / window.open — open a real second Ai workspace
       // window with the same chrome-free titlebar and a sane default size.
       // minWidth/minHeight matches the main window (940x640) so this window
       // can never cross the web app's own ~880-920px mobile/off-canvas
@@ -414,7 +414,7 @@ app.on("web-contents-created", (_e, contents) => {
         action: "allow",
         overrideBrowserWindowOptions: {
           width: 1180, height: 800, minWidth: 940, minHeight: 640,
-          show: false, backgroundColor: bgForTheme(currentTheme), title: "Pervagans", titleBarStyle: "hidden",
+          show: false, backgroundColor: bgForTheme(currentTheme), title: "Ai workspace", titleBarStyle: "hidden",
           titleBarOverlay: overlayForTheme(currentTheme),
           webPreferences: {
             preload: PRELOAD, session: pvSession, contextIsolation: true, sandbox: true, nodeIntegration: false,
@@ -460,7 +460,7 @@ app.on("web-contents-created", (_e, contents) => {
     if (ctrl && input.shift && key === "r") { contents.reloadIgnoringCache(); return done(); }
     if ((ctrl && input.shift && key === "i") || key === "f12") {
       // DevTools only in a dev build — a packaged build must not expose a
-      // console over the authenticated pervagans.com session.
+      // console over the authenticated aiworkspace.com session.
       if (!app.isPackaged) {
         // The splash window has no useful content to inspect and no titlebar
         // chrome to speak of — skip it so F12 there doesn't dock DevTools onto
@@ -498,7 +498,7 @@ app.on("web-contents-created", (_e, contents) => {
       // Ctrl+W must NOT close the primary window: it's effectively the whole app
       // (closing it quits on Windows) and tearing it down would abandon in-flight
       // composer/chat SSE streams and dictation. Only close secondary/popup
-      // windows (a second Pervagans window, an OAuth/checkout popup).
+      // windows (a second Ai workspace window, an OAuth/checkout popup).
       if (win && win !== mainWindow) win.close();
       return done();
     }
@@ -523,14 +523,14 @@ app.on("child-process-gone", (_e, details) => {
 
 // ── Startup ──────────────────────────────────────────────────────────────────
 function onReady() {
-  app.setAppUserModelId("com.pervagans.desktop"); // native Windows toast identity
+  app.setAppUserModelId("com.aiworkspace.desktop"); // native Windows toast identity
 
   // Seed the theme from the last session BEFORE any window is created, so the
   // first paint (backgroundColor) and the native titlebar overlay match the
   // user's saved light/dark choice instead of always flashing dark.
   currentTheme = loadSavedTheme();
 
-  pvSession = session.fromPartition("persist:pervagans");
+  pvSession = session.fromPartition("persist:aiworkspace");
   // The interface is English and Arabic only — scope the built-in spellchecker
   // to those two languages explicitly rather than leaving it to fall back to
   // the system locale list (which could silently trigger dictionary downloads
@@ -541,9 +541,9 @@ function onReady() {
   // OAuth works), append our own detectable token.
   const base = app.userAgentFallback
     .replace(/\sElectron\/[^\s]+/i, "")
-    .replace(/\sPervagans\/[^\s]+/i, "")
-    .replace(/\spervagans-desktop\/[^\s]+/i, "");
-  app.userAgentFallback = `${base} PervagansDesktop/${app.getVersion()}`;
+    .replace(/\sAi workspace\/[^\s]+/i, "")
+    .replace(/\saiworkspace-desktop\/[^\s]+/i, "");
+  app.userAgentFallback = `${base} AiWorkspaceDesktop/${app.getVersion()}`;
 
   // Default-deny permissions; allow only a small set, only for our origin.
   // "fullscreen" gates the Fullscreen API (Presentation/Cinema Studio's
@@ -566,7 +566,7 @@ function onReady() {
 
   // Baseline CSP floor for our OWN documents. The web app is expected to ship
   // its own Content-Security-Policy; this only adds a conservative anti-
-  // clickjacking floor (frame-ancestors 'self') when a pervagans.com response
+  // clickjacking floor (frame-ancestors 'self') when a aiworkspace.com response
   // ships NONE, so a shell load can never be framed by a hostile embedder.
   // Deliberately narrow: it never overrides an existing CSP (the app's own
   // policy always wins) and never touches third-party auth/checkout responses,
@@ -581,10 +581,10 @@ function onReady() {
   });
 
   app.setAboutPanelOptions({
-    applicationName: "Pervagans",
+    applicationName: "Ai workspace",
     applicationVersion: app.getVersion(),
     version: app.getVersion(),
-    copyright: "© 2026 Pervagans",
+    copyright: "© 2026 Ai workspace",
     website: APP_URL,
   });
 
@@ -690,9 +690,9 @@ function createMainWindow(state, initialURL, savedMaximized) {
 
   mainWindow = new BrowserWindow({
     x, y, width, height,
-    minWidth: minW, minHeight: minH, show: false, backgroundColor: bgForTheme(currentTheme), title: "Pervagans",
+    minWidth: minW, minHeight: minH, show: false, backgroundColor: bgForTheme(currentTheme), title: "Ai workspace",
     icon: app.isPackaged ? undefined : path.join(__dirname, "build", "icon.ico"),
-    // Chrome-free window: hide the native title bar (no "Pervagans: Arabic &
+    // Chrome-free window: hide the native title bar (no "Ai workspace: Arabic &
     // English AI…" caption text) while KEEPING the resizable frame + OS
     // snapping. On Windows titleBarOverlay draws the min/max/close buttons
     // back as a themed overlay in the top-right corner; the preload injects a
@@ -717,7 +717,7 @@ function createMainWindow(state, initialURL, savedMaximized) {
   if (savedMaximized && !state.isMaximized) mainWindow.maximize();
 
   const wc = mainWindow.webContents;
-  // Keep the taskbar / Alt-Tab label a stable "Pervagans" instead of letting
+  // Keep the taskbar / Alt-Tab label a stable "Ai workspace" instead of letting
   // the page's long <title> drive it.
   wireTitleReassert(mainWindow);
   wireFullscreenSync(mainWindow);
@@ -807,7 +807,7 @@ function revealMain() {
 
 // ── Auto-update (electron-updater over the electron-builder `generic` feed) ────
 // In a PACKAGED build electron-updater reads app-update.yml (generated from the
-// `publish` config in package.json) and polls https://pervagans.com/download/
+// `publish` config in package.json) and polls https://aiworkspace.com/download/
 // latest.yml. It downloads a newer installer in the background and installs it
 // on the next quit; the user is also offered an immediate restart via a click
 // notification. It becomes fully live once the release artifacts (latest.yml +
@@ -846,7 +846,7 @@ function setupAutoUpdater() {
         const v = info && info.version ? ` ${info.version}` : "";
         updateNotification = new Notification({
           title: "Update ready",
-          body: `Pervagans${v} downloaded — click to restart and install.`,
+          body: `Ai workspace${v} downloaded — click to restart and install.`,
         });
         updateNotification.on("click", () => { try { autoUpdater.quitAndInstall(); } catch { /* noop */ } });
         updateNotification.show();
@@ -887,9 +887,9 @@ async function legacyUpdateNotify() {
       updateNotification = new Notification({
         title: "Update available",
         body: (data.notes && String(data.notes).trim()) ||
-          `Pervagans ${data.version} is ready — click to download the latest version.`,
+          `Ai workspace ${data.version} is ready — click to download the latest version.`,
       });
-      updateNotification.on("click", () => openExternal("https://pervagans.com/download/windows"));
+      updateNotification.on("click", () => openExternal("https://aiworkspace.com/download/windows"));
       updateNotification.show();
     }
   } catch { /* offline / feed missing / timed out — never block startup */ }

@@ -10,7 +10,7 @@
 -- wrong password.
 --
 -- google_sub, not email, is the primary link: if a user's Google email ever
--- changes, their Pervagans account (and every owned chat/space/asset row via
+-- changes, their Ai workspace account (and every owned chat/space/asset row via
 -- the existing user_id FKs) stays put.
 
 ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;

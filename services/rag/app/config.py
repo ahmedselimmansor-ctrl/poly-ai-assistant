@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     # asyncpg driver. Alembic rewrites this to psycopg for its sync engine
     # (see migrations/env.py) so one env var drives both.
     database_url: str = Field(
-        default="postgresql+asyncpg://postgres:dev@localhost:55432/pervagans_rag"
+        default="postgresql+asyncpg://postgres:dev@localhost:55432/aiworkspace_rag"
     )
     db_pool_size: int = 10
     db_max_overflow: int = 5

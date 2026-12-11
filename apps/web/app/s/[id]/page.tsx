@@ -9,7 +9,7 @@ import { share as shareApi } from "../../lib/api";
 import SharedAnswerSkeleton from "./SharedAnswerSkeleton";
 
 // /s/<id> — a public, read-only snapshot of one answer (P4 viral loop). Opens
-// with NO account; "Remix in Pervagans" bounces the visitor into the home
+// with NO account; "Remix in Ai workspace" bounces the visitor into the home
 // trial dashboard ("/"), and a CTA invites sign-up. Renders chrome-free
 // (AppShell PUBLIC_ROUTE).
 export default function SharedAnswerPage() {
@@ -50,7 +50,7 @@ export default function SharedAnswerPage() {
   return (
     <div dir={ar ? "rtl" : "ltr"} className="share-aurora" style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", paddingBlock: "clamp(24px,6vw,40px)", paddingInline: "max(clamp(12px,4vw,20px), env(safe-area-inset-left)) max(clamp(12px,4vw,20px), env(safe-area-inset-right))", gap: 24 }}>
       <div className="share-rise" style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "clamp(280px, calc(100vw - 40px), 760px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "clamp(8px, 2vw, 12px)" }}>
-        <Link href="/" className="share-wordmark" style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", textDecoration: "none" }}>Pervagans</Link>
+        <Link href="/" className="share-wordmark" style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", textDecoration: "none" }}>Ai workspace</Link>
         <Link href="/signup" className="share-link" style={{ fontSize: 13, color: "var(--ink-2)", textDecoration: "none" }}>{ar ? "إنشاء حساب" : "Sign up"}</Link>
       </div>
 
@@ -58,7 +58,7 @@ export default function SharedAnswerPage() {
         <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "clamp(280px, calc(100vw - 40px), 760px)", textAlign: "center", color: "var(--ink-2)", marginTop: 40 }}>
           <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(20px, 6vw, 28px)", color: "var(--ink)" }}>{ar ? "الصفحة غير موجودة" : "Not found"}</h1>
           <p>{ar ? "هذا الرابط منتهي أو غير صحيح." : "This shared link is invalid or expired."}</p>
-          <Link href="/" style={{ color: "var(--cyan)" }}>{ar ? "جرّب Pervagans" : "Try Pervagans"}</Link>
+          <Link href="/" style={{ color: "var(--cyan)" }}>{ar ? "جرّب Ai workspace" : "Try Ai workspace"}</Link>
         </div>
       ) : loadError ? (
         <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "clamp(280px, calc(100vw - 40px), 760px)", textAlign: "center", color: "var(--ink-2)", marginTop: 40 }}>
@@ -77,7 +77,7 @@ export default function SharedAnswerPage() {
           <div className="share-rise" style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "clamp(280px, calc(100vw - 40px), 760px)", animationDelay: "80ms" }}>
             <div className="share-sheet">
               <div style={{ display: "flex", flexDirection: "column", gap: 6, textAlign: ar ? "right" : "left", marginBottom: data.title ? 14 : 0 }}>
-                <span style={{ fontSize: 12, color: "var(--muted-2)" }}>{ar ? "إجابة مُشاركة من Pervagans" : "A shared Pervagans answer"}</span>
+                <span style={{ fontSize: 12, color: "var(--muted-2)" }}>{ar ? "إجابة مُشاركة من Ai workspace" : "A shared Ai workspace answer"}</span>
                 {data.title && (
                   <h1 dir="auto" style={{ fontFamily: "var(--serif)", fontSize: "clamp(18px,5vw,36px)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--ink)", overflowWrap: "anywhere", wordBreak: "break-word" }}>{data.title}</h1>
                 )}
@@ -88,7 +88,7 @@ export default function SharedAnswerPage() {
 
           <div className="share-rise" style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "clamp(280px, calc(100vw - 40px), 760px)", marginTop: 12, display: "flex", gap: "clamp(8px, 2vw, 14px)", alignItems: "center", justifyContent: "center", flexWrap: "wrap", borderTop: "1px solid var(--border)", paddingTop: 22, animationDelay: "160ms" }}>
             <Link href={remixHref} className="share-cta" style={{ padding: "clamp(8px, 2vw, 10px) clamp(14px, 3vw, 22px)", fontSize: 14, fontWeight: 600, borderRadius: 12, border: "1px solid transparent", textDecoration: "none" }}>
-              {ar ? "↻ جرّبها في Pervagans" : "↻ Remix in Pervagans"}
+              {ar ? "↻ جرّبها في Ai workspace" : "↻ Remix in Ai workspace"}
             </Link>
             <Link href="/signup" className="share-link" style={{ fontSize: 14, color: "var(--cyan)", textDecoration: "none" }}>
               {ar ? "أنشئ حساب مجاني" : "Create a free account"}

@@ -246,8 +246,8 @@ function ProjectPageInner() {
   // this event so the Files & folders panel stays in sync.
   useEffect(() => {
     const onChanged = () => { refreshFiles(); };
-    window.addEventListener("pervagans:project-files-changed", onChanged);
-    return () => window.removeEventListener("pervagans:project-files-changed", onChanged);
+    window.addEventListener("aiworkspace:project-files-changed", onChanged);
+    return () => window.removeEventListener("aiworkspace:project-files-changed", onChanged);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -452,7 +452,7 @@ function ProjectPageInner() {
                 // Tell the open chat the system-prompt prefix changed so it
                 // re-syncs the project the same way it does after file uploads —
                 // otherwise it keeps grounding on the stale instructions.
-                window.dispatchEvent(new CustomEvent("pervagans:project-corpus-changed"));
+                window.dispatchEvent(new CustomEvent("aiworkspace:project-corpus-changed"));
                 toast.success(s.saved);
               } catch (e) {
                 toast.error((e as { error?: string })?.error || instructionsFailedMsg);

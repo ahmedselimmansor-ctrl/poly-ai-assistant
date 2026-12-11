@@ -33,7 +33,7 @@ const Ctx = createContext<AuthState>({
 function isArabic(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem("pervagans:locale") === "ar";
+    return window.localStorage.getItem("aiworkspace:locale") === "ar";
   } catch {
     return false; // private-mode storage can throw on read
   }
@@ -208,10 +208,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // to English/LTR on logout — a jarring regression. Keep them so the
         // login screen the user lands on stays in their chosen language/dir.
         // Keys mirror ui-context.tsx (LS_LOCALE / LS_THEME).
-        const KEEP = new Set(["pervagans:locale", "pervagans:theme"]);
+        const KEEP = new Set(["aiworkspace:locale", "aiworkspace:theme"]);
         for (let i = localStorage.length - 1; i >= 0; i--) {
           const k = localStorage.key(i);
-          if (k && k.startsWith("pervagans:") && !KEEP.has(k)) {
+          if (k && k.startsWith("aiworkspace:") && !KEEP.has(k)) {
             localStorage.removeItem(k);
           }
         }
@@ -227,14 +227,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         session.resetForNewChat();
         session.clearDraft();
       } catch { /* tolerated */ }
-      // Cross-tab logout signal. The pervagans: removals above DO fire
+      // Cross-tab logout signal. The aiworkspace: removals above DO fire
       // storage events in other tabs, but the only existing storage
       // listener (store.ts) filters on PREFS_KEY, so other tabs keep the
       // previous user signed in until their next gated 401. Write a
-      // distinct sentinel LAST (after the pervagans: wipe loop) so the
+      // distinct sentinel LAST (after the aiworkspace: wipe loop) so the
       // AuthProvider storage listener below can clear the user everywhere.
       try {
-        localStorage.setItem("pervagans:logout", String(Date.now()));
+        localStorage.setItem("aiworkspace:logout", String(Date.now()));
       } catch { /* private-mode storage quotas */ }
     }
     // Signing out is the one action where the user may be handing the device
@@ -341,13 +341,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   // Cross-tab sign-out: when signOut() in another tab writes the
-  // pervagans:logout sentinel, clear this tab's user immediately instead
+  // aiworkspace:logout sentinel, clear this tab's user immediately instead
   // of waiting for the next gated 401 / 5-min refresh. Without this the
   // other tab's account chip + gated UI keep rendering as authenticated.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== "pervagans:logout") return;
+      if (e.key !== "aiworkspace:logout") return;
       setUser(null);
       userRef.current = null;
       const p = window.location.pathname;

@@ -1,7 +1,7 @@
 cloud: gke
 
 image:
-  registry: us-central1-docker.pkg.dev/starlit-braid-497012-q5/pervagans
+  registry: us-central1-docker.pkg.dev/starlit-braid-497012-q5/aiworkspace
   pullPolicy: IfNotPresent
   tag: v16
 
@@ -311,9 +311,9 @@ secrets:
   anthropicApiKey: ""
   googleApiKey: ""
   openaiApiKey: ""
-  postgresPassword: "pervagans-gke-test-only"
-  postgresUser: pervagans
-  postgresDb: pervagans
+  postgresPassword: "aiworkspace-gke-test-only"
+  postgresUser: aiworkspace
+  postgresDb: aiworkspace
   bootstrapAdminEmail: "ceo@babagemed.com"
 
 serviceAccount:

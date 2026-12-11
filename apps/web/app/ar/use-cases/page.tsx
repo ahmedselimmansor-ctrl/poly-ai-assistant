@@ -13,19 +13,19 @@ import { USE_CASES } from "../../(marketing)/use-cases/catalog";
 
 export const metadata: Metadata = {
   // نفس علّة ar/company: اللاحقة اليدوية كانت تتكرّر مع قالب layout.tsx،
-  // فينتج «… | Pervagans · Pervagans». والعنوان كان 88 حرفًا مقابل حدّ ~60.
+  // فينتج «… | Ai workspace · Ai workspace». والعنوان كان 88 حرفًا مقابل حدّ ~60.
   title: "حالات الاستخدام: العروض والبحث المعمّق والمشاريع",
   description:
-    "شاهد ما يفعله الناس بـ Pervagans: عروض تقديمية قابلة للتحرير، وتقارير بحث معمّق موثَّقة، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
+    "شاهد ما يفعله الناس بـ Ai workspace: عروض تقديمية قابلة للتحرير، وتقارير بحث معمّق موثَّقة، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
   alternates: {
     canonical: "/ar/use-cases",
     languages: { en: "/use-cases", ar: "/ar/use-cases", "x-default": "/use-cases" },
   },
   openGraph: {
-    title: "ماذا يمكنك أن تفعل بـ Pervagans؟ عروض وتقارير ومشاريع",
+    title: "ماذا يمكنك أن تفعل بـ Ai workspace؟ عروض وتقارير ومشاريع",
     description:
-      "شاهد ما يفعله الناس بـ Pervagans: عروض تقديمية قابلة للتحرير، وتقارير بحث معمّق موثَّقة، وProjects مؤسَّسة على ملفاتك، وArtifacts تُعرض حيّة.",
-    url: "https://pervagans.com/ar/use-cases",
+      "شاهد ما يفعله الناس بـ Ai workspace: عروض تقديمية قابلة للتحرير، وتقارير بحث معمّق موثَّقة، وProjects مؤسَّسة على ملفاتك، وArtifacts تُعرض حيّة.",
+    url: "https://aiworkspace.com/ar/use-cases",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
@@ -34,11 +34,11 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: "كيف أبني عرضًا تقديميًّا في Pervagans؟",
-    a: "صِف الفكرة فيبني Pervagans العرض كاملًا: شرائح حقيقية بنصوص حقيقية يمكنك تحريرها في مكانها، لا صورة مسطّحة. اختر من 17 عائلة تخطيطات و110 ثيمات، ثم صدّر إلى PPTX بأشكال ونصوص أصلية، أو إلى PDF بطبقة نصّ قابلة للبحث تشمل العربية، أو إلى Markdown.",
+    q: "كيف أبني عرضًا تقديميًّا في Ai workspace؟",
+    a: "صِف الفكرة فيبني Ai workspace العرض كاملًا: شرائح حقيقية بنصوص حقيقية يمكنك تحريرها في مكانها، لا صورة مسطّحة. اختر من 17 عائلة تخطيطات و110 ثيمات، ثم صدّر إلى PPTX بأشكال ونصوص أصلية، أو إلى PDF بطبقة نصّ قابلة للبحث تشمل العربية، أو إلى Markdown.",
   },
   {
-    q: "هل Pervagans مناسب للبحث؟",
+    q: "هل Ai workspace مناسب للبحث؟",
     a: "نعم، وهذا ما بُني له البحث المعمّق. فعّل المفتاح بجوار البحث على الويب فيشغّل عدّة عمليات بحث متمايزة قبل أن يبدأ الكتابة، ثم يعيد تقريرًا مهيكلًا: ملخص تنفيذي، وأقسام مرتّبة، وخلاصة، مع جداول مقارنة عند المقارنة ورابط مصدره بعد كل ادّعاء. أنشئ Project لموضوعك وارفع أبحاثك وملفّات PDF لتبقى الإجابات مؤسَّسة على مستنداتك أيضًا.",
   },
   {
@@ -50,15 +50,15 @@ const FAQ = [
     a: "حين يكتب النموذج صفحة HTML أو رسمًا SVG أو مستندًا أو شيفرة، تُعرض حيّة داخل المحادثة بدل أن تبقى نصًّا. احفظها فيصير لها سجلّ نسخ يُضاف إليه ولا يُمحى منه، ورابط مشاركة عامّ اختياري تسحبه متى شئت.",
   },
   {
-    q: "هل يستطيع Pervagans مساعدتي في كتابة الشيفرة البرمجية؟",
+    q: "هل يستطيع Ai workspace مساعدتي في كتابة الشيفرة البرمجية؟",
     a: "نعم. اختر نموذج محادثة قويًّا مثل Claude Opus 5 أو GPT 5.6 Sol أو Qwen 3.7 Plus لكتابة الشيفرة وإعادة هيكلتها وتصحيحها وشرحها، وبدّل بين النماذج في نصّ المحادثة لمقارنة الإجابات. احتفظ بـ Project لكل مشروع بتعليمات مخصّصة وملفّاتك وذاكرة دائمة كي يبقى المساعد مؤسَّسًا على الشيفرة الخاصة بك، واحفظ ما يبنيه Artifact بسجلّ نسخ.",
   },
   {
-    q: "هل يعمل Pervagans على سطح المكتب؟",
+    q: "هل يعمل Ai workspace على سطح المكتب؟",
     a: "نعم. إلى جانب الويب يتوفّر تطبيق سطح مكتب أصلي لـ Windows تنزّله من صفحة /download بمثبِّت بنقرة واحدة. يفتح مساحة العمل في نافذة خاصة بلا واجهة متصفّح، ويحدّث نفسه تلقائيًّا، وحسابك ومحادثاتك هي نفسها في الحالتين.",
   },
   {
-    q: "هل يعمل Pervagans بالعربية؟",
+    q: "هل يعمل Ai workspace بالعربية؟",
     a: "بالكامل. الواجهة والإمكانات كلّها تعمل بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار: تصدير PDF للعروض يحمل طبقة نصّ عربي قابلة للبحث، وتقرير البحث المعمّق بالعربية يفتح بـ«ملخص تنفيذي» وينتهي بـ«الخلاصة»، ويمكنك التبديل بين اللغتين في نصّ المحادثة دون أن تفقد السياق.",
   },
 ];
@@ -71,19 +71,19 @@ const SCHEMA = {
       "@type": "BreadcrumbList",
       inLanguage: "ar",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "حالات الاستخدام", item: "https://pervagans.com/ar/use-cases" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "حالات الاستخدام", item: "https://aiworkspace.com/ar/use-cases" },
       ],
     },
     {
       "@type": "ItemList",
       inLanguage: "ar",
-      name: "حالات استخدام Pervagans",
+      name: "حالات استخدام Ai workspace",
       itemListElement: USE_CASES.map((u, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: u.nameAr,
-        url: `https://pervagans.com/ar/use-cases/${u.slug}`,
+        url: `https://aiworkspace.com/ar/use-cases/${u.slug}`,
       })),
     },
     {
@@ -107,9 +107,9 @@ export default function ArabicUseCasesPage() {
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap mkt-center">
           <span className="mkt-eyebrow">حالات الاستخدام</span>
-          <h1 className="mkt-h1">ماذا يمكنك أن تفعل بـ <bdi>Pervagans</bdi>؟</h1>
+          <h1 className="mkt-h1">ماذا يمكنك أن تفعل بـ <bdi>Ai workspace</bdi>؟</h1>
           <p className="mkt-lede">
-            <bdi>Pervagans</bdi> مساحة عمل ذكاء اصطناعي واحدة تخرج منها بشيء يُسلَّم: عرض تقديمي كامل
+            <bdi>Ai workspace</bdi> مساحة عمل ذكاء اصطناعي واحدة تخرج منها بشيء يُسلَّم: عرض تقديمي كامل
             قابل للتحرير، أو تقرير بحث معمّق موثَّق بالمصادر، أو مشروع مؤسَّس على ملفاتك،
             أو <bdi>Artifact</bdi> يُعرض حيًّا وتشاركه برابط. 10 نماذج نصّية خلف كل ذلك على رصيد{" "}
             <bdi>credits</bdi> شهري مشترك، على الويب وعلى تطبيق سطح المكتب.
@@ -160,7 +160,7 @@ export default function ArabicUseCasesPage() {
             <p className="mkt-sub">
               كل حالة استخدام في الأسفل طريقة عمل كاملة تنتهي بمخرَج: شرائح، أو تقرير، أو مشروع
               مؤسَّس على ملفّاتك. اختر النموذج، وأسّسه على مستنداتك، ودع{" "}
-              <bdi>Pervagans</bdi> ينجز المهمة من أوّلها إلى آخرها.
+              <bdi>Ai workspace</bdi> ينجز المهمة من أوّلها إلى آخرها.
             </p>
           </div>
 
@@ -284,7 +284,7 @@ export default function ArabicUseCasesPage() {
                   من فكرة إلى شرائح تُقدَّم فعلًا
                 </h2>
                 <p className="mkt-sub">
-                  صِف الموضوع فيبني <bdi>Pervagans</bdi> العرض كاملًا بشرائح حقيقية ونصوص حقيقية، ثم
+                  صِف الموضوع فيبني <bdi>Ai workspace</bdi> العرض كاملًا بشرائح حقيقية ونصوص حقيقية، ثم
                   حرّر ما شئت في مكانه وصدّره إلى الصيغة التي يطلبها فريقك.
                 </p>
                 <ul className="mkt-list">
@@ -417,7 +417,7 @@ export default function ArabicUseCasesPage() {
                 </h2>
                 <p className="mkt-sub">
                   مساحة العمل نفسها في الحالتين بالحساب والمحادثات نفسها. تطبيق سطح المكتب يحمّل{" "}
-                  <bdi>pervagans.com</bdi> مباشرةً، فما يصدر اليوم يصلك اليوم دون خطوة تحديث قبل الاستخدام.
+                  <bdi>aiworkspace.com</bdi> مباشرةً، فما يصدر اليوم يصلك اليوم دون خطوة تحديث قبل الاستخدام.
                 </p>
                 <ul className="mkt-list">
                   <li>تطبيق أصلي لـ <bdi>Windows</bdi> بمثبِّت بنقرة واحدة</li>
@@ -458,7 +458,7 @@ export default function ArabicUseCasesPage() {
           <div className="mkt-center">
             <h2 className="mkt-h2">أسئلة شائعة</h2>
             <p className="mkt-sub">
-              مزيد من التفاصيل عن الإمكانات الأربع وكيفية تعامل <bdi>Pervagans</bdi> مع عملك اليومي. اطّلع على{" "}
+              مزيد من التفاصيل عن الإمكانات الأربع وكيفية تعامل <bdi>Ai workspace</bdi> مع عملك اليومي. اطّلع على{" "}
               <Link href="/ar/product">نظرة عامة على المنتج</Link> أو قارن{" "}
               <Link href="/ar/pricing">الخطط والأسعار</Link>.
             </p>
@@ -487,7 +487,7 @@ export default function ArabicUseCasesPage() {
             <h2 className="mkt-h2">تصفّح حسب حالة الاستخدام</h2>
             <p className="mkt-sub">
               اعثر على مساحة العمل المبنية لطريقة عملك. كل دليل يوضّح المهامّ التي ينجزها{" "}
-              <bdi>Pervagans</bdi> لدورك والمزايا الأهمّ لك.
+              <bdi>Ai workspace</bdi> لدورك والمزايا الأهمّ لك.
             </p>
           </div>
 
@@ -511,7 +511,7 @@ export default function ArabicUseCasesPage() {
       <section className="mkt-section">
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">دع <bdi>Pervagans</bdi> يعمل لك منذ اليوم</h2>
+            <h2 className="mkt-h2">دع <bdi>Ai workspace</bdi> يعمل لك منذ اليوم</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               ابدأ مجانًا بـ 200 <bdi>credit</bdi> شهريًّا: ابنِ عرضًا، وشغّل بحثًا معمّقًا، وأسّس مشروعًا
               على ملفّاتك، على رصيد <bdi>credits</bdi> واحد مشترك وعلى الويب وسطح المكتب معًا.

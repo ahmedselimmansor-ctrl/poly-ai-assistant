@@ -4,22 +4,22 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Terms of Service & Subscription Agreement",
   description:
-    "Terms of Service for Pervagans, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
+    "Terms of Service for Ai workspace, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
   alternates: {
     canonical: "/terms",
     languages: { ar: "/ar/terms", en: "/terms", "x-default": "/terms" },
   },
   openGraph: {
-    title: "Terms of Service & Subscription Agreement · Pervagans",
+    title: "Terms of Service & Subscription Agreement · Ai workspace",
     description:
-      "Terms of Service for Pervagans, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
-    url: "https://pervagans.com/terms",
+      "Terms of Service for Ai workspace, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
+    url: "https://aiworkspace.com/terms",
     type: "website",
   },
   twitter: {
-    title: "Terms of Service & Subscription Agreement · Pervagans",
+    title: "Terms of Service & Subscription Agreement · Ai workspace",
     description:
-      "Terms of Service for Pervagans, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
+      "Terms of Service for Ai workspace, the English/Arabic AI workspace: accounts, subscriptions and billing, acceptable use, content ownership, and liability.",
   },
 };
 
@@ -29,18 +29,18 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "Terms of Service", item: "https://pervagans.com/terms" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "Terms of Service", item: "https://aiworkspace.com/terms" },
       ],
     },
     {
       "@type": "WebPage",
       name: "Terms of Service",
-      url: "https://pervagans.com/terms",
+      url: "https://aiworkspace.com/terms",
       description:
-        "The Terms of Service governing use of Pervagans, an all-in-one AI workspace in English and Arabic sold as a SaaS subscription on the web.",
-      isPartOf: { "@type": "WebSite", name: "Pervagans", url: "https://pervagans.com/" },
-      publisher: { "@type": "Organization", name: "Pervagans", url: "https://pervagans.com/" },
+        "The Terms of Service governing use of Ai workspace, an all-in-one AI workspace in English and Arabic sold as a SaaS subscription on the web.",
+      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
+      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
       dateModified: "2026-06-01",
     },
   ],
@@ -61,9 +61,9 @@ export default function TermsPage() {
           <h1 className="mkt-h1">Terms of Service</h1>
           <p className="mkt-sub">Last updated: June 2026</p>
           <p className="mkt-lede">
-            These Terms of Service set out the agreement between you and Pervagans for your use of
+            These Terms of Service set out the agreement between you and Ai workspace for your use of
             our AI workspace in English and Arabic on the web. Please read them carefully. By using
-            Pervagans you agree to be bound by them.
+            Ai workspace you agree to be bound by them.
           </p>
         </div>
       </section>
@@ -101,9 +101,9 @@ export default function TermsPage() {
             <h2 className="mkt-h2" id="acceptance">1. Acceptance of these terms</h2>
             <p>
               These Terms of Service (the &ldquo;Terms&rdquo;) form a legally binding agreement
-              between you (&ldquo;you&rdquo; or &ldquo;your&rdquo;) and Pervagans
-              (&ldquo;Pervagans&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;)
-              governing your access to and use of the Pervagans website, applications, and related
+              between you (&ldquo;you&rdquo; or &ldquo;your&rdquo;) and Ai workspace
+              (&ldquo;Ai workspace&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;)
+              governing your access to and use of the Ai workspace website, applications, and related
               services (together, the &ldquo;Service&rdquo;).
             </p>
             <p>
@@ -118,7 +118,7 @@ export default function TermsPage() {
 
             <h2 className="mkt-h2" id="description">2. Description of the Service</h2>
             <p>
-              Pervagans is an all-in-one AI workspace in English and Arabic, with full right-to-left
+              Ai workspace is an all-in-one AI workspace in English and Arabic, with full right-to-left
               support, provided as a software-as-a-service subscription on the web. Depending on
               your plan, the Service may include:
             </p>
@@ -149,7 +149,7 @@ export default function TermsPage() {
               accurate and complete information and to keep it up to date. You are responsible for
               maintaining the confidentiality of your login credentials and for all activity that
               occurs under your account. Notify us promptly at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a> if you suspect any
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a> if you suspect any
               unauthorized use of your account.
             </p>
             <p>
@@ -161,7 +161,7 @@ export default function TermsPage() {
 
             <h2 className="mkt-h2" id="subscriptions">4. Subscriptions and billing</h2>
             <p>
-              Pervagans is offered on the following plans: a <strong>Free</strong> plan ($0 per
+              Ai workspace is offered on the following plans: a <strong>Free</strong> plan ($0 per
               month, 200 credits, no card required); a <strong>Pro</strong> plan at $20 per month
               (1,000 credits); and a <strong>Max</strong> plan at $167 per month
               (8,350 credits). All plans draw from a single shared monthly
@@ -181,7 +181,7 @@ export default function TermsPage() {
               periods until cancelled. You may
               cancel your subscription at any time through our payment processor&rsquo;s customer portal
               or by contacting us at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a>; cancellation takes
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>; cancellation takes
               effect at the end of the current billing period, and you retain access to paid features
               until then. We may change our prices or plan features prospectively; any price change
               will apply to billing periods that begin after notice of the change.
@@ -225,18 +225,18 @@ export default function TermsPage() {
             </ul>
             <p>
               We may suspend or limit access to the Service if we reasonably believe your use
-              violates these Terms or creates risk or legal exposure for Pervagans or others.
+              violates these Terms or creates risk or legal exposure for Ai workspace or others.
             </p>
 
             <h2 className="mkt-h2" id="your-content">6. Your content and ownership</h2>
             <p>
               &ldquo;User Content&rdquo; means the prompts, files, instructions, and other materials
               you submit to the Service, together with the outputs generated for you. As between you
-              and Pervagans, <strong>you retain ownership of your User Content</strong> and any rights
+              and Ai workspace, <strong>you retain ownership of your User Content</strong> and any rights
               you hold in it. We do not claim ownership of your content.
             </p>
             <p>
-              You grant Pervagans a worldwide, non-exclusive, royalty-free license to host, store,
+              You grant Ai workspace a worldwide, non-exclusive, royalty-free license to host, store,
               process, transmit, and display your User Content solely as necessary to operate,
               provide, secure, and improve the Service for you, and to comply with the law. You are
               responsible for your User Content and represent that you have the rights necessary to
@@ -264,7 +264,7 @@ export default function TermsPage() {
             <h2 className="mkt-h2" id="intellectual-property">8. Intellectual property</h2>
             <p>
               The Service, including its software, design, user interface, text, graphics, logos, and
-              the &ldquo;Pervagans&rdquo; name and marks, is owned by Pervagans or its licensors and
+              the &ldquo;Ai workspace&rdquo; name and marks, is owned by Ai workspace or its licensors and
               is protected by intellectual property and other laws. Subject to your compliance with
               these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license
               to access and use the Service for your own internal or personal purposes.
@@ -272,12 +272,12 @@ export default function TermsPage() {
             <p>
               Except as expressly permitted, you may not copy, modify, distribute, sell, or lease any
               part of the Service, nor remove or obscure any proprietary notices. All rights not
-              expressly granted to you are reserved by Pervagans.
+              expressly granted to you are reserved by Ai workspace.
             </p>
 
             <h2 className="mkt-h2" id="third-party-services">9. Third-party services</h2>
             <p>
-              To deliver the Service, Pervagans relies on third-party providers, including the AI
+              To deliver the Service, Ai workspace relies on third-party providers, including the AI
               model providers whose text and image models power the Service, our cloud and
               storage infrastructure, and our payment processor. When you submit a prompt or file, it
               may be processed by the relevant model provider solely to generate your output.
@@ -285,7 +285,7 @@ export default function TermsPage() {
             <p>
               Your use of any third-party service made available through the Service is also governed
               by that provider&rsquo;s own terms and privacy practices, and you are responsible for
-              complying with them. Pervagans does not control, and is not responsible for, the
+              complying with them. Ai workspace does not control, and is not responsible for, the
               availability, accuracy, or practices of any third-party provider, and we may add,
               change, or discontinue any provider or model at any time.
             </p>
@@ -294,7 +294,7 @@ export default function TermsPage() {
             <p>
               You may stop using the Service at any time. To close your account and request deletion
               of your data, contact us at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a> and we will process the
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a> and we will process the
               request in accordance with our Privacy Policy. We may suspend or
               terminate your access to the Service, in whole or in part, if you breach these Terms, if
               required by law, or if necessary to protect the Service, other users, or third parties.
@@ -317,7 +317,7 @@ export default function TermsPage() {
                 accurate or reliable.
               </p>
               <p>
-                To the maximum extent permitted by law, Pervagans and its suppliers will not be liable
+                To the maximum extent permitted by law, Ai workspace and its suppliers will not be liable
                 for any indirect, incidental, special, consequential, exemplary, or punitive damages, or
                 for any loss of profits, revenue, data, goodwill, or other intangible losses, arising out
                 of or relating to your use of (or inability to use) the Service. To the maximum extent
@@ -331,7 +331,7 @@ export default function TermsPage() {
 
             <h2 className="mkt-h2" id="indemnification">12. Indemnification</h2>
             <p>
-              You agree to defend, indemnify, and hold harmless Pervagans and its officers, directors,
+              You agree to defend, indemnify, and hold harmless Ai workspace and its officers, directors,
               employees, and agents from and against any claims, liabilities, damages, losses, and
               expenses, including reasonable legal fees, arising out of or in any way connected with
               your User Content, your use or misuse of the Service, your violation of these Terms, or
@@ -341,7 +341,7 @@ export default function TermsPage() {
             <h2 className="mkt-h2" id="governing-law">13. Governing law</h2>
             <p>
               These Terms, and any dispute arising out of or relating to them or the Service, are
-              governed by the laws applicable to Pervagans&rsquo;s place of business, without regard
+              governed by the laws applicable to Ai workspace&rsquo;s place of business, without regard
               to its conflict-of-laws rules. Where mandatory consumer-protection laws of your country
               of residence grant you additional rights, those rights are not affected by this section.
               Nothing in these Terms affects rights or obligations that apply between you and our
@@ -360,7 +360,7 @@ export default function TermsPage() {
             <h2 className="mkt-h2" id="contact">15. Contact</h2>
             <p>
               If you have any questions about these Terms or the Service, please contact us at{" "}
-              <a href="mailto:support@pervagans.com">support@pervagans.com</a>. You can also review our{" "}
+              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. You can also review our{" "}
               <Link href="/privacy">Privacy Policy</Link> and{" "}
               <Link href="/refund">Refund Policy</Link>.
             </p>

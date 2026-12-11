@@ -1,4 +1,4 @@
-// Single source of truth for the Pervagans desktop (Windows) release.
+// Single source of truth for the Ai workspace desktop (Windows) release.
 //
 // The installer is NOT publicly hosted on GCS — the org enforces Domain
 // Restricted Sharing, so `allUsers` is forbidden and a public bucket is
@@ -14,7 +14,7 @@
 //   1. DESKTOP_VERSION here.
 //   2. "version" in apps/desktop/package.json (what app.getVersion() reports
 //      inside the Electron app — compared against DESKTOP_VERSION below).
-//   3. The uploaded object name in the pervagans-desktop GCS bucket, matching
+//   3. The uploaded object name in the aiworkspace-desktop GCS bucket, matching
 //      defaultObject/DESKTOP_WINDOWS_OBJECT in backend/internal/desktop/desktop.go.
 export const DESKTOP_VERSION = "1.0.0";
 
@@ -26,14 +26,14 @@ export const DESKTOP_STREAM_PATH =
 
 // Where /download/latest.yml redirects to: the backend's public feed route,
 // reached same-origin through the /api/backend proxy. electron-updater's
-// generic provider (publish url https://pervagans.com/download/) fetches
+// generic provider (publish url https://aiworkspace.com/download/) fetches
 // <base>/latest.yml on every update check; that path 302s here.
 export const DESKTOP_FEED_PATH =
   process.env.DESKTOP_FEED_PATH || "/api/backend/api/desktop/latest.yml";
 
 // The canonical public download entry point (what we advertise + put in the
 // update feed and structured data). /download/windows 302s to the stream.
-export const DESKTOP_DOWNLOAD_URL = "https://pervagans.com/download/windows";
+export const DESKTOP_DOWNLOAD_URL = "https://aiworkspace.com/download/windows";
 
 // Approx installer size, MB — shown on the download page.
 export const DESKTOP_SIZE_MB = 78;
@@ -41,4 +41,4 @@ export const DESKTOP_SIZE_MB = 78;
 export const DESKTOP_MIN_OS = "Windows 10 / 11 · 64-bit";
 
 export const DESKTOP_NOTES =
-  "First release of the Pervagans desktop app for Windows — your full workspace in a native window, with a persistent sign-in.";
+  "First release of the Ai workspace desktop app for Windows — your full workspace in a native window, with a persistent sign-in.";

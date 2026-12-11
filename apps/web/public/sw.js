@@ -1,4 +1,4 @@
-// Pervagans service worker.
+// Ai workspace service worker.
 //
 // Strategy: stale-while-revalidate for static assets, network-with-
 // offline-fallback for HTML navigations (NOT cached — see below).
@@ -26,11 +26,11 @@ const VERSION = swParams.get("v") || "dev";
 // fleet-wide (e.g. a past sw.js that cached HTML navigations and stranded users
 // on a previous deploy's CSS/JS).
 const CACHE_EPOCH = "3";
-const STATIC_CACHE = `pervagans-static-${VERSION}-${CACHE_EPOCH}`;
-const RUNTIME_CACHE = `pervagans-runtime-${VERSION}-${CACHE_EPOCH}`;
+const STATIC_CACHE = `aiworkspace-static-${VERSION}-${CACHE_EPOCH}`;
+const RUNTIME_CACHE = `aiworkspace-runtime-${VERSION}-${CACHE_EPOCH}`;
 const OFFLINE_URL = "/offline.html";
 
-const PRECACHE = [OFFLINE_URL, "/pervagans-icon.png", "/manifest.webmanifest"];
+const PRECACHE = [OFFLINE_URL, "/aiworkspace-icon.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -99,7 +99,7 @@ self.addEventListener("fetch", (event) => {
   // This applies to content-hashed `/_next/static/` chunks and to fonts/images
   // (woff2, png, jpg, webp, svg, ico). These URLs are immutable WITHIN a
   // deploy, and the cache name itself rotates per deploy
-  // (RUNTIME_CACHE = pervagans-runtime-${VERSION}, where VERSION comes from the
+  // (RUNTIME_CACHE = aiworkspace-runtime-${VERSION}, where VERSION comes from the
   // ?v=<buildId> query string). On the next deploy a brand-new cache is used
   // and the activate handler purges the old one — so a cached copy can never
   // outlive its deploy and serving it can never surface stale code. Cache-first
@@ -183,13 +183,13 @@ self.addEventListener("message", (event) => {
 self.addEventListener("push", (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { /* opaque push */ }
-  const title = data.title || "Pervagans";
+  const title = data.title || "Ai workspace";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",
-      icon: "/pervagans-icon.png",
-      badge: "/pervagans-icon.png",
-      tag: "pervagans-task",
+      icon: "/aiworkspace-icon.png",
+      badge: "/aiworkspace-icon.png",
+      tag: "aiworkspace-task",
       data: { url: data.url || "/" },
     }),
   );
@@ -200,7 +200,7 @@ self.addEventListener("notificationclick", (event) => {
   const target = (event.notification.data && event.notification.data.url) || "/";
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
-      // Focus an existing Pervagans tab if one is open; else open the page.
+      // Focus an existing Ai workspace tab if one is open; else open the page.
       for (const c of clients) {
         if (c.url && c.url.indexOf(self.location.origin) === 0 && "focus" in c) {
           c.navigate(target).catch(() => {});

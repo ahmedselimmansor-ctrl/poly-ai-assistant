@@ -1,6 +1,6 @@
 {
-  "name": "Pervagans",
-  "short_name": "Pervagans",
+  "name": "Ai workspace",
+  "short_name": "Ai workspace",
   "description": "AI workspace in English and Arabic: chat with Claude and GPT, generate images, build presentations, and organize work in Projects.",
   "id": "/",
   "start_url": "/",
@@ -15,13 +15,13 @@
   "categories": ["productivity", "business", "education"],
   "icons": [
     {
-      "src": "/pervagans-icon.png",
+      "src": "/aiworkspace-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pervagans-icon.png",
+      "src": "/aiworkspace-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,6 +43,6 @@
   "edge_side_panel": { "preferred_width": 480 },
   "launch_handler": { "client_mode": ["focus-existing", "auto"] },
   "protocol_handlers": [
-    { "protocol": "web+pervagansspace", "url": "/?from=%s" }
+    { "protocol": "web+aiworkspace", "url": "/?from=%s" }
   ]
 }

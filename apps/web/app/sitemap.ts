@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { MODELS } from "./(marketing)/models/catalog";
 import { USE_CASES } from "./(marketing)/use-cases/catalog";
 
-const SITE_URL = "https://pervagans.com";
+const SITE_URL = "https://aiworkspace.com";
 
 // Last-edit dates for the static legal pages. Hardcoded (not build time) so
 // their "yearly" changeFrequency stays consistent with lastModified and we

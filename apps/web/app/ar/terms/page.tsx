@@ -12,24 +12,24 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "شروط الخدمة واتفاقية الاشتراك",
   description:
-    "شروط الخدمة الخاصة بـ Pervagans، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
+    "شروط الخدمة الخاصة بـ Ai workspace، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
   alternates: {
     canonical: "/ar/terms",
     languages: { ar: "/ar/terms", en: "/terms", "x-default": "/terms" },
   },
   openGraph: {
-    title: "شروط الخدمة واتفاقية الاشتراك · Pervagans",
+    title: "شروط الخدمة واتفاقية الاشتراك · Ai workspace",
     description:
-      "شروط الخدمة الخاصة بـ Pervagans، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
-    url: "https://pervagans.com/ar/terms",
+      "شروط الخدمة الخاصة بـ Ai workspace، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
+    url: "https://aiworkspace.com/ar/terms",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
-    title: "شروط الخدمة واتفاقية الاشتراك · Pervagans",
+    title: "شروط الخدمة واتفاقية الاشتراك · Ai workspace",
     description:
-      "شروط الخدمة الخاصة بـ Pervagans، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
+      "شروط الخدمة الخاصة بـ Ai workspace، مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية: الحسابات والاشتراكات والفوترة والاستخدام المقبول وملكية المحتوى والمسؤولية.",
   },
 };
 
@@ -39,19 +39,19 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://pervagans.com/" },
-        { "@type": "ListItem", position: 2, name: "شروط الخدمة", item: "https://pervagans.com/ar/terms" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
+        { "@type": "ListItem", position: 2, name: "شروط الخدمة", item: "https://aiworkspace.com/ar/terms" },
       ],
     },
     {
       "@type": "WebPage",
       name: "شروط الخدمة",
-      url: "https://pervagans.com/ar/terms",
+      url: "https://aiworkspace.com/ar/terms",
       inLanguage: "ar",
       description:
-        "شروط الخدمة التي تحكم استخدام Pervagans، مساحة العمل الموحّدة بالذكاء الاصطناعي بالعربية والإنجليزية المقدَّمة كاشتراك برمجيات كخدمة عبر الويب.",
-      isPartOf: { "@type": "WebSite", name: "Pervagans", url: "https://pervagans.com/" },
-      publisher: { "@type": "Organization", name: "Pervagans", url: "https://pervagans.com/" },
+        "شروط الخدمة التي تحكم استخدام Ai workspace، مساحة العمل الموحّدة بالذكاء الاصطناعي بالعربية والإنجليزية المقدَّمة كاشتراك برمجيات كخدمة عبر الويب.",
+      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
+      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
       dateModified: "2026-06-01",
     },
   ],
@@ -72,9 +72,9 @@ export default function ArabicTermsPage() {
           <h1 className="mkt-h1">شروط الخدمة</h1>
           <p className="mkt-sub">آخر تحديث: <bdi dir="ltr" lang="en">يونيو 2026</bdi></p>
           <p className="mkt-lede">
-            تحدّد شروط الخدمة هذه الاتفاقية المبرمة بينك وبين <bdi dir="ltr" lang="en">Pervagans</bdi> بشأن استخدامك لمساحة
+            تحدّد شروط الخدمة هذه الاتفاقية المبرمة بينك وبين <bdi dir="ltr" lang="en">Ai workspace</bdi> بشأن استخدامك لمساحة
             العمل بالذكاء الاصطناعي بالعربية والإنجليزية عبر الويب. يرجى قراءتها بعناية. وباستخدامك{" "}
-            <bdi dir="ltr" lang="en">Pervagans</bdi> فإنك توافق على الالتزام بها.
+            <bdi dir="ltr" lang="en">Ai workspace</bdi> فإنك توافق على الالتزام بها.
           </p>
         </div>
       </section>
@@ -112,8 +112,8 @@ export default function ArabicTermsPage() {
             <h2 className="mkt-h2" id="acceptance">1. قبول هذه الشروط</h2>
             <p>
               تشكّل شروط الخدمة هذه (&laquo;الشروط&raquo;) اتفاقية ملزِمة قانونًا بينك
-              (&laquo;أنت&raquo;) وبين <bdi dir="ltr" lang="en">Pervagans</bdi> (&laquo;Pervagans&raquo;، &laquo;نحن&raquo; أو
-              &laquo;لنا&raquo;) تحكم وصولك إلى موقع <bdi dir="ltr" lang="en">Pervagans</bdi> وتطبيقاته والخدمات المرتبطة به
+              (&laquo;أنت&raquo;) وبين <bdi dir="ltr" lang="en">Ai workspace</bdi> (&laquo;Ai workspace&raquo;، &laquo;نحن&raquo; أو
+              &laquo;لنا&raquo;) تحكم وصولك إلى موقع <bdi dir="ltr" lang="en">Ai workspace</bdi> وتطبيقاته والخدمات المرتبطة به
               (يُشار إليها معًا بـ &laquo;الخدمة&raquo;) واستخدامك لها.
             </p>
             <p>
@@ -127,7 +127,7 @@ export default function ArabicTermsPage() {
 
             <h2 className="mkt-h2" id="description">2. وصف الخدمة</h2>
             <p>
-              <bdi dir="ltr" lang="en">Pervagans</bdi> هو مساحة عمل موحّدة بالذكاء الاصطناعي بالعربية والإنجليزية،
+              <bdi dir="ltr" lang="en">Ai workspace</bdi> هو مساحة عمل موحّدة بالذكاء الاصطناعي بالعربية والإنجليزية،
               مقدَّمة كاشتراك برمجيات كخدمة عبر الويب. وبحسب خطّتك، قد تتضمّن الخدمة:
             </p>
             <ul>
@@ -156,7 +156,7 @@ export default function ArabicTermsPage() {
               لاستخدام معظم ميزات الخدمة يجب أن تُنشئ حسابًا. وتوافق على تقديم معلومات دقيقة
               وكاملة وإبقائها محدَّثة. وأنت مسؤول عن الحفاظ على سرّية بيانات تسجيل دخولك وعن
               جميع الأنشطة التي تحدث ضمن حسابك. يرجى إخطارنا فورًا على{" "}
-              <a href="mailto:support@pervagans.com"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a> إذا اشتبهت في
+              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a> إذا اشتبهت في
               أي استخدام غير مصرَّح به لحسابك.
             </p>
             <p>
@@ -168,7 +168,7 @@ export default function ArabicTermsPage() {
 
             <h2 className="mkt-h2" id="subscriptions">4. الاشتراكات والفوترة</h2>
             <p>
-              يُقدَّم <bdi dir="ltr" lang="en">Pervagans</bdi> على الخطط التالية: خطة <strong>مجانية</strong> (0 دولار
+              يُقدَّم <bdi dir="ltr" lang="en">Ai workspace</bdi> على الخطط التالية: خطة <strong>مجانية</strong> (0 دولار
               شهريًا، و200 وحدة رصيد، دون الحاجة إلى بطاقة)؛ وخطتان مدفوعتان،
               <strong><bdi dir="ltr" lang="en">Pro</bdi></strong> و<strong><bdi dir="ltr" lang="en">Max</bdi></strong>، تُفوتَران شهريًا بالسعر
               وحصّة الرصيد المعروضين على <Link href="/ar/pricing">صفحة الأسعار</Link> وقت الاشتراك.
@@ -228,18 +228,18 @@ export default function ArabicTermsPage() {
             </ul>
             <p>
               يجوز لنا تعليق الوصول إلى الخدمة أو تقييده إذا اعتقدنا بشكل معقول أنّ استخدامك
-              ينتهك هذه الشروط أو يخلق خطرًا أو تبعات قانونية على <bdi dir="ltr" lang="en">Pervagans</bdi> أو الآخرين.
+              ينتهك هذه الشروط أو يخلق خطرًا أو تبعات قانونية على <bdi dir="ltr" lang="en">Ai workspace</bdi> أو الآخرين.
             </p>
 
             <h2 className="mkt-h2" id="your-content">6. محتواك وملكيته</h2>
             <p>
               يُقصَد بـ &laquo;محتوى المستخدم&raquo; الأوامر والملفات والتعليمات وغيرها من
               المواد التي تُرسلها إلى الخدمة، إلى جانب المخرجات المولَّدة لك. وفيما بينك وبين{" "}
-<bdi dir="ltr" lang="en">Pervagans</bdi>، <strong>تحتفظ بملكية محتوى المستخدم الخاص بك</strong> وأي حقوق تملكها
+<bdi dir="ltr" lang="en">Ai workspace</bdi>، <strong>تحتفظ بملكية محتوى المستخدم الخاص بك</strong> وأي حقوق تملكها
               فيه. ونحن لا ندّعي ملكية محتواك.
             </p>
             <p>
-              تمنح <bdi dir="ltr" lang="en">Pervagans</bdi> ترخيصًا عالميًا غير حصري ومعفيًا من الإتاوات لاستضافة محتوى
+              تمنح <bdi dir="ltr" lang="en">Ai workspace</bdi> ترخيصًا عالميًا غير حصري ومعفيًا من الإتاوات لاستضافة محتوى
               المستخدم الخاص بك وتخزينه ومعالجته ونقله وعرضه، وذلك فقط بالقدر اللازم لتشغيل
               الخدمة وتوفيرها وتأمينها وتحسينها لك، وللامتثال للقانون. وأنت مسؤول عن محتوى
               المستخدم الخاص بك، وتُقرّ بأنك تملك الحقوق اللازمة لإرساله ولمنح هذا الترخيص.
@@ -267,7 +267,7 @@ export default function ArabicTermsPage() {
             <h2 className="mkt-h2" id="intellectual-property">8. الملكية الفكرية</h2>
             <p>
               الخدمة، بما في ذلك برمجياتها وتصميمها وواجهة المستخدم والنصوص والرسوم والشعارات
-              واسم &laquo;<bdi dir="ltr" lang="en">Pervagans</bdi>&raquo; وعلاماته، مملوكة لـ <bdi dir="ltr" lang="en">Pervagans</bdi> أو للمرخِّصين له
+              واسم &laquo;<bdi dir="ltr" lang="en">Ai workspace</bdi>&raquo; وعلاماته، مملوكة لـ <bdi dir="ltr" lang="en">Ai workspace</bdi> أو للمرخِّصين له
               ومحميّة بقوانين الملكية الفكرية وغيرها. ورهنًا بامتثالك لهذه الشروط، نمنحك ترخيصًا
               محدودًا وغير حصري وغير قابل للتحويل وقابلًا للإلغاء للوصول إلى الخدمة واستخدامها
               لأغراضك الداخلية أو الشخصية.
@@ -275,19 +275,19 @@ export default function ArabicTermsPage() {
             <p>
               باستثناء ما هو مسموح به صراحةً، لا يجوز لك نسخ أي جزء من الخدمة أو تعديله أو
               توزيعه أو بيعه أو تأجيره، ولا إزالة أي إشعارات ملكية أو حجبها. وجميع الحقوق غير
-              الممنوحة لك صراحةً محفوظة لـ <bdi dir="ltr" lang="en">Pervagans</bdi>.
+              الممنوحة لك صراحةً محفوظة لـ <bdi dir="ltr" lang="en">Ai workspace</bdi>.
             </p>
 
             <h2 className="mkt-h2" id="third-party-services">9. خدمات الأطراف الثالثة</h2>
             <p>
-              لتقديم الخدمة، يعتمد <bdi dir="ltr" lang="en">Pervagans</bdi> على مزوّدين خارجيين، بمن فيهم مزوّدو نماذج الذكاء
+              لتقديم الخدمة، يعتمد <bdi dir="ltr" lang="en">Ai workspace</bdi> على مزوّدين خارجيين، بمن فيهم مزوّدو نماذج الذكاء
               الاصطناعي الذين تشغّل نماذجهم النصّية والصورية الخدمة، وبنيتنا السحابية
               والتخزينية، ومعالج المدفوعات لدينا. وعند إرسالك أمرًا أو ملفًا، قد يُعالَج لدى
               مزوّد النموذج المعني لغرض توليد مخرجاتك حصرًا.
             </p>
             <p>
               يخضع استخدامك لأي خدمة تابعة لطرف ثالث تُتاح عبر الخدمة أيضًا لشروط ذلك المزوّد
-              وممارساته الخاصة بالخصوصية، وأنت مسؤول عن الامتثال لها. ولا يتحكّم <bdi dir="ltr" lang="en">Pervagans</bdi> في
+              وممارساته الخاصة بالخصوصية، وأنت مسؤول عن الامتثال لها. ولا يتحكّم <bdi dir="ltr" lang="en">Ai workspace</bdi> في
               توافر أي مزوّد خارجي أو دقّته أو ممارساته وليس مسؤولًا عنها، ويجوز لنا إضافة أي
               مزوّد أو نموذج أو تغييره أو إيقافه في أي وقت.
             </p>
@@ -295,7 +295,7 @@ export default function ArabicTermsPage() {
             <h2 className="mkt-h2" id="termination">10. الإنهاء</h2>
             <p>
               يمكنك التوقّف عن استخدام الخدمة في أي وقت. ولإغلاق حسابك وطلب حذف بياناتك، تواصل
-              معنا على <bdi dir="ltr" lang="en">support@pervagans.com</bdi> وسنعالج الطلب وفقًا لسياسة الخصوصية الخاصة بنا.
+              معنا على <bdi dir="ltr" lang="en">support@aiworkspace.com</bdi> وسنعالج الطلب وفقًا لسياسة الخصوصية الخاصة بنا.
               ويجوز لنا تعليق وصولك إلى الخدمة أو إنهاؤه، كليًا أو جزئيًا، إذا خالفت هذه الشروط،
               أو إذا اقتضى القانون ذلك، أو إذا لزم لحماية الخدمة أو المستخدمين الآخرين أو
               الأطراف الثالثة.
@@ -317,7 +317,7 @@ export default function ArabicTermsPage() {
                 غير منقطعة أو آمنة أو خالية من الأخطاء، أو أنّ أي مخرجات ستكون دقيقة أو موثوقة.
               </p>
               <p>
-                إلى أقصى حدّ يسمح به القانون، لن يكون <bdi dir="ltr" lang="en">Pervagans</bdi> ومورّدوه مسؤولين عن أي أضرار
+                إلى أقصى حدّ يسمح به القانون، لن يكون <bdi dir="ltr" lang="en">Ai workspace</bdi> ومورّدوه مسؤولين عن أي أضرار
                 غير مباشرة أو عرضية أو خاصة أو تبعية أو تحذيرية أو عقابية، أو عن أي خسارة في
                 الأرباح أو الإيرادات أو البيانات أو السمعة التجارية أو غيرها من الخسائر غير
                 الملموسة، الناشئة عن استخدامك للخدمة (أو عدم قدرتك على استخدامها) أو المتعلّقة
@@ -331,7 +331,7 @@ export default function ArabicTermsPage() {
 
             <h2 className="mkt-h2" id="indemnification">12. التعويض</h2>
             <p>
-              توافق على الدفاع عن <bdi dir="ltr" lang="en">Pervagans</bdi> ومسؤوليه ومديريه وموظفيه ووكلائه وتعويضهم وإبراء
+              توافق على الدفاع عن <bdi dir="ltr" lang="en">Ai workspace</bdi> ومسؤوليه ومديريه وموظفيه ووكلائه وتعويضهم وإبراء
               ذمّتهم من أي مطالبات أو التزامات أو أضرار أو خسائر أو نفقات، بما في ذلك أتعاب
               قانونية معقولة، ناشئة عن أو مرتبطة بأي شكل بمحتوى المستخدم الخاص بك، أو استخدامك
               للخدمة أو إساءة استخدامك لها، أو انتهاكك لهذه الشروط، أو انتهاكك لأي قانون معمول
@@ -341,7 +341,7 @@ export default function ArabicTermsPage() {
             <h2 className="mkt-h2" id="governing-law">13. القانون الحاكم</h2>
             <p>
               تخضع هذه الشروط، وأي نزاع ينشأ عنها أو عن الخدمة أو يتعلّق بهما، للقوانين المعمول
-              بها في مقرّ عمل <bdi dir="ltr" lang="en">Pervagans</bdi>، دون اعتبار لقواعد تنازع القوانين فيه. وحيثما تمنحك
+              بها في مقرّ عمل <bdi dir="ltr" lang="en">Ai workspace</bdi>، دون اعتبار لقواعد تنازع القوانين فيه. وحيثما تمنحك
               قوانين حماية المستهلك الإلزامية في بلد إقامتك حقوقًا إضافية، فإنّ هذه الحقوق لا
               تتأثّر بهذا البند. ولا يؤثّر أي شيء في هذه الشروط على الحقوق أو الالتزامات
               السارية بينك وبين معالج المدفوعات لدينا بموجب شروط ذلك المعالج الخاصة.
@@ -359,7 +359,7 @@ export default function ArabicTermsPage() {
             <h2 className="mkt-h2" id="contact">15. التواصل</h2>
             <p>
               إذا كانت لديك أي أسئلة بشأن هذه الشروط أو الخدمة، فيرجى التواصل معنا على{" "}
-              <a href="mailto:support@pervagans.com"><bdi dir="ltr" lang="en">support@pervagans.com</bdi></a>. ويمكنك أيضًا
+              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>. ويمكنك أيضًا
               الاطلاع على{" "}
               <Link href="/ar/privacy">سياسة الخصوصية</Link> و{" "}
               <Link href="/ar/refund">سياسة الاسترداد</Link>.

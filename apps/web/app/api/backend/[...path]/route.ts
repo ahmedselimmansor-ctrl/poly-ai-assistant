@@ -75,7 +75,7 @@ function isCrossSite(req: NextRequest): boolean {
 //
 // Why this is NOT a CSRF hole:
 //   * The session cookie is SameSite=Strict (backend auth.go: CookieName
-//     "pervagans_session"), so it rides ONLY on genuinely same-site
+//     "aiworkspace_session"), so it rides ONLY on genuinely same-site
 //     requests; a cross-origin attacker's POST never carries it, and the
 //     backend would reject such a request as unauthenticated anyway.
 //   * A real cross-origin browser POST ALWAYS sends an Origin header, so
@@ -85,7 +85,7 @@ function isCrossSite(req: NextRequest): boolean {
 // the session cookie present. Any one missing falls back to the normal
 // same-origin guard.
 const MESSAGE_APPEND_RE = /^api\/chats\/[^/]+\/messages$/;
-const SESSION_COOKIE = "pervagans_session";
+const SESSION_COOKIE = "aiworkspace_session";
 
 function isUnloadBeaconAppend(req: NextRequest, joined: string): boolean {
   if (req.method !== "POST") return false;

@@ -4,7 +4,7 @@
 # is enough to bring up auth, persistence, and the chat UI without the
 # MCPs (the backend's /api/chat just gathers from zero connectors).
 #
-# All services share the `pervagans` network. We declare it as
+# All services share the `aiworkspace` network. We declare it as
 # external so the MCP file owns its lifecycle — `docker compose down`
 # on this file alone won't tear out from under the running MCPs.
 
@@ -12,18 +12,18 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-pervagans}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pervagans}
-      POSTGRES_DB: ${POSTGRES_DB:-pervagans}
+      POSTGRES_USER: ${POSTGRES_USER:-aiworkspace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aiworkspace}
+      POSTGRES_DB: ${POSTGRES_DB:-aiworkspace}
     volumes:
-      - pervagans-pgdata:/var/lib/postgresql/data
+      - aiworkspace-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-pervagans}"]
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-aiworkspace}"]
       interval: 10s
       timeout: 5s
       retries: 5
     restart: unless-stopped
-    networks: [pervagans]
+    networks: [aiworkspace]
 
   redis:
     image: redis:7-alpine
@@ -36,16 +36,16 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
-    networks: [pervagans]
+    networks: [aiworkspace]
 
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: pervagans/backend:latest
+    image: aiworkspace/backend:latest
     env_file: .env
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://pervagans:pervagans@postgres:5432/pervagans?sslmode=disable}
+      DATABASE_URL: ${DATABASE_URL:-postgres://aiworkspace:aiworkspace@postgres:5432/aiworkspace?sslmode=disable}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       PORT: "8080"
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3000}
@@ -62,7 +62,7 @@ services:
     ports:
       - "8080:8080"
     restart: unless-stopped
-    networks: [pervagans]
+    networks: [aiworkspace]
 
   frontend:
     build:
@@ -72,7 +72,7 @@ services:
       # `npm run build` failed.
       context: apps/web
       dockerfile: Dockerfile
-    image: pervagans/frontend:latest
+    image: aiworkspace/frontend:latest
     environment:
       BACKEND_URL: http://backend:8080
       NODE_ENV: production
@@ -81,15 +81,15 @@ services:
     ports:
       - "3000:3000"
     restart: unless-stopped
-    networks: [pervagans]
+    networks: [aiworkspace]
 
 volumes:
-  pervagans-pgdata:
+  aiworkspace-pgdata:
 
 networks:
-  pervagans:
-    name: pervagans
+  aiworkspace:
+    name: aiworkspace
     # external: true would require the MCP compose file to be up
     # first; instead we let the first `docker compose up` create the
-    # network and the MCP file's `name: pervagans` reuses it.
+    # network and the MCP file's `name: aiworkspace` reuses it.
     driver: bridge

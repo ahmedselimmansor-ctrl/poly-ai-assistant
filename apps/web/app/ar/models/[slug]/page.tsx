@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MODELS, getModel, modelsByType, planLabel, type PlanTier } from "../../../(marketing)/models/catalog";
 
-const SITE = "https://pervagans.com";
+const SITE = "https://aiworkspace.com";
 
 // Real monthly USD entry price per plan tier, mirroring /pricing. Tiers
 // restructured from five down to three (free/pro/max, see PLAN_ORDER in
@@ -29,8 +29,8 @@ export async function generateMetadata(
   const { slug } = await params;
   const m = getModel(slug);
   if (!m) return { title: "النموذج غير موجود" };
-  const title = `${m.name} عبر الإنترنت في Pervagans`;
-  const description = `استخدم ${m.name} من ${m.maker} في Pervagans لبناء العروض التقديمية وتشغيل البحث المعمّق والعمل داخل Projects. ${m.taglineAr} ${m.plan === "free" ? "متاح مجانًا." : `متاح على خطة ${planLabel(m.plan, "ar")}.`} رصيد credits مشترك مع باقي النماذج.`;
+  const title = `${m.name} عبر الإنترنت في Ai workspace`;
+  const description = `استخدم ${m.name} من ${m.maker} في Ai workspace لبناء العروض التقديمية وتشغيل البحث المعمّق والعمل داخل Projects. ${m.taglineAr} ${m.plan === "free" ? "متاح مجانًا." : `متاح على خطة ${planLabel(m.plan, "ar")}.`} رصيد credits مشترك مع باقي النماذج.`;
   return {
     title,
     description,
@@ -64,7 +64,7 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
       },
       {
         "@type": "SoftwareApplication",
-        name: `${m.name} في Pervagans`,
+        name: `${m.name} في Ai workspace`,
         applicationCategory: "BusinessApplication",
         // ليس الويب وحده: التطبيق الأصلي على Windows يُنزَّل من /download.
         operatingSystem: "Web, Windows",
@@ -82,7 +82,7 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
             name: `كيف أستخدم ${m.name}؟`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `سجّل الدخول في Pervagans، وافتح أي محادثة أو Project أو ميزة، واختر ${m.name} من قائمة النماذج. يشغّل النموذج ما تشغّله بقية النماذج: العروض التقديمية والبحث المعمّق وProjects وArtifacts. يمكنك تبديل النماذج في أي وقت، وكلّها تسحب من رصيد الـ credits المشترك نفسه، على الويب وعلى تطبيق سطح المكتب لـ Windows.`,
+              text: `سجّل الدخول في Ai workspace، وافتح أي محادثة أو Project أو ميزة، واختر ${m.name} من قائمة النماذج. يشغّل النموذج ما تشغّله بقية النماذج: العروض التقديمية والبحث المعمّق وProjects وArtifacts. يمكنك تبديل النماذج في أي وقت، وكلّها تسحب من رصيد الـ credits المشترك نفسه، على الويب وعلى تطبيق سطح المكتب لـ Windows.`,
             },
           },
           {
@@ -91,8 +91,8 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
             acceptedAnswer: {
               "@type": "Answer",
               text: isFree
-                ? `نعم. ${m.name} ضمن خطة Pervagans المجانية بـ ${FREE_CREDITS} رصيد شهري، دون بطاقة.`
-                : `${m.name} متاح على خطة ${planLabel(m.plan, "ar")} في Pervagans (بـ $${PLAN_PRICE[m.plan]}/شهريًّا). تتيح لك الخطة المجانية ($${PLAN_PRICE.free}) تجربة النماذج الأساسية أولًا، ثم الترقية عندما تحتاج إلى ${m.name}.`,
+                ? `نعم. ${m.name} ضمن خطة Ai workspace المجانية بـ ${FREE_CREDITS} رصيد شهري، دون بطاقة.`
+                : `${m.name} متاح على خطة ${planLabel(m.plan, "ar")} في Ai workspace (بـ $${PLAN_PRICE[m.plan]}/شهريًّا). تتيح لك الخطة المجانية ($${PLAN_PRICE.free}) تجربة النماذج الأساسية أولًا، ثم الترقية عندما تحتاج إلى ${m.name}.`,
             },
           },
         ],
@@ -150,7 +150,7 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-eyebrow">في Pervagans</span>
+            <span className="mkt-eyebrow">في Ai workspace</span>
             <h2 className="mkt-h2">استخدم {m.name} دون التنقّل بين الأدوات</h2>
             <p className="mkt-sub">
               يوجد {m.name} في مساحة العمل نفسها مع باقي النماذج، ويشغّل الإمكانات نفسها: العروض
@@ -183,7 +183,7 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
       {related.length > 0 && (
         <section className="mkt-section" style={{ paddingTop: 0 }}>
           <div className="mkt-wrap">
-            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>{typeAr === "نموذج نصّي" ? "نماذج نصوص" : typeAr === "نموذج صور" ? "نماذج صور" : "نماذج فيديو"} أخرى في Pervagans</h2>
+            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 16 }}>{typeAr === "نموذج نصّي" ? "نماذج نصوص" : typeAr === "نموذج صور" ? "نماذج صور" : "نماذج فيديو"} أخرى في Ai workspace</h2>
             <div className="mkt-grid">
               {related.map((r) => (
                 <Link key={r.slug} href={`/ar/models/${r.slug}`} className="mkt-card mkt-card--link" style={{ textDecoration: "none", minWidth: 0 }}>
@@ -207,7 +207,7 @@ export default async function ArabicModelPage({ params }: { params: Promise<{ sl
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">{isFree ? `ابدأ بـ ${m.name} مجانًا` : `احصل على ${m.name} في Pervagans`}</h2>
+            <h2 className="mkt-h2">{isFree ? `ابدأ بـ ${m.name} مجانًا` : `احصل على ${m.name} في Ai workspace`}</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               {isFree
                 ? `${m.name} متاح مجانًا. أنشئ حسابك في ثوانٍ، دون بطاقة.`

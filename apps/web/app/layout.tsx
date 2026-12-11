@@ -147,22 +147,22 @@ const FONT_TOKEN_BRIDGE: React.CSSProperties & Record<`--${string}`, string> = {
 // "standalone") we already run on GKE.
 export const revalidate = 60;
 
-const SITE_URL = "https://pervagans.com";
+const SITE_URL = "https://aiworkspace.com";
 const SITE_TITLE =
-  "Pervagans: Arabic & English AI Chat and Image Workspace";
+  "Ai workspace: Arabic & English AI Chat and Image Workspace";
 const SITE_DESCRIPTION =
-  "Pervagans is an all-in-one AI workspace in English and Arabic: chat with Claude, GPT & more, generate images, and build presentations. Start free.";
+  "Ai workspace is an all-in-one AI workspace in English and Arabic: chat with Claude, GPT & more, generate images, and build presentations. Start free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s · Pervagans",
+    template: "%s · Ai workspace",
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "Pervagans",
-    "Pervagans Ai",
+    "Ai workspace",
+    "Ai workspace",
     "AI workspace",
     "Arabic English AI",
     "Arabic AI",
@@ -173,18 +173,18 @@ export const metadata: Metadata = {
     "AI assistant",
     "AI chat",
   ],
-  applicationName: "Pervagans",
-  authors: [{ name: "Pervagans", url: SITE_URL }],
-  creator: "Pervagans",
-  publisher: "Pervagans",
+  applicationName: "Ai workspace",
+  authors: [{ name: "Ai workspace", url: SITE_URL }],
+  creator: "Ai workspace",
+  publisher: "Ai workspace",
   category: "technology",
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false, address: false, email: false },
   // Point every favicon size at the brand asset shipped in /public so the
   // browser tab gets the disc mark instead of the default globe.
   icons: {
-    icon: [{ url: "/pervagans-icon.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/pervagans-icon.png",
+    icon: [{ url: "/aiworkspace-icon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/aiworkspace-icon.png",
   },
   // The home page is one URL that serves either language with no separate /ar
   // counterpart, so it self-canonicalizes to "/" and lists only en + x-default (an `ar`
@@ -199,7 +199,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Pervagans",
+    siteName: "Ai workspace",
     url: SITE_URL,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -211,8 +211,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@Pervagans_Ai",
-    creator: "@Pervagans_Ai",
+    site: "@aiworkspace",
+    creator: "@aiworkspace",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     // No `images` here either: app/twitter-image.tsx (1200x630) is auto-wired
@@ -271,17 +271,17 @@ export const viewport: Viewport = {
 const PRE_PAINT_SCRIPT = `(function(){
   try {
     // Locale + theme are persisted as raw strings under their own keys by
-    // ui-context.tsx (LS_LOCALE="pervagans:locale", LS_THEME="pervagans:theme").
-    // The previous version read them off the "pervagans:prefs" JSON object
+    // ui-context.tsx (LS_LOCALE="aiworkspace:locale", LS_THEME="aiworkspace:theme").
+    // The previous version read them off the "aiworkspace:prefs" JSON object
     // (which only holds model/mode/draft) → p.locale/p.theme were always
     // undefined, so this script silently did nothing and the RTL/theme
     // flash it exists to prevent persisted on every load.
-    var locale = localStorage.getItem("pervagans:locale") || "en";
+    var locale = localStorage.getItem("aiworkspace:locale") || "en";
     // The /ar marketing routes are ALWAYS Arabic regardless of stored choice.
     // This gives crawlers (Googlebot renders JS) and first-time visitors the
     // correct lang=ar/dir=rtl on /ar pages WITHOUT forcing dynamic rendering.
     if (location.pathname === "/ar" || location.pathname.indexOf("/ar/") === 0) locale = "ar";
-    var theme = localStorage.getItem("pervagans:theme") || "system";
+    var theme = localStorage.getItem("aiworkspace:theme") || "system";
     if (theme === "system") {
       theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     }
@@ -300,82 +300,70 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://pervagans.com/#organization",
-      name: "Pervagans",
-      // alternateName ties legitimate brand casings AND common misspellings to
-      // the Pervagans entity so a mistyped brand query still resolves here. This
-      // is the canonical schema.org field for it — no high-authority domain owns
-      // strings like "pervgan"/"prvgnas", so this is genuinely winnable.
-      alternateName: [
-        "Pervagans Ai",
-        "Pervagans AI",
-        "PervagansAi",
-        "pervgan",
-        "prvgnas",
-        "pervagns",
-        "pravgns",
-        "pervgn",
-        "pirvagns",
-        "pirvagans",
-      ],
-      url: "https://pervagans.com",
+      "@id": "https://aiworkspace.com/#organization",
+      name: "Ai workspace",
+      // alternateName ties legitimate brand casings to the Ai workspace entity
+      // so a mistyped brand query still resolves here. This is the canonical
+      // schema.org field for it.
+      alternateName: ["Ai workspace", "AI Workspace", "aiworkspace"],
+      url: "https://aiworkspace.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://pervagans.com/pervagans-icon.png",
+        url: "https://aiworkspace.com/aiworkspace-icon.png",
         width: 512,
         height: 512,
       },
       description:
-        "Pervagans is an AI workspace in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build presentations, run deep research, and organize work in Projects with your own files and memory.",
-      brand: { "@type": "Brand", name: "Pervagans" },
-      founder: { "@id": "https://pervagans.com/#founder" },
+        "Ai workspace is an AI workspace in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build presentations, run deep research, and organize work in Projects with your own files and memory.",
+      brand: { "@type": "Brand", name: "Ai workspace" },
+      founder: { "@id": "https://aiworkspace.com/#founder" },
       sameAs: [
-        "https://www.linkedin.com/company/pervagans-ai",
-        "https://x.com/Pervagans_Ai",
+        "https://www.linkedin.com/company/aiworkspace",
+        "https://x.com/aiworkspace",
       ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "support@pervagans.com",
+        email: "support@aiworkspace.com",
         availableLanguage: ["en", "ar"],
       },
     },
     {
       "@type": "Person",
-      "@id": "https://pervagans.com/#founder",
+      "@id": "https://aiworkspace.com/#founder",
       name: "Ahmed Ramadan",
       jobTitle: "Founder & CEO",
-      worksFor: { "@id": "https://pervagans.com/#organization" },
-      url: "https://pervagans.com/about",
+      worksFor: { "@id": "https://aiworkspace.com/#organization" },
+      url: "https://aiworkspace.com/about",
       sameAs: [
-        "https://x.com/CEO_PervagansAi",
-        "https://www.linkedin.com/in/ahmed-ramadan-founder-ceo-pervagans-ai",
+        "https://x.com/aiworkspace",
+        "https://www.linkedin.com/in/ahmed-ramadan",
       ],
     },
     {
       "@type": "WebSite",
-      "@id": "https://pervagans.com/#website",
-      name: "Pervagans",
-      alternateName: ["Pervagans Ai", "Pervagans AI"],
-      url: "https://pervagans.com",
+      "@id": "https://aiworkspace.com/#website",
+      name: "Ai workspace",
+      alternateName: ["Ai workspace", "Ai workspace"],
+      url: "https://aiworkspace.com",
       description:
-        "Pervagans is an English and Arabic AI workspace for chat, AI image generation, and presentations.",
+        "Ai workspace is an English and Arabic AI workspace for chat, AI image generation, and presentations.",
       inLanguage: ["en", "ar"],
-      about: { "@id": "https://pervagans.com/#organization" },
-      publisher: { "@id": "https://pervagans.com/#organization" },
+      about: { "@id": "https://aiworkspace.com/#organization" },
+      publisher: { "@id": "https://aiworkspace.com/#organization" },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://pervagans.com/#app",
-      name: "Pervagans",
-      alternateName: ["Pervagans Ai", "Pervagans AI"],
+      "@id": "https://aiworkspace.com/#app",
+      name: "Ai workspace",
+      alternateName: ["Ai workspace", "Ai workspace"],
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: "https://pervagans.com",
+      url: "https://aiworkspace.com",
       description:
         "An all-in-one AI workspace on the web in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build editable presentations, run deep research with cited sources, and organize work in Projects grounded on your files and memory.",
       inLanguage: ["en", "ar"],
-      brand: { "@type": "Brand", name: "Pervagans" },
+      brand: { "@type": "Brand", name: "Ai workspace" },
       // Mirrors backend/internal/billing/plans.go exactly — Google renders these
       // as a price rich-result, so a stale figure is a wrong price shown in SERP.
       // Plans are free $0 / pro $20 / max $167, monthly only (no annual billing),
@@ -387,7 +375,7 @@ const JSON_LD = {
         highPrice: "167",
         priceCurrency: "USD",
         offerCount: 3,
-        url: "https://pervagans.com/pricing",
+        url: "https://aiworkspace.com/pricing",
         description: "Free plan available; paid plans for higher usage.",
       },
       featureList: [
@@ -398,7 +386,7 @@ const JSON_LD = {
         "Web search and deep research with cited sources",
         "English and Arabic with full RTL support",
       ],
-      publisher: { "@id": "https://pervagans.com/#organization" },
+      publisher: { "@id": "https://aiworkspace.com/#organization" },
     },
   ],
 };

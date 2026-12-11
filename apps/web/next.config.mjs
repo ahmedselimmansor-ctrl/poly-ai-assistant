@@ -71,12 +71,12 @@ const nextConfig = {
   async redirects() {
     return [
       // Force the apex host: robots.host, metadataBase, and sitemap SITE_URL all
-      // declare https://pervagans.com, so 308-redirect www -> apex to consolidate
+      // declare https://aiworkspace.com, so 308-redirect www -> apex to consolidate
       // duplicate-host indexing (self-canonical tags are a hint, not a directive).
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.pervagans.com" }],
-        destination: "https://pervagans.com/:path*",
+        has: [{ type: "host", value: "www.aiworkspace.com" }],
+        destination: "https://aiworkspace.com/:path*",
         permanent: true,
       },
       { source: "/features/image-video", destination: "/features/image", permanent: true },
@@ -277,7 +277,7 @@ const nextConfig = {
         // service worker and referenced as the PWA/notification icon. Give it a
         // long cache so repeat visits don't revalidate the 137 KB file. NOT
         // marked immutable because the filename is not content-hashed.
-        source: "/pervagans-icon.png",
+        source: "/aiworkspace-icon.png",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
     ];

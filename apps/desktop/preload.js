@@ -23,7 +23,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 const TITLEBAR_H = 40;
 
 try {
-  contextBridge.exposeInMainWorld("pervagansDesktop", {
+  contextBridge.exposeInMainWorld("aiworkspaceDesktop", {
     isDesktop: true,
     platform: process.platform,
   });
@@ -51,10 +51,10 @@ function injectTitlebarChrome() {
            top bar added to the web app must be added here too, or it will
            render under the native overlay controls.
         */
-        html[data-pervagans-desktop] .mkt-nav,
-        html[data-pervagans-desktop] .pst-topbar,
-        html[data-pervagans-desktop] .lib-tabs,
-        html[data-pervagans-desktop] .admin-topbar {
+        html[data-aiworkspace-desktop] .mkt-nav,
+        html[data-aiworkspace-desktop] .pst-topbar,
+        html[data-aiworkspace-desktop] .lib-tabs,
+        html[data-aiworkspace-desktop] .admin-topbar {
           margin-top: var(--pv-titlebar);
           top: var(--pv-titlebar);
         }
@@ -69,12 +69,12 @@ function injectTitlebarChrome() {
            control (brand/Home link, first DOM child) lands directly under
            them. Push just that header row down; it's a static flex child,
            not sticky, so margin-top alone (no top:) is correct here. */
-        html[dir="rtl"][data-pervagans-desktop] .sb-head-railed,
-        html[dir="rtl"][data-pervagans-desktop] .pst-sb-top,
-        html[dir="rtl"][data-pervagans-desktop] .feat-subsb-top,
-        html[dir="rtl"][data-pervagans-desktop] .cin-side-top,
-        html[dir="rtl"][data-pervagans-desktop] .com-side-top,
-        html[dir="rtl"][data-pervagans-desktop] .admin-brand {
+        html[dir="rtl"][data-aiworkspace-desktop] .sb-head-railed,
+        html[dir="rtl"][data-aiworkspace-desktop] .pst-sb-top,
+        html[dir="rtl"][data-aiworkspace-desktop] .feat-subsb-top,
+        html[dir="rtl"][data-aiworkspace-desktop] .cin-side-top,
+        html[dir="rtl"][data-aiworkspace-desktop] .com-side-top,
+        html[dir="rtl"][data-aiworkspace-desktop] .admin-brand {
           margin-top: var(--pv-titlebar);
         }
         /* RTL + collapsed main sidebar: .sb-collapse becomes the ONLY child
@@ -84,7 +84,7 @@ function injectTitlebarChrome() {
            clickable. Push the whole row down instead of relying on the
            general rule above (which only fires for the expanded 248px case
            where justify-content:space-between already keeps it clear). */
-        html[dir="rtl"][data-pervagans-desktop] .shell[data-collapsed="true"] .sb-head-railed {
+        html[dir="rtl"][data-aiworkspace-desktop] .shell[data-collapsed="true"] .sb-head-railed {
           padding-block-start: var(--pv-titlebar);
         }
 
@@ -94,20 +94,20 @@ function injectTitlebarChrome() {
            It's a static flex child of the drawer, not sticky — padding-top
            on the header (not margin/transform on the drawer itself, which
            would fight its slide-in transition) is the safe fix. */
-        html[data-pervagans-desktop] .admin-drawer-head {
+        html[data-aiworkspace-desktop] .admin-drawer-head {
           padding-top: calc(20px + var(--pv-titlebar));
         }
 
         /* Gallery lightbox close button — full-viewport overlay, its own
            top offset (14px) leaves most of the button under the drag strip. */
-        html[data-pervagans-desktop] .glb-close {
+        html[data-aiworkspace-desktop] .glb-close {
           top: calc(max(14px, env(safe-area-inset-top)) + var(--pv-titlebar));
         }
 
         /* Marketing mobile-nav drawer — docks flush to the window's trailing
            edge; its close button sits under the drag strip at the app's own
            minWidth (940) once the nav collapses to a hamburger (<1024px). */
-        html[data-pervagans-desktop] .mkt-drawer {
+        html[data-aiworkspace-desktop] .mkt-drawer {
           inset-block-start: var(--pv-titlebar);
         }
 
@@ -149,13 +149,13 @@ function injectTitlebarChrome() {
            attribute the web app already toggles, so the boundary always
            lines up with the sidebar's actual visible edge (mirrors the
            identical fix already used for .main::before's ambient field). */
-        html[data-pervagans-desktop] .shell[data-collapsed="true"] ~ #pv-titlebar-drag {
+        html[data-aiworkspace-desktop] .shell[data-collapsed="true"] ~ #pv-titlebar-drag {
           inset-inline-start: 68px;
         }
         /* Pages with no sidebar at all (offline.html, the crash/recovery
            screen) shouldn't lose the left ~248px of drag area to a column
            that doesn't exist there — go full width instead. */
-        html[data-pervagans-desktop]:not(:has(.shell)) #pv-titlebar-drag {
+        html[data-aiworkspace-desktop]:not(:has(.shell)) #pv-titlebar-drag {
           inset-inline-start: 0;
         }
         /* Safety net: mark every genuinely interactive element no-drag,
@@ -167,14 +167,14 @@ function injectTitlebarChrome() {
            one discovered. Cheap and side-effect-free: it only affects what
            OS-level drag-region hit-testing sees, never normal click/focus
            behavior. */
-        html[data-pervagans-desktop] button,
-        html[data-pervagans-desktop] a,
-        html[data-pervagans-desktop] [role="button"],
-        html[data-pervagans-desktop] input,
-        html[data-pervagans-desktop] select,
-        html[data-pervagans-desktop] textarea,
-        html[data-pervagans-desktop] [data-sonner-toaster],
-        html[data-pervagans-desktop] [data-close-button] {
+        html[data-aiworkspace-desktop] button,
+        html[data-aiworkspace-desktop] a,
+        html[data-aiworkspace-desktop] [role="button"],
+        html[data-aiworkspace-desktop] input,
+        html[data-aiworkspace-desktop] select,
+        html[data-aiworkspace-desktop] textarea,
+        html[data-aiworkspace-desktop] [data-sonner-toaster],
+        html[data-aiworkspace-desktop] [data-close-button] {
           -webkit-app-region: no-drag;
           app-region: no-drag;
         }
@@ -184,28 +184,28 @@ function injectTitlebarChrome() {
            leave-full-screen (see the ipcRenderer listener below); pure-CSS
            :fullscreen can't see this because Electron's native fullscreen
            isn't the content Fullscreen API. */
-        html.pv-fullscreen[data-pervagans-desktop] .mkt-nav,
-        html.pv-fullscreen[data-pervagans-desktop] .pst-topbar,
-        html.pv-fullscreen[data-pervagans-desktop] .lib-tabs,
-        html.pv-fullscreen[data-pervagans-desktop] .admin-topbar {
+        html.pv-fullscreen[data-aiworkspace-desktop] .mkt-nav,
+        html.pv-fullscreen[data-aiworkspace-desktop] .pst-topbar,
+        html.pv-fullscreen[data-aiworkspace-desktop] .lib-tabs,
+        html.pv-fullscreen[data-aiworkspace-desktop] .admin-topbar {
           margin-top: 0;
           top: 0;
         }
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .sb-head-railed,
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .pst-sb-top,
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .feat-subsb-top,
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .cin-side-top,
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .com-side-top,
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .admin-brand {
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .sb-head-railed,
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .pst-sb-top,
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .feat-subsb-top,
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .cin-side-top,
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .com-side-top,
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .admin-brand {
           margin-top: 0;
         }
-        html.pv-fullscreen[dir="rtl"][data-pervagans-desktop] .shell[data-collapsed="true"] .sb-head-railed {
+        html.pv-fullscreen[dir="rtl"][data-aiworkspace-desktop] .shell[data-collapsed="true"] .sb-head-railed {
           padding-block-start: 0;
         }
-        html.pv-fullscreen[data-pervagans-desktop] .glb-close {
+        html.pv-fullscreen[data-aiworkspace-desktop] .glb-close {
           top: max(14px, env(safe-area-inset-top));
         }
-        html.pv-fullscreen[data-pervagans-desktop] .mkt-drawer {
+        html.pv-fullscreen[data-aiworkspace-desktop] .mkt-drawer {
           inset-block-start: 0;
         }
         html.pv-fullscreen #pv-titlebar-drag { display: none; }
@@ -250,7 +250,7 @@ function watchTheme() {
 // on themeObserver), so calling them multiple times is harmless.
 function tryInit() {
   if (!document.documentElement) return;
-  try { document.documentElement.setAttribute("data-pervagans-desktop", "1"); } catch (_) {}
+  try { document.documentElement.setAttribute("data-aiworkspace-desktop", "1"); } catch (_) {}
   injectTitlebarChrome();
   watchTheme();
 }

@@ -9,7 +9,7 @@ options:
 # ship the presentation-feature + domain-rename fixes as tag v392.
 substitutions:
   _REGION: us-central1
-  _REPO: pervagans
+  _REPO: aiworkspace
   _TAG: v392
 
 images:

@@ -10,7 +10,7 @@
 // title/description/OG in generateMetadata + the root-layout entity graph.
 import type { Metadata } from "next";
 
-const SITE_URL = "https://pervagans.com";
+const SITE_URL = "https://aiworkspace.com";
 
 // The two slugs that are public/indexable (mirrors middleware FEATURE_PUBLIC).
 // Any slug NOT in this set is gated and must be noindex.
@@ -22,8 +22,8 @@ const TITLES: Record<string, string> = {
 };
 
 const DESCRIPTIONS: Record<string, string> = {
-  "image":        "Pervagans is an AI image generator in English and Arabic. Create, edit, inpaint and upscale on-brand visuals in one fast workspace. Try free.",
-  "presentation": "Pervagans is an AI presentation maker: turn a prompt into a polished deck with auto-layout and PPTX/PDF export. English and Arabic. Start free.",
+  "image":        "Ai workspace is an AI image generator in English and Arabic. Create, edit, inpaint and upscale on-brand visuals in one fast workspace. Try free.",
+  "presentation": "Ai workspace is an AI presentation maker: turn a prompt into a polished deck with auto-layout and PPTX/PDF export. English and Arabic. Start free.",
 };
 
 export async function generateMetadata(
@@ -46,10 +46,10 @@ export async function generateMetadata(
   }
 
   const path = `/features/${slug}`;
-  const description = DESCRIPTIONS[slug] ?? `Pervagans workspace for ${label.toLowerCase()}.`;
+  const description = DESCRIPTIONS[slug] ?? `Ai workspace workspace for ${label.toLowerCase()}.`;
   // OG/Twitter titles don't go through the site title template, so they
   // carry the brand suffix explicitly.
-  const socialTitle = `${label} · Pervagans`;
+  const socialTitle = `${label} · Ai workspace`;
   return {
     title: label,
     description,
@@ -66,8 +66,8 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      site: "@Pervagans_Ai",
-      creator: "@Pervagans_Ai",
+      site: "@aiworkspace",
+      creator: "@aiworkspace",
       title: socialTitle,
       description,
     },
@@ -89,15 +89,15 @@ type SeoContent = {
 const SEO_CONTENT: Record<string, SeoContent> = {
   image: {
     h1: "AI Image Generator",
-    h2: "Create, edit and upscale on-brand visuals with Pervagans",
+    h2: "Create, edit and upscale on-brand visuals with Ai workspace",
     paragraphs: [
-      "Pervagans is an AI image generator built for teams that work in both English and Arabic. Describe what you need in plain language and turn text into images in seconds, then refine the result with editing, inpainting, outpainting, background removal and high-resolution upscaling — all inside one fast, browser-based workspace. There is nothing to install and it is free to try.",
-      "Beyond one-off generations, Pervagans helps you stay on brand. Lock a visual style, reuse reference images, generate consistent variations for campaigns and export clean, ready-to-use assets for social, web and print. Whether you are a marketer producing ad creative, a designer exploring concepts or a founder building a brand from scratch, the AI image generator keeps your colors, look and tone consistent across every visual you make. الإنشاء والتحرير باللغتين العربية والإنجليزية في مساحة عمل واحدة.",
+      "Ai workspace is an AI image generator built for teams that work in both English and Arabic. Describe what you need in plain language and turn text into images in seconds, then refine the result with editing, inpainting, outpainting, background removal and high-resolution upscaling — all inside one fast, browser-based workspace. There is nothing to install and it is free to try.",
+      "Beyond one-off generations, Ai workspace helps you stay on brand. Lock a visual style, reuse reference images, generate consistent variations for campaigns and export clean, ready-to-use assets for social, web and print. Whether you are a marketer producing ad creative, a designer exploring concepts or a founder building a brand from scratch, the AI image generator keeps your colors, look and tone consistent across every visual you make. الإنشاء والتحرير باللغتين العربية والإنجليزية في مساحة عمل واحدة.",
     ],
     faq: [
-      { q: "Is the Pervagans AI image generator free to try?", a: "Yes. You can create and edit images for free to see how Pervagans fits your workflow before upgrading." },
+      { q: "Is the Ai workspace image generator free to try?", a: "Yes. You can create and edit images for free to see how Ai workspace fits your workflow before upgrading." },
       { q: "Can I edit or inpaint existing images?", a: "Yes. You can upload an image and use inpainting, outpainting, background removal and upscaling to refine it without starting over." },
-      { q: "Does it work in Arabic and English?", a: "Yes. Pervagans supports both languages end to end, so you can prompt and work in English and Arabic in the same workspace, with full right-to-left layout." },
+      { q: "Does it work in Arabic and English?", a: "Yes. Ai workspace supports both languages end to end, so you can prompt and work in English and Arabic in the same workspace, with full right-to-left layout." },
       { q: "Can I keep my visuals on-brand?", a: "Yes. You can lock a style and reuse references so generated images stay consistent with your brand colors and look." },
     ],
     applicationCategory: "DesignApplication",
@@ -112,13 +112,13 @@ const SEO_CONTENT: Record<string, SeoContent> = {
   },
   presentation: {
     h1: "AI Presentation Maker",
-    h2: "Turn a prompt into a polished, on-brand deck with Pervagans",
+    h2: "Turn a prompt into a polished, on-brand deck with Ai workspace",
     paragraphs: [
-      "Pervagans is an AI presentation maker that turns a single prompt into a complete, polished deck. Describe your topic and audience, and Pervagans drafts the structure, writes the slide copy and applies auto-layout so every slide looks designed rather than thrown together. You can edit any slide, restyle the whole deck and export to PPTX or PDF — all in one workspace that works in English and Arabic, free to try.",
-      "Instead of starting from a blank slide, you start from a smart first draft and spend your time refining the story. Pervagans keeps your typography, colors and spacing consistent so the deck stays on brand from title to closing slide, and the workspace lets you build presentations in English or Arabic — with full right-to-left layout — without switching tools. It is built for founders pitching investors, teams reporting results and anyone who needs a clean deck fast. إنشاء عروض تقديمية احترافية من فكرة واحدة.",
+      "Ai workspace is an AI presentation maker that turns a single prompt into a complete, polished deck. Describe your topic and audience, and Ai workspace drafts the structure, writes the slide copy and applies auto-layout so every slide looks designed rather than thrown together. You can edit any slide, restyle the whole deck and export to PPTX or PDF — all in one workspace that works in English and Arabic, free to try.",
+      "Instead of starting from a blank slide, you start from a smart first draft and spend your time refining the story. Ai workspace keeps your typography, colors and spacing consistent so the deck stays on brand from title to closing slide, and the workspace lets you build presentations in English or Arabic — with full right-to-left layout — without switching tools. It is built for founders pitching investors, teams reporting results and anyone who needs a clean deck fast. إنشاء عروض تقديمية احترافية من فكرة واحدة.",
     ],
     faq: [
-      { q: "Is the Pervagans AI presentation maker free to try?", a: "Yes. You can generate and edit a deck for free before deciding to upgrade." },
+      { q: "Is the Ai workspace presentation maker free to try?", a: "Yes. You can generate and edit a deck for free before deciding to upgrade." },
       { q: "Can I export to PowerPoint and PDF?", a: "Yes. Finished decks export to PPTX and PDF so you can present or share them anywhere." },
       { q: "Does it support Arabic and English?", a: "Yes. The workspace works in both languages, so you can build presentations in English and Arabic, with full right-to-left layout." },
       { q: "Will the slides stay on-brand?", a: "Yes. Auto-layout keeps typography, colors and spacing consistent across every slide in the deck." },
@@ -144,7 +144,7 @@ function FeatureSeoSection({ slug }: { slug: string }) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${SITE_URL}${path}#app`,
-    name: `Pervagans ${content.h1}`,
+    name: `Ai workspace ${content.h1}`,
     url: `${SITE_URL}${path}`,
     description: DESCRIPTIONS[slug],
     applicationCategory: content.applicationCategory,
