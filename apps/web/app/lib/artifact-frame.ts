@@ -56,7 +56,7 @@ const BOOTSTRAP =
 
 // ── On-brand design system injected into EVERY artifact ─────────────────────
 // The null-origin frame can't read the app's CSS custom properties, so we
-// hardcode the aiworkspace palette here (mirrors tokens.css). Provides: a reset,
+// hardcode the Poly AI Assistant palette here (mirrors tokens.css). Provides: a reset,
 // system-font typography (no external webfonts — font-src is data: only), the
 // core tokens, and a small library of component classes (pv-*) the model is
 // told about in the system prompt so infographics come out consistent and

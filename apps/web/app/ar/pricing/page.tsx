@@ -3,31 +3,31 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 import PricingPlans from "./PricingPlans";
 
-// واجهة Ai workspace لغتان اثنتان لا غير: العربية والإنجليزية (‏Locale في
+// واجهة Poly AI Assistant لغتان اثنتان لا غير: العربية والإنجليزية (‏Locale في
 // app/i18n.ts هو "en" | "ar"). أي نصّ هنا يَعِد بأكثر من ذلك وعدٌ كاذب، وقد
 // سبق أن تسلّل إلى هذه الصفحة ادّعاءٌ بعدد أكبر من اللغات، فلا تُوسِّع العدد.
 export const metadata: Metadata = {
-  // العنوان يمرّ عبر قالب layout.tsx الذي يضيف « · Ai workspace»، فالحدّ العملي ~60
+  // العنوان يمرّ عبر قالب layout.tsx الذي يضيف « · Poly AI Assistant»، فالحدّ العملي ~60
   // حرفًا. دعم اللغتين ليس ادّعاء الصفحة الأول، والإمكانات هي ما يُقارَن عليه.
-  title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي",
+  title: "الأسعار: خطط مساعد الذكاء الاصطناعي",
   description:
-    "أسعار Ai workspace: ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا. رصيد credits واحد مشترك للعروض والبحث المعمّق والمشاريع والصور.",
+    "أسعار Poly AI Assistant: ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا. رصيد credits واحد مشترك للعروض والبحث المعمّق والمشاريع والصور.",
   alternates: {
     canonical: "/ar/pricing",
     languages: { ar: "/ar/pricing", en: "/pricing", "x-default": "/pricing" },
   },
   openGraph: {
-    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Ai workspace",
+    title: "الأسعار: خطط مساعد الذكاء الاصطناعي · Poly AI Assistant",
     description:
       "أسعار بسيطة تنمو معك. العروض والبحث المعمّق وProjects وArtifacts في كل خطة. ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا.",
-    url: "https://aiworkspace.com/ar/pricing",
+    url: "https://polyaiassistant.com/ar/pricing",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "الأسعار: خطط مساحة عمل الذكاء الاصطناعي · Ai workspace",
+    title: "الأسعار: خطط مساعد الذكاء الاصطناعي · Poly AI Assistant",
     description:
       "أسعار بسيطة تنمو معك. ابدأ مجانًا بـ 200 رصيد شهري، ثم Pro بـ 20 دولارًا أو Max بـ 167 دولارًا.",
   },
@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: "هل تطبيق سطح المكتب مشمول في كل الخطط؟",
-    a: "نعم، وتنزيله مجاني. تطبيق Ai workspace لسطح المكتب متاح لـ Windows من صفحة /download بمثبِّت بنقرة واحدة، ويعمل بالحساب نفسه ورصيد credits نفسه. لا يوجد اشتراك منفصل له، ولا فرق في الإمكانات بينه وبين الويب.",
+    a: "نعم، وتنزيله مجاني. تطبيق Poly AI Assistant لسطح المكتب متاح لـ Windows من صفحة /download بمثبِّت بنقرة واحدة، ويعمل بالحساب نفسه ورصيد credits نفسه. لا يوجد اشتراك منفصل له، ولا فرق في الإمكانات بينه وبين الويب.",
   },
   {
     q: "هل يمكنني تغيير خطّتي لاحقًا؟",
@@ -75,17 +75,17 @@ const SCHEMA = {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "https://aiworkspace.com/ar/pricing#breadcrumb",
+      "@id": "https://polyaiassistant.com/ar/pricing#breadcrumb",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "الأسعار", item: "https://aiworkspace.com/ar/pricing" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "الأسعار", item: "https://polyaiassistant.com/ar/pricing" },
       ],
     },
     {
       // شذرة عروض فقط، تُدمج عبر @id في عقدة SoftwareApplication المعرَّفة في
       // التخطيط الجذري، فيرى الزاحف كيانًا واحدًا للمنتج لا نوعين متنازعين
       // على المعرّف نفسه. الأسعار مطابقة لـ backend/internal/billing/plans.go.
-      "@id": "https://aiworkspace.com/#app",
+      "@id": "https://polyaiassistant.com/#app",
       offers: {
         "@type": "AggregateOffer",
         lowPrice: "0",
@@ -99,7 +99,7 @@ const SCHEMA = {
             price: "0",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/ar/pricing",
+            url: "https://polyaiassistant.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -108,7 +108,7 @@ const SCHEMA = {
             price: "20",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/ar/pricing",
+            url: "https://polyaiassistant.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -117,7 +117,7 @@ const SCHEMA = {
             price: "167",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/ar/pricing",
+            url: "https://polyaiassistant.com/ar/pricing",
             availability: "https://schema.org/InStock",
           },
         ],
@@ -125,7 +125,7 @@ const SCHEMA = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://aiworkspace.com/ar/pricing#faq",
+      "@id": "https://polyaiassistant.com/ar/pricing#faq",
       inLanguage: "ar",
       mainEntity: FAQ.map((f) => ({
         "@type": "Question",
@@ -184,7 +184,7 @@ export default function ArabicPricingPage() {
             <h2 className="mkt-h2">وحدة واحدة بسيطة لكل استخدامك للذكاء الاصطناعي</h2>
             <p className="mkt-sub">
               بدل مطاردة عدّادات منفصلة للمحادثة والصور والبحث، يستخدم{" "}
-              <bdi dir="ltr" lang="en">Ai workspace</bdi> رصيدًا واحدًا مشتركًا، فتعرف دائمًا أين تقف.
+              <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> رصيدًا واحدًا مشتركًا، فتعرف دائمًا أين تقف.
             </p>
           </div>
 
@@ -228,7 +228,7 @@ export default function ArabicPricingPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">ما تشترك فيه كل الخطط</span>
-            <h2 className="mkt-h2">كل ما تتضمّنه مساحة عمل ذكاء اصطناعي متكاملة</h2>
+            <h2 className="mkt-h2">كل ما يتضمّنه مساعد ذكاء اصطناعي متكامل</h2>
           </div>
 
           <div className="mkt-rows" style={{ marginTop: 28 }}>
@@ -421,7 +421,7 @@ export default function ArabicPricingPage() {
             <span className="mkt-kicker">الأسئلة الشائعة</span>
             <h2 className="mkt-h2">أسئلة الأسعار، مُجابة</h2>
             <p className="mkt-sub">
-              ما زلت تقارن؟ اعرف المزيد <Link href="/ar/about">عن Ai workspace</Link> أو{" "}
+              ما زلت تقارن؟ اعرف المزيد <Link href="/ar/about">عن Poly AI Assistant</Link> أو{" "}
               <Link href="/signup">ابدأ مجانًا</Link> مباشرةً.
             </p>
           </div>

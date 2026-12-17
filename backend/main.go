@@ -310,7 +310,7 @@ func main() {
 		// 503 with "mfa not configured" rather than silently storing
 		// plaintext secrets, and Login() skips the second-factor gate
 		// entirely (treats every user as MFA-disabled).
-		mfaSvc, mfaErr := mfa.New(dbConn, "Ai workspace")
+		mfaSvc, mfaErr := mfa.New(dbConn, "Poly AI Assistant")
 		if mfaErr != nil {
 			log.Fatalf("mfa init: %v", mfaErr)
 		}

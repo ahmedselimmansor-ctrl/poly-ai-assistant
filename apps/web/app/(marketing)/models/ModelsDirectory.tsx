@@ -46,7 +46,7 @@ const MAKER_HUE: Record<string, string> = {
   "Zhipu AI": "var(--cyan)",
   DeepSeek: "var(--indigo)",
   xAI: "var(--fuchsia)",
-  "Ai workspace": "var(--rose)",
+  "Poly AI Assistant": "var(--rose)",
 };
 
 const TYPE_ORDER: ModelType[] = ["chat", "image"];

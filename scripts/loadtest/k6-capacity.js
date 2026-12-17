@@ -1,4 +1,4 @@
-// Capacity / "will the server survive load" test for aiworkspace.com.
+// Capacity / "will the server survive load" test for polyaiassistant.com.
 //
 // Run with the k6 load-testing tool (https://k6.io — single static binary,
 // no root/install needed: download the linux-amd64 tarball from
@@ -40,7 +40,7 @@
 //     the k6 summary right before it happened.
 //
 // ── ENV VARS ─────────────────────────────────────────────────────────────
-//   BASE_URL        default https://aiworkspace.com — point at a staging
+//   BASE_URL        default https://polyaiassistant.com — point at a staging
 //                   environment instead if one exists; there currently
 //                   isn't one for this project, hence the prod default.
 //   MAX_VUS         peak virtual users for `browse` and `db_pool` (default 30)
@@ -54,8 +54,8 @@
 //                   no login needed.
 //
 // Example:
-//   ALLOW_PROD=1 BASE_URL=https://aiworkspace.com MAX_VUS=10 DURATION=2m ./k6 run scripts/loadtest/k6-capacity.js
-//   TEST_EMAIL=loadtest@aiworkspace.com TEST_PASSWORD='...' MAX_VUS=50 ./k6 run scripts/loadtest/k6-capacity.js
+//   ALLOW_PROD=1 BASE_URL=https://polyaiassistant.com MAX_VUS=10 DURATION=2m ./k6 run scripts/loadtest/k6-capacity.js
+//   TEST_EMAIL=loadtest@polyaiassistant.com TEST_PASSWORD='...' MAX_VUS=50 ./k6 run scripts/loadtest/k6-capacity.js
 //   RUN_CHAT=1 ./k6 run scripts/loadtest/k6-capacity.js
 
 import http from "k6/http";
@@ -64,11 +64,11 @@ import { Rate, Trend } from "k6/metrics";
 
 // Defaults to LOCALHOST on purpose. A load-test script whose no-argument form
 // hammers production is a footgun: `./k6 run scripts/loadtest/k6-capacity.js`
-// with nothing set used to drive real traffic at aiworkspace.com, and the
+// with nothing set used to drive real traffic at polyaiassistant.com, and the
 // chat_smoke scenario spends real LLM money. Pointing it at the live site is
 // now a deliberate two-part act — the origin AND the opt-in flag.
 const BASE_URL = (__ENV.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-if (/aiworkspace\.com/i.test(BASE_URL) && __ENV.ALLOW_PROD !== "1") {
+if (/polyaiassistant\.com/i.test(BASE_URL) && __ENV.ALLOW_PROD !== "1") {
   throw new Error(
     `Refusing to load-test ${BASE_URL} without ALLOW_PROD=1. ` +
     `Re-run as: ALLOW_PROD=1 BASE_URL=${BASE_URL} ./k6 run scripts/loadtest/k6-capacity.js`,

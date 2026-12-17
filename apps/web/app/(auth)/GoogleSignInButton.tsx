@@ -22,7 +22,7 @@ import { useUI } from "../lib/ui-context";
 
 const GIS_SRC = "https://accounts.google.com/gsi/client";
 
-// True inside the Ai workspace Electron desktop shell (main.js appends a
+// True inside the Poly AI Assistant Electron desktop shell (main.js appends a
 // " AiWorkspaceDesktop/<v>" token to the UA). Electron ships NO FedCM UI, so the
 // default GIS flow (which prefers FedCM) sits waiting on a chooser that never
 // renders and "Continue with Google" stays blank. On desktop we therefore force

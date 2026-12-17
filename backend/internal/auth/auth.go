@@ -208,7 +208,7 @@ func (s *Service) Login(ctx context.Context, email, password, priorToken, ua, ip
 // claims — see verifyGoogleIDToken) and mints a session, mirroring Login's
 // contract for the password path. sub is Google's stable "sub" claim, the
 // primary lookup key — a user who later changes their Google account email
-// keeps the same Ai workspace account and every row owned by it. email/name
+// keeps the same Poly AI Assistant account and every row owned by it. email/name
 // only seed a brand-new account or link an existing password-based one.
 func (s *Service) LoginOrSignupWithGoogle(ctx context.Context, sub, email, name, priorToken, ua, ip string) (*User, string, error) {
 	email = strings.ToLower(strings.TrimSpace(email))

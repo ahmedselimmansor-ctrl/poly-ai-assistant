@@ -4,24 +4,24 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "سياسة الاسترداد: الفوترة والإلغاء",
   description:
-    "سياسة الاسترداد في Ai workspace: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
+    "سياسة الاسترداد في Poly AI Assistant: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
   alternates: {
     canonical: "/ar/refund",
     languages: { ar: "/ar/refund", en: "/refund", "x-default": "/refund" },
   },
   openGraph: {
-    title: "سياسة الاسترداد: الفوترة والإلغاء · Ai workspace",
+    title: "سياسة الاسترداد: الفوترة والإلغاء · Poly AI Assistant",
     description:
-      "سياسة الاسترداد في Ai workspace: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
-    url: "https://aiworkspace.com/ar/refund",
+      "سياسة الاسترداد في Poly AI Assistant: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
+    url: "https://polyaiassistant.com/ar/refund",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
-    title: "سياسة الاسترداد: الفوترة والإلغاء · Ai workspace",
+    title: "سياسة الاسترداد: الفوترة والإلغاء · Poly AI Assistant",
     description:
-      "سياسة الاسترداد في Ai workspace: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
+      "سياسة الاسترداد في Poly AI Assistant: نافذة استرداد بحسن نية مدّتها 14 يومًا على الاشتراكات الأولى، مفوترة عبر معالج المدفوعات. كيفية طلب الاسترداد أو الإلغاء.",
   },
 };
 
@@ -31,19 +31,19 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "سياسة الاسترداد", item: "https://aiworkspace.com/ar/refund" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "سياسة الاسترداد", item: "https://polyaiassistant.com/ar/refund" },
       ],
     },
     {
       "@type": "WebPage",
       name: "سياسة الاسترداد",
-      url: "https://aiworkspace.com/ar/refund",
+      url: "https://polyaiassistant.com/ar/refund",
       inLanguage: "ar",
       description:
-        "سياسة الاسترداد في Ai workspace: نافذة استرداد بحسن نية مدّتها 14 يومًا للاشتراكات الأولى، مفوترة بالبطاقة عبر معالج المدفوعات، بالإضافة إلى ما هو غير قابل للاسترداد وكيفية الإلغاء.",
-      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
-      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
+        "سياسة الاسترداد في Poly AI Assistant: نافذة استرداد بحسن نية مدّتها 14 يومًا للاشتراكات الأولى، مفوترة بالبطاقة عبر معالج المدفوعات، بالإضافة إلى ما هو غير قابل للاسترداد وكيفية الإلغاء.",
+      isPartOf: { "@type": "WebSite", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
+      publisher: { "@type": "Organization", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
       dateModified: "2026-06-01",
     },
   ],
@@ -93,9 +93,9 @@ export default function ArabicRefundPolicyPage() {
             <h2 className="mkt-h2" id="overview">1. نظرة عامة</h2>
             <p>
               توضّح سياسة الاسترداد هذه كيفية عمل عمليات الاسترداد والإلغاء للاشتراكات المدفوعة
-              في <bdi dir="ltr" lang="en">Ai workspace</bdi> (&laquo;Ai workspace&raquo;، &laquo;نحن&raquo; أو &laquo;لنا&raquo;)،
+              في <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> (&laquo;Poly AI Assistant&raquo;، &laquo;نحن&raquo; أو &laquo;لنا&raquo;)،
               مساحة العمل بالذكاء الاصطناعي بالعربية والإنجليزية المتاحة عبر الويب. نريدك
-              أن تشعر بالثقة عند تجربة <bdi dir="ltr" lang="en">Ai workspace</bdi>، لذا نبقي هذه السياسة واضحة وعادلة. وهي تشكّل
+              أن تشعر بالثقة عند تجربة <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>، لذا نبقي هذه السياسة واضحة وعادلة. وهي تشكّل
               جزءًا من{" "}
               <Link href="/ar/terms">شروط الخدمة</Link> الخاصة بنا وينبغي قراءتها معها.
             </p>
@@ -107,14 +107,14 @@ export default function ArabicRefundPolicyPage() {
 
             <h2 className="mkt-h2" id="free-plan">2. الخطة المجانية</h2>
             <p>
-              تتضمّن خطة <bdi dir="ltr" lang="en">Ai workspace</bdi> المجانية 200 وحدة رصيد شهريًا ولا تتطلّب وسيلة دفع. ولأنّ
+              تتضمّن خطة <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> المجانية 200 وحدة رصيد شهريًا ولا تتطلّب وسيلة دفع. ولأنّ
               الخطة المجانية لا تُحمّلك أي رسوم أبدًا، فليس هناك ما يُسترَدّ. ويمكنك استخدام
               الخطة المجانية للمدّة التي تشاء، ويمكنك الترقية إلى خطة مدفوعة متى كنت مستعدًّا.
             </p>
 
             <h2 className="mkt-h2" id="subscriptions">3. الاشتراكات والفوترة</h2>
             <p>
-              الخطط المدفوعة في <bdi dir="ltr" lang="en">Ai workspace</bdi> اشتراكات متكرّرة، تُفوتَر شهريًا:
+              الخطط المدفوعة في <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> اشتراكات متكرّرة، تُفوتَر شهريًا:
             </p>
             <ul>
               <li>
@@ -137,7 +137,7 @@ export default function ArabicRefundPolicyPage() {
             <h2 className="mkt-h2" id="refund-window">4. نافذة الاسترداد لمدّة 14 يومًا للمشتريات الأولى</h2>
             <p>
               نقدّم <strong>نافذة استرداد مدّتها 14 يومًا</strong> على أول عملية شراء
-              لاشتراكك. إذا كنت مشتركًا لأول مرّة في خطة مدفوعة ووجدت أنّ <bdi dir="ltr" lang="en">Ai workspace</bdi> ليس الخيار
+              لاشتراكك. إذا كنت مشتركًا لأول مرّة في خطة مدفوعة ووجدت أنّ <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> ليس الخيار
               المناسب لك، فتواصل معنا خلال 14 يومًا من ذلك الاستقطاع الأول وسنرتّب لك استردادًا
               كاملًا لتلك الدفعة الأولى. لا نماذج طويلة ولا إلحاح في البيع.
             </p>
@@ -180,7 +180,7 @@ export default function ArabicRefundPolicyPage() {
             <ul>
               <li>
                 <strong>راسلنا عبر البريد الإلكتروني</strong> على{" "}
-                <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a> من العنوان
+                <a href="mailto:support@polyaiassistant.com"><bdi dir="ltr" lang="en">support@polyaiassistant.com</bdi></a> من العنوان
                 المسجَّل في حسابك وأخبرنا باختصار بما حدث.
               </li>
               <li>
@@ -227,7 +227,7 @@ export default function ArabicRefundPolicyPage() {
             <p>
               إذا كنت تعتقد أنه قد جرى استقطاع مبلغ منك عن طريق الخطأ، فيرجى التواصل معنا أولًا
               على{" "}
-              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a>. فبإمكاننا في
+              <a href="mailto:support@polyaiassistant.com"><bdi dir="ltr" lang="en">support@polyaiassistant.com</bdi></a>. فبإمكاننا في
               الغالب حلّ مشكلات الفوترة بشكل أسرع وأيسر من نزاع بنكي. وقد يؤدّي تقديم مطالبة
               عكسية أو نزاع دفع لدى البنك أو مزوّد البطاقة قبل التواصل معنا إلى تعليق حسابك أثناء
               التحقيق في النزاع. ونحتفظ بالحق في الطعن في المطالبات العكسية التي تتعارض مع هذه
@@ -238,7 +238,7 @@ export default function ArabicRefundPolicyPage() {
             <h2 className="mkt-h2" id="contact">9. التواصل</h2>
             <p>
               هل لديك أسئلة بشأن استقطاع أو استرداد أو إلغاء؟ يسعدنا مساعدتك. راسلنا على{" "}
-              <a href="mailto:support@aiworkspace.com"><bdi dir="ltr" lang="en">support@aiworkspace.com</bdi></a> وضمّن معرّف
+              <a href="mailto:support@polyaiassistant.com"><bdi dir="ltr" lang="en">support@polyaiassistant.com</bdi></a> وضمّن معرّف
               الطلب كي نتمكّن من العثور على عملية شرائك بسرعة.
             </p>
 

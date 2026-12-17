@@ -4,22 +4,22 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Refund Policy: Billing & Cancellations",
   description:
-    "Ai workspace refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
+    "Poly AI Assistant refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
   alternates: {
     canonical: "/refund",
     languages: { ar: "/ar/refund", en: "/refund", "x-default": "/refund" },
   },
   openGraph: {
-    title: "Refund Policy: Billing & Cancellations · Ai workspace",
+    title: "Refund Policy: Billing & Cancellations · Poly AI Assistant",
     description:
-      "Ai workspace refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
-    url: "https://aiworkspace.com/refund",
+      "Poly AI Assistant refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
+    url: "https://polyaiassistant.com/refund",
     type: "website",
   },
   twitter: {
-    title: "Refund Policy: Billing & Cancellations · Ai workspace",
+    title: "Refund Policy: Billing & Cancellations · Poly AI Assistant",
     description:
-      "Ai workspace refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
+      "Poly AI Assistant refund policy: a 14-day good-faith refund window on first-time subscriptions, billed through our payment processor. How to request a refund or cancel.",
   },
 };
 
@@ -29,18 +29,18 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "Refund Policy", item: "https://aiworkspace.com/refund" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "Refund Policy", item: "https://polyaiassistant.com/refund" },
       ],
     },
     {
       "@type": "WebPage",
       name: "Refund Policy",
-      url: "https://aiworkspace.com/refund",
+      url: "https://polyaiassistant.com/refund",
       description:
-        "Ai workspace refund policy: a 14-day good-faith refund window for first-time subscriptions, billed by card through our payment processor, plus what is non-refundable and how to cancel.",
-      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
-      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
+        "Poly AI Assistant refund policy: a 14-day good-faith refund window for first-time subscriptions, billed by card through our payment processor, plus what is non-refundable and how to cancel.",
+      isPartOf: { "@type": "WebSite", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
+      publisher: { "@type": "Organization", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
       dateModified: "2026-06-01",
     },
   ],
@@ -90,9 +90,9 @@ export default function RefundPolicyPage() {
             <h2 className="mkt-h2" id="overview">1. Overview</h2>
             <p>
               This Refund Policy explains how refunds and cancellations work for paid
-              subscriptions to Ai workspace (&ldquo;Ai workspace&rdquo;, &ldquo;we&rdquo;,
-              &ldquo;us&rdquo; or &ldquo;our&rdquo;), the English and Arabic AI workspace
-              available on the web. We want you to feel confident trying Ai workspace, so we keep this
+              subscriptions to Poly AI Assistant (&ldquo;Poly AI Assistant&rdquo;, &ldquo;we&rdquo;,
+              &ldquo;us&rdquo; or &ldquo;our&rdquo;), the English and Arabic AI assistant
+              available on the web. We want you to feel confident trying Poly AI Assistant, so we keep this
               policy clear and fair. It forms part of, and should be read together with, our{" "}
               <Link href="/terms">Terms of Service</Link>.
             </p>
@@ -104,7 +104,7 @@ export default function RefundPolicyPage() {
 
             <h2 className="mkt-h2" id="free-plan">2. The Free plan</h2>
             <p>
-              The Ai workspace Free plan includes 200 monthly credits and does not require a payment
+              The Poly AI Assistant Free plan includes 200 monthly credits and does not require a payment
               method. Because the Free plan never charges you, there is nothing to refund. You can
               use the Free plan for as long as you like, and you can upgrade to a paid plan whenever
               you are ready.
@@ -112,7 +112,7 @@ export default function RefundPolicyPage() {
 
             <h2 className="mkt-h2" id="subscriptions">3. Subscriptions and billing</h2>
             <p>
-              Ai workspace paid plans are recurring subscriptions, billed monthly:
+              Poly AI Assistant paid plans are recurring subscriptions, billed monthly:
             </p>
             <ul>
               <li>
@@ -134,7 +134,7 @@ export default function RefundPolicyPage() {
             <h2 className="mkt-h2" id="refund-window">4. 14-day refund window for first-time purchases</h2>
             <p>
               We offer a <strong>14-day refund window</strong> on your first subscription purchase.
-              If you are a first-time subscriber to a paid plan and Ai workspace is not the right fit for
+              If you are a first-time subscriber to a paid plan and Poly AI Assistant is not the right fit for
               you, contact us within 14 days of that first charge and we will arrange a full refund of
               that initial payment. No long forms, no hard sell.
             </p>
@@ -177,7 +177,7 @@ export default function RefundPolicyPage() {
             <ul>
               <li>
                 <strong>Email us</strong> at{" "}
-                <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a> from the address on
+                <a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a> from the address on
                 your account and tell us briefly what happened.
               </li>
               <li>
@@ -197,7 +197,7 @@ export default function RefundPolicyPage() {
             <p>
               You can <strong>cancel at any time</strong> through our payment processor&rsquo;s customer
               portal, or by contacting us at{" "}
-              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. When you cancel:
+              <a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a>. When you cancel:
             </p>
             <ul>
               <li>
@@ -223,7 +223,7 @@ export default function RefundPolicyPage() {
             <h2 className="mkt-h2" id="chargebacks">8. Chargebacks</h2>
             <p>
               If you believe you have been charged in error, please contact us first at{" "}
-              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. We can almost always
+              <a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a>. We can almost always
               resolve billing issues faster and more easily than a bank dispute. Filing a chargeback
               or payment dispute with your bank or card provider before contacting us may result in
               your account being suspended while the dispute is investigated. We reserve the right to
@@ -234,7 +234,7 @@ export default function RefundPolicyPage() {
             <h2 className="mkt-h2" id="contact">9. Contact</h2>
             <p>
               Questions about a charge, a refund, or a cancellation? We are happy to help. Email us
-              at <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a> and include your
+              at <a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a> and include your
               order ID so we can find your purchase quickly.
             </p>
 

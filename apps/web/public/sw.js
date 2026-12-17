@@ -1,4 +1,4 @@
-// Ai workspace service worker.
+// Poly AI Assistant service worker.
 //
 // Strategy: stale-while-revalidate for static assets, network-with-
 // offline-fallback for HTML navigations (NOT cached — see below).
@@ -183,7 +183,7 @@ self.addEventListener("message", (event) => {
 self.addEventListener("push", (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { /* opaque push */ }
-  const title = data.title || "Ai workspace";
+  const title = data.title || "Poly AI Assistant";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",
@@ -200,7 +200,7 @@ self.addEventListener("notificationclick", (event) => {
   const target = (event.notification.data && event.notification.data.url) || "/";
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
-      // Focus an existing Ai workspace tab if one is open; else open the page.
+      // Focus an existing Poly AI Assistant tab if one is open; else open the page.
       for (const c of clients) {
         if (c.url && c.url.indexOf(self.location.origin) === 0 && "focus" in c) {
           c.navigate(target).catch(() => {});

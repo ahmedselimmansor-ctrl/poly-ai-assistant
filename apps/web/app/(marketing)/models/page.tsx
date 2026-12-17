@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     languages: { en: "/models", ar: "/ar/models", "x-default": "/models" },
   },
   openGraph: {
-    title: "AI Models in Ai workspace: 10 text models, one subscription",
+    title: "AI Models in Poly AI Assistant: 10 text models, one subscription",
     description:
       "Claude, GPT, Gemini, Grok and Qwen for chat, behind Presentation, Deep Research, Projects and Artifacts, on one shared credit pool.",
-    url: "https://aiworkspace.com/models",
+    url: "https://polyaiassistant.com/models",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    site: "@aiworkspace",
-    creator: "@aiworkspace",
-    title: "AI Models in Ai workspace: 10 text models, one subscription",
+    site: "@polyaiassistant",
+    creator: "@polyaiassistant",
+    title: "AI Models in Poly AI Assistant: 10 text models, one subscription",
     description:
       "10 leading AI models (Claude, GPT, Gemini, Grok and Qwen) behind Presentation, Deep Research, Projects and Artifacts. Web and Windows.",
   },
@@ -41,29 +41,29 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "Models", item: "https://aiworkspace.com/models" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "Models", item: "https://polyaiassistant.com/models" },
       ],
     },
     {
       "@type": "CollectionPage",
-      "@id": "https://aiworkspace.com/models#webpage",
-      url: "https://aiworkspace.com/models",
-      name: "AI models available in Ai workspace",
+      "@id": "https://polyaiassistant.com/models#webpage",
+      url: "https://polyaiassistant.com/models",
+      name: "AI models available in Poly AI Assistant",
       inLanguage: "en",
-      mainEntity: { "@id": "https://aiworkspace.com/models#models" },
+      mainEntity: { "@id": "https://polyaiassistant.com/models#models" },
     },
     {
       "@type": "ItemList",
-      "@id": "https://aiworkspace.com/models#models",
-      name: "AI models available in Ai workspace",
+      "@id": "https://polyaiassistant.com/models#models",
+      name: "AI models available in Poly AI Assistant",
       numberOfItems: MODELS.length,
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: MODELS.map((m, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: m.name,
-        item: `https://aiworkspace.com/models/${m.slug}`,
+        item: `https://polyaiassistant.com/models/${m.slug}`,
       })),
     },
   ],
@@ -79,7 +79,7 @@ export default function ModelsPage() {
           <span className="mkt-eyebrow">Every top model, one place</span>
           <h1 className="mkt-h1">Every leading AI model in one workspace</h1>
           <p className="mkt-lede">
-            Stop paying for and switching between separate tools. Ai workspace brings {TEXT_MODEL_COUNT} leading
+            Stop paying for and switching between separate tools. Poly AI Assistant brings {TEXT_MODEL_COUNT} leading
             text models (Claude, GPT, Gemini, Grok and Qwen) together on one shared
             credit pool, and puts them behind the four things you came for: editable Presentation
             decks, <Link href="/deep-research">Deep Research</Link> reports that cite every claim,

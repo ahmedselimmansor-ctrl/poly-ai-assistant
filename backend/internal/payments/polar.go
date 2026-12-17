@@ -56,7 +56,7 @@ type Polar struct {
 // NOTE: POLAR_PRODUCT_PRO_MONTHLY's actual value is set via Helm/env at deploy
 // time, NOT in this file, and must be the SAME Polar product UUID that used to
 // be POLAR_PRODUCT_GO_MONTHLY — the underlying Polar product was only relabeled
-// "Ai workspace Pro" in the dashboard, it wasn't recreated. That secret-value
+// "Poly AI Assistant Pro" in the dashboard, it wasn't recreated. That secret-value
 // change is out of scope here; it's handled separately by the deploying
 // engineer.
 var productEnvByPlan = map[string]string{

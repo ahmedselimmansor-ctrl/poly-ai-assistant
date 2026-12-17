@@ -7,7 +7,7 @@ import { DESKTOP_STREAM_PATH } from "../../../lib/desktop";
 // req.url is the internal origin (http://0.0.0.0:3000), so an absolute redirect
 // leaks that unreachable address to the browser. A relative Location is
 // resolved by the browser against the public address-bar URL
-// (https://aiworkspace.com/download/windows) → …/api/backend/api/desktop/windows.
+// (https://polyaiassistant.com/download/windows) → …/api/backend/api/desktop/windows.
 //
 // A 302 (not 301) + no-store keeps it uncached so a release can re-point
 // instantly. This is the stable, brand-domain download link we put on the page,

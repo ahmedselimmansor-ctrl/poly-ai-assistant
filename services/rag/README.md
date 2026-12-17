@@ -1,4 +1,4 @@
-# Ai workspace RAG service
+# Poly AI Assistant RAG service
 
 Retrieval for the Projects feature. Replaces the Go implementation that lived in
 `backend/internal/projects` and `backend/internal/llm/embeddings.go`.

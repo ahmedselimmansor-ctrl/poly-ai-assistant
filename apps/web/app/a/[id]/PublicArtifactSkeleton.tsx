@@ -61,7 +61,7 @@ export default function PublicArtifactSkeleton() {
           the bar keeps its 44px height and its space-between/wrap behaviour. */}
       <div className="art-public-inner art-public-bar" aria-hidden="true">
         <span className="art-public-mark">
-          {/* "Ai workspace" at 11px mono with .18em tracking ≈ 78px. */}
+          {/* "Poly AI Assistant" at 11px mono with .18em tracking ≈ 78px. */}
           <Skel w={78} h={11} r={6} />
         </span>
         <span className="art-public-cta">
@@ -71,7 +71,7 @@ export default function PublicArtifactSkeleton() {
 
       <PublicArtifactSheetSkeleton />
 
-      {/* Footer: "Made with · Ai workspace". The link's own 44px min-height sets
+      {/* Footer: "Made with · Poly AI Assistant". The link's own 44px min-height sets
           the row height, same trick as the header bar. */}
       <PublicArtifactFooterSkeleton />
     </div>
@@ -91,7 +91,7 @@ export function PublicArtifactSheetSkeleton() {
       <div className="art-public-inner" aria-hidden="true">
         <div className="art-public-sheet">
           <div className="art-public-head">
-            {/* Kicker — "A shared Ai workspace artifact". Kept inside the real
+            {/* Kicker — "A shared Poly AI Assistant artifact". Kept inside the real
                 `.art-public-kicker` with an inline-block bar so the span
                 measures its own 12px line box (14px); a bare 12px block was 2px
                 short and nudged the whole sheet. */}

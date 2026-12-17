@@ -302,7 +302,7 @@ export function MarketingNav({ locale }: { locale: Loc }) {
               instead of the raw 1024x1024 ~134KB source. `priority` because the
               mark is above the fold and an LCP candidate. */}
           <Image src="/aiworkspace-icon.png" alt="" width={26} height={26} priority style={{ width: 26, height: 26, flexShrink: 0 }} />
-          Ai workspace
+          Poly AI Assistant
         </Link>
 
         <div className="mkt-nav-links mkt-nav-links--desktop">
@@ -376,7 +376,7 @@ export function MarketingNav({ locale }: { locale: Loc }) {
             <div className="mkt-drawer-head">
               <Link href={home} className="mkt-brand" onClick={requestClose}>
                 <Image src="/aiworkspace-icon.png" alt="" width={24} height={24} style={{ width: 24, height: 24, flexShrink: 0 }} />
-                Ai workspace
+                Poly AI Assistant
               </Link>
               <button ref={drawerCloseRef} type="button" className="mkt-icon-btn" onClick={requestClose} aria-label={locale === "ar" ? "إغلاق" : "Close"}>
                 {CloseIcon}

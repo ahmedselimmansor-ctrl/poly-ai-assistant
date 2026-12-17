@@ -10,22 +10,22 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Delete your account and data",
   description:
-    "How to delete your Ai workspace account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
+    "How to delete your Poly AI Assistant account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
   alternates: {
     canonical: "/account-deletion",
     languages: { ar: "/ar/account-deletion", en: "/account-deletion", "x-default": "/account-deletion" },
   },
   openGraph: {
-    title: "Delete your account and data · Ai workspace",
+    title: "Delete your account and data · Poly AI Assistant",
     description:
-      "How to delete your Ai workspace account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
-    url: "https://aiworkspace.com/account-deletion",
+      "How to delete your Poly AI Assistant account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
+    url: "https://polyaiassistant.com/account-deletion",
     type: "website",
   },
   twitter: {
-    title: "Delete your account and data · Ai workspace",
+    title: "Delete your account and data · Poly AI Assistant",
     description:
-      "How to delete your Ai workspace account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
+      "How to delete your Poly AI Assistant account and data: what deletion destroys, that it cannot be undone, how to request it from the app or without it.",
   },
 };
 
@@ -35,18 +35,18 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "Account Deletion", item: "https://aiworkspace.com/account-deletion" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "Account Deletion", item: "https://polyaiassistant.com/account-deletion" },
       ],
     },
     {
       "@type": "WebPage",
       name: "Account Deletion",
-      url: "https://aiworkspace.com/account-deletion",
+      url: "https://polyaiassistant.com/account-deletion",
       description:
-        "How to delete your Ai workspace account (web and the Android app com.aiworkspace.app), what is destroyed, and what is retained for legal and accounting reasons.",
-      isPartOf: { "@type": "WebSite", name: "Ai workspace", url: "https://aiworkspace.com/" },
-      publisher: { "@type": "Organization", name: "Ai workspace", url: "https://aiworkspace.com/" },
+        "How to delete your Poly AI Assistant account (web and the Android app com.aiworkspace.app), what is destroyed, and what is retained for legal and accounting reasons.",
+      isPartOf: { "@type": "WebSite", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
+      publisher: { "@type": "Organization", name: "Poly AI Assistant", url: "https://polyaiassistant.com/" },
       dateModified: "2026-08-05",
     },
   ],
@@ -94,20 +94,20 @@ export default function AccountDeletionPage() {
             <div className="mkt-doc-card mkt-legal">
             <h2 className="mkt-h2" id="summary">Summary</h2>
             <p>
-              This page explains how to delete your Ai workspace account and the data attached to
-              it. It applies to the website at <Link href="/">aiworkspace.com</Link> and to the
-              Ai workspace Android app (package <strong>com.aiworkspace.app</strong>). Both use the
+              This page explains how to delete your Poly AI Assistant account and the data attached to
+              it. It applies to the website at <Link href="/">polyaiassistant.com</Link> and to the
+              Poly AI Assistant Android app (package <strong>com.aiworkspace.app</strong>). Both use the
               same account, so deleting the account deletes it everywhere.
             </p>
             <div className="mkt-legal-callout">
               <p>
-                <strong>In the app:</strong> open the Ai workspace Android app and go to{" "}
+                <strong>In the app:</strong> open the Poly AI Assistant Android app and go to{" "}
                 <strong>Settings &rarr; Delete account</strong>. You will be asked to confirm; the
                 deletion then happens immediately and signs you out.
               </p>
               <p>
                 <strong>Without the app:</strong> email{" "}
-                <a href="mailto:support@aiworkspace.com?subject=Delete%20my%20account">support@aiworkspace.com</a>{" "}
+                <a href="mailto:support@polyaiassistant.com?subject=Delete%20my%20account">support@polyaiassistant.com</a>{" "}
                 from the address you signed up with, with the subject{" "}
                 <strong>&ldquo;Delete my account&rdquo;</strong>. You do not need the app installed,
                 and you do not need to be signed in, to send this request.
@@ -182,7 +182,7 @@ export default function AccountDeletionPage() {
             </p>
             <p>
               <strong>Without the app.</strong> Send an email to{" "}
-              <a href="mailto:support@aiworkspace.com?subject=Delete%20my%20account">support@aiworkspace.com</a>{" "}
+              <a href="mailto:support@polyaiassistant.com?subject=Delete%20my%20account">support@polyaiassistant.com</a>{" "}
               from the email address on the account, asking us to delete it. This route works from
               any browser or mail client. You do not need to have the app installed, and you do
               not need to sign in. Please include:
@@ -206,7 +206,7 @@ export default function AccountDeletionPage() {
             <h2 className="mkt-h2" id="shared-links">Links you made public</h2>
             <p>
               If you used the share feature to publish an answer at a{" "}
-              <strong>aiworkspace.com/s/&hellip;</strong> link, that snapshot is stored separately from
+              <strong>polyaiassistant.com/s/&hellip;</strong> link, that snapshot is stored separately from
               your account so the link keeps working for the people you sent it to. It is{" "}
               <strong>not</strong> removed automatically when your account is deleted: its
               connection to you is severed, but the page stays up. Say so in your deletion request
@@ -245,7 +245,7 @@ export default function AccountDeletionPage() {
             </p>
             <p>
               Images you saved from the app to your device&rsquo;s gallery (under
-              Pictures/Ai workspace) are your own files on your own device. They stay there after
+              Pictures/Poly AI Assistant) are your own files on your own device. They stay there after
               deletion, and only you can remove them.
             </p>
 
@@ -253,7 +253,7 @@ export default function AccountDeletionPage() {
             <p>
               Questions about deletion, about what we hold, or about exercising any other
               privacy right (access, correction, portability) go to{" "}
-              <a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a>. Your rights and
+              <a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a>. Your rights and
               how we handle your data are described in full in our{" "}
               <Link href="/privacy">Privacy Policy</Link>.
             </p>

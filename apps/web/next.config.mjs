@@ -71,12 +71,12 @@ const nextConfig = {
   async redirects() {
     return [
       // Force the apex host: robots.host, metadataBase, and sitemap SITE_URL all
-      // declare https://aiworkspace.com, so 308-redirect www -> apex to consolidate
+      // declare https://polyaiassistant.com, so 308-redirect www -> apex to consolidate
       // duplicate-host indexing (self-canonical tags are a hint, not a directive).
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.aiworkspace.com" }],
-        destination: "https://aiworkspace.com/:path*",
+        has: [{ type: "host", value: "www.polyaiassistant.com" }],
+        destination: "https://polyaiassistant.com/:path*",
         permanent: true,
       },
       { source: "/features/image-video", destination: "/features/image", permanent: true },

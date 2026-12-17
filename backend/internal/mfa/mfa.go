@@ -51,13 +51,13 @@ type Service struct {
 }
 
 // New constructs the service. issuer is the brand name shown inside
-// the authenticator app (e.g. "Ai workspace"). The MFA_ENCRYPTION_KEY
+// the authenticator app (e.g. "Poly AI Assistant"). The MFA_ENCRYPTION_KEY
 // env var must contain a base64-encoded 32-byte key — without it, MFA
 // endpoints return ErrMFAEncKeyMissing rather than silently storing
 // secrets in plaintext.
 func New(d *db.DB, issuer string) (*Service, error) {
 	if issuer == "" {
-		issuer = "Ai workspace"
+		issuer = "Poly AI Assistant"
 	}
 	keyB64 := strings.TrimSpace(os.Getenv("MFA_ENCRYPTION_KEY"))
 	if keyB64 == "" {

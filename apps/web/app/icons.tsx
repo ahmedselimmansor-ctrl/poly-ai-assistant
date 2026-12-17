@@ -207,7 +207,7 @@ export const I = {
     <img
       className="disc-logo"
       src="/aiworkspace-icon.png"
-      alt="Ai workspace"
+      alt="Poly AI Assistant"
       width={44}
       height={44}
       // The asset has a near-black rounded-square background that merges

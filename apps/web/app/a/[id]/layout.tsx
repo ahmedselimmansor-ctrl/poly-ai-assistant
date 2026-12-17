@@ -5,7 +5,7 @@
 //
 // Policy mirrors /s/<id>: user-generated content over an unbounded, UNGUESSABLE
 // id space (the share id IS the capability), so robots noindex,follow — never
-// index a share link, but do follow the outbound "Made with Ai workspace" /
+// index a share link, but do follow the outbound "Made with Poly AI Assistant" /
 // sign-up links. We still self-canonicalize per id (so tracking-param variants
 // collapse onto the clean /a/<id> URL) and list only en + x-default: each share
 // is one URL that serves either language, with no separate /ar counterpart, so
@@ -26,7 +26,7 @@ export async function generateMetadata(
   const path = `/a/${id}`;
   const title = "Shared artifact";
   const description =
-    "A shared, read-only Ai workspace artifact. Build your own interactive visuals, documents and code in a free AI workspace in English and Arabic.";
+    "A shared, read-only Poly AI Assistant artifact. Build your own interactive visuals, documents and code in a free AI assistant in English and Arabic.";
   return {
     title,
     description,

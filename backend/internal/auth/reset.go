@@ -100,14 +100,14 @@ func (s *Service) SendPasswordResetEmail(ctx context.Context, sender email.Sende
 
 	link := buildLink("/reset-password", map[string]string{"token": token, "email": normalised})
 	body := fmt.Sprintf(
-		"You (or someone using your email) asked to reset your Ai workspace password.\n\n"+
+		"You (or someone using your email) asked to reset your Poly AI Assistant password.\n\n"+
 			"Open this link within %d minutes to choose a new password:\n%s\n\n"+
 			"If you didn't request this, you can ignore the message — nothing changes until the link is used.",
 		int(resetTokenTTL.Minutes()), link,
 	)
 	return sender.Send(ctx, email.Message{
 		To:      normalised,
-		Subject: "Reset your Ai workspace password",
+		Subject: "Reset your Poly AI Assistant password",
 		Body:    body,
 	})
 }
@@ -256,7 +256,7 @@ func (s *Service) SendVerificationEmail(ctx context.Context, sender email.Sender
 	)
 	return sender.Send(ctx, email.Message{
 		To:      dbEmail,
-		Subject: "Verify your Ai workspace email",
+		Subject: "Verify your Poly AI Assistant email",
 		Body:    body,
 	})
 }

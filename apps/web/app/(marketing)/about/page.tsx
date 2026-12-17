@@ -3,24 +3,24 @@ import Link from "next/link";
 import { MktIcon } from "../mkt-icons";
 
 export const metadata: Metadata = {
-  title: "About Ai workspace: our mission and beliefs",
+  title: "About Poly AI Assistant: our mission and beliefs",
   description:
-    "Why we built Ai workspace: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
+    "Why we built Poly AI Assistant: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
   alternates: {
     canonical: "/about",
     languages: { ar: "/ar/about", en: "/about", "x-default": "/about" },
   },
   openGraph: {
-    title: "About Ai workspace: our mission and beliefs · Ai workspace",
+    title: "About Poly AI Assistant: our mission and beliefs · Poly AI Assistant",
     description:
-      "Why we built Ai workspace: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
-    url: "https://aiworkspace.com/about",
+      "Why we built Poly AI Assistant: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
+    url: "https://polyaiassistant.com/about",
     type: "website",
   },
   twitter: {
-    title: "About Ai workspace: our mission and beliefs · Ai workspace",
+    title: "About Poly AI Assistant: our mission and beliefs · Poly AI Assistant",
     description:
-      "Why we built Ai workspace: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
+      "Why we built Poly AI Assistant: Presentation, Deep Research, Projects and Artifacts in one calm workspace, on the web and on Windows. 11 models, one pool.",
   },
 };
 
@@ -30,20 +30,20 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "About", item: "https://aiworkspace.com/about" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "About", item: "https://polyaiassistant.com/about" },
       ],
     },
     {
       "@type": "AboutPage",
-      "@id": "https://aiworkspace.com/about#aboutpage",
-      url: "https://aiworkspace.com/about",
-      name: "About Ai workspace",
+      "@id": "https://polyaiassistant.com/about#aboutpage",
+      url: "https://polyaiassistant.com/about",
+      name: "About Poly AI Assistant",
       description:
-        "An all-in-one AI workspace built around Presentation (complete editable decks), Deep Research (structured, inline-cited reports), Projects (answers grounded in your own files and memory) and Artifacts (model-authored work that renders live and keeps its version history), with 10 leading chat models and image generation on one shared credit pool. Available in the browser and as a native Windows desktop app, in English and Arabic with full right-to-left support.",
+        "An all-in-one AI assistant built around Presentation (complete editable decks), Deep Research (structured, inline-cited reports), Projects (answers grounded in your own files and memory) and Artifacts (model-authored work that renders live and keeps its version history), with 10 leading chat models and image generation on one shared credit pool. Available in the browser and as a native Windows desktop app, in English and Arabic with full right-to-left support.",
       mainEntity: {
-        "@id": "https://aiworkspace.com/#organization",
-        alternateName: ["Ai workspace", "AI Workspace"],
+        "@id": "https://polyaiassistant.com/#organization",
+        alternateName: ["Poly AI Assistant", "PolyAI"],
       },
     },
   ],
@@ -79,10 +79,10 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap">
-          <span className="mkt-eyebrow">About Ai workspace</span>
-          <h1 className="mkt-h1">An AI workspace built for finished work</h1>
+          <span className="mkt-eyebrow">About Poly AI Assistant</span>
+          <h1 className="mkt-h1">An AI assistant built for finished work</h1>
           <p className="mkt-lede">
-            Ai workspace is an all-in-one AI workspace: Presentation for decks you
+            Poly AI Assistant is an all-in-one AI assistant: Presentation for decks you
             can actually edit, Deep Research for reports that cite every claim,
             Projects that ground answers in your own files and memory, and
             Artifacts that render live and keep their history. Our mission is
@@ -109,7 +109,7 @@ export default function AboutPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">What we believe</span>
-            <h2 className="mkt-h2">Six convictions that shape Ai workspace</h2>
+            <h2 className="mkt-h2">Six convictions that shape Poly AI Assistant</h2>
             <p className="mkt-sub">
               We did not set out to build another chatbox. We set out to build the workspace we
               wished existed, one that takes language, context, breadth and trust seriously.
@@ -132,7 +132,7 @@ export default function AboutPage() {
               <span className="mkt-card-ic">{MktIcon.layers}</span>
               <h3 className="mkt-h3">One model isn&rsquo;t enough</h3>
               <p>
-                No single model is best at everything. Ai workspace brings 10 leading text models
+                No single model is best at everything. Poly AI Assistant brings 10 leading text models
                 together, including Claude Opus 5 and Sonnet 5, GPT 5.6 Sol, GPT 5.6 Terra and
                 GPT 5.6 Luna, Gemini Pro 3.1, Grok 4.5, Qwen 3.8 Max and Qwen 3.7 Plus,
                 so you can switch freely mid-chat and pick the right one for each task, all on one
@@ -166,7 +166,7 @@ export default function AboutPage() {
               <span className="mkt-card-ic">{MktIcon.globe}</span>
               <h3 className="mkt-h3">English and Arabic from day one</h3>
               <p>
-                Arabic was never an afterthought. Ai workspace is genuinely at home in English and Arabic,
+                Arabic was never an afterthought. Poly AI Assistant is genuinely at home in English and Arabic,
                 with full right-to-left layout, and that holds in the browser and in the Windows app
                 alike. Decks, reports and exports come out correct in both directions.
               </p>
@@ -214,7 +214,7 @@ export default function AboutPage() {
                   thought it should be simpler than that.
                 </p>
                 <p className="mkt-sub" style={{ margin: "0 0 16px" }}>
-                  So we built Ai workspace: a single, calm workspace where the work finishes. Describe a
+                  So we built Poly AI Assistant: a single, calm workspace where the work finishes. Describe a
                   deck and Presentation writes it as real, editable slides. Ask a hard question and
                   Deep Research answers with a structured report that cites its sources inline. Put
                   your files in a Project and every answer is grounded in them. Whatever the model
@@ -222,7 +222,7 @@ export default function AboutPage() {
                   behind all of it, in the browser or in the Windows desktop app.
                 </p>
                 <p className="mkt-sub" style={{ margin: 0 }}>
-                  We are building Ai workspace for students and researchers, writers and translators,
+                  We are building Poly AI Assistant for students and researchers, writers and translators,
                   analysts, founders and finance teams. It is for anyone who wants the leading models
                   without the chaos, and who expects their assistant to respect both their language
                   and their privacy. It is still early, and we ship constantly. The principles,
@@ -349,7 +349,7 @@ export default function AboutPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/founder-ahmed.jpg"
-              alt="Ahmed Ramadan, Founder &amp; CEO of Ai workspace"
+              alt="Ahmed Ramadan, Founder &amp; CEO of Poly AI Assistant"
               width={132}
               height={132}
               loading="lazy"
@@ -357,13 +357,13 @@ export default function AboutPage() {
             />
             <h2 className="mkt-h2">Ahmed Ramadan, Founder &amp; CEO</h2>
             <p className="mkt-sub">
-              Ai workspace was founded by Ahmed Ramadan, who set out to build one
-              calm AI workspace where the work finishes: the deck, the report,
+              Poly AI Assistant was founded by Ahmed Ramadan, who set out to build one
+              calm AI-powered workspace where the work finishes: the deck, the report,
               the grounded answer and the artifact, all in one place.
             </p>
             <div className="mkt-cta-row mkt-center" style={{ marginTop: 16 }}>
               <a
-                href="https://x.com/aiworkspace"
+                href="https://x.com/polyaiassistant"
                 target="_blank"
                 rel="me noopener"
                 className="mkt-btn mkt-btn-ghost"

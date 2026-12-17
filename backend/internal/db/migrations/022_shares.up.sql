@@ -1,6 +1,6 @@
 -- 022: public answer snapshots — the zero-login trial's viral loop (P4).
 -- "Share" stores one assistant answer (title + markdown + its citations); /s/{id}
--- renders it with NO account, and a "Remix in Ai workspace" CTA bounces into /try.
+-- renders it with NO account, and a "Remix in Poly AI Assistant" CTA bounces into /try.
 -- Anonymous users may create shares (user_id nullable → SET NULL if the owner is
 -- later deleted). Abuse is bounded by an IP rate limiter + size caps in the handler.
 CREATE TABLE IF NOT EXISTS shares (

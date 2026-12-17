@@ -147,23 +147,23 @@ const FONT_TOKEN_BRIDGE: React.CSSProperties & Record<`--${string}`, string> = {
 // "standalone") we already run on GKE.
 export const revalidate = 60;
 
-const SITE_URL = "https://aiworkspace.com";
+const SITE_URL = "https://polyaiassistant.com";
 const SITE_TITLE =
-  "Ai workspace: Arabic & English AI Chat and Image Workspace";
+  "Poly AI Assistant: Arabic & English AI Chat and Image Workspace";
 const SITE_DESCRIPTION =
-  "Ai workspace is an all-in-one AI workspace in English and Arabic: chat with Claude, GPT & more, generate images, and build presentations. Start free.";
+  "Poly AI Assistant is an all-in-one AI assistant in English and Arabic: chat with Claude, GPT & more, generate images, and build presentations. Start free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s · Ai workspace",
+    template: "%s · Poly AI Assistant",
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "Ai workspace",
-    "Ai workspace",
-    "AI workspace",
+    "Poly AI Assistant",
+    "PolyAI",
+    "polyaiassistant",
     "Arabic English AI",
     "Arabic AI",
     "AI image generator",
@@ -173,10 +173,10 @@ export const metadata: Metadata = {
     "AI assistant",
     "AI chat",
   ],
-  applicationName: "Ai workspace",
-  authors: [{ name: "Ai workspace", url: SITE_URL }],
-  creator: "Ai workspace",
-  publisher: "Ai workspace",
+  applicationName: "Poly AI Assistant",
+  authors: [{ name: "Poly AI Assistant", url: SITE_URL }],
+  creator: "Poly AI Assistant",
+  publisher: "Poly AI Assistant",
   category: "technology",
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false, address: false, email: false },
@@ -199,7 +199,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Ai workspace",
+    siteName: "Poly AI Assistant",
     url: SITE_URL,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -211,8 +211,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@aiworkspace",
-    creator: "@aiworkspace",
+    site: "@polyaiassistant",
+    creator: "@polyaiassistant",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     // No `images` here either: app/twitter-image.tsx (1200x630) is auto-wired
@@ -300,70 +300,70 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://aiworkspace.com/#organization",
-      name: "Ai workspace",
-      // alternateName ties legitimate brand casings to the Ai workspace entity
+      "@id": "https://polyaiassistant.com/#organization",
+      name: "Poly AI Assistant",
+      // alternateName ties legitimate brand casings to the Poly AI Assistant entity
       // so a mistyped brand query still resolves here. This is the canonical
       // schema.org field for it.
-      alternateName: ["Ai workspace", "AI Workspace", "aiworkspace"],
-      url: "https://aiworkspace.com",
+      alternateName: ["Poly AI Assistant", "PolyAI", "polyaiassistant"],
+      url: "https://polyaiassistant.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://aiworkspace.com/aiworkspace-icon.png",
+        url: "https://polyaiassistant.com/aiworkspace-icon.png",
         width: 512,
         height: 512,
       },
       description:
-        "Ai workspace is an AI workspace in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build presentations, run deep research, and organize work in Projects with your own files and memory.",
-      brand: { "@type": "Brand", name: "Ai workspace" },
-      founder: { "@id": "https://aiworkspace.com/#founder" },
+        "Poly AI Assistant is an AI assistant in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build presentations, run deep research, and organize work in Projects with your own files and memory.",
+      brand: { "@type": "Brand", name: "Poly AI Assistant" },
+      founder: { "@id": "https://polyaiassistant.com/#founder" },
       sameAs: [
-        "https://www.linkedin.com/company/aiworkspace",
-        "https://x.com/aiworkspace",
+        "https://www.linkedin.com/company/polyaiassistant",
+        "https://x.com/polyaiassistant",
       ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "support@aiworkspace.com",
+        email: "support@polyaiassistant.com",
         availableLanguage: ["en", "ar"],
       },
     },
     {
       "@type": "Person",
-      "@id": "https://aiworkspace.com/#founder",
+      "@id": "https://polyaiassistant.com/#founder",
       name: "Ahmed Ramadan",
       jobTitle: "Founder & CEO",
-      worksFor: { "@id": "https://aiworkspace.com/#organization" },
-      url: "https://aiworkspace.com/about",
+      worksFor: { "@id": "https://polyaiassistant.com/#organization" },
+      url: "https://polyaiassistant.com/about",
       sameAs: [
-        "https://x.com/aiworkspace",
+        "https://x.com/polyaiassistant",
         "https://www.linkedin.com/in/ahmed-ramadan",
       ],
     },
     {
       "@type": "WebSite",
-      "@id": "https://aiworkspace.com/#website",
-      name: "Ai workspace",
-      alternateName: ["Ai workspace", "Ai workspace"],
-      url: "https://aiworkspace.com",
+      "@id": "https://polyaiassistant.com/#website",
+      name: "Poly AI Assistant",
+      alternateName: ["Poly AI Assistant", "PolyAI"],
+      url: "https://polyaiassistant.com",
       description:
-        "Ai workspace is an English and Arabic AI workspace for chat, AI image generation, and presentations.",
+        "Poly AI Assistant is an English and Arabic AI assistant for chat, AI image generation, and presentations.",
       inLanguage: ["en", "ar"],
-      about: { "@id": "https://aiworkspace.com/#organization" },
-      publisher: { "@id": "https://aiworkspace.com/#organization" },
+      about: { "@id": "https://polyaiassistant.com/#organization" },
+      publisher: { "@id": "https://polyaiassistant.com/#organization" },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://aiworkspace.com/#app",
-      name: "Ai workspace",
-      alternateName: ["Ai workspace", "Ai workspace"],
+      "@id": "https://polyaiassistant.com/#app",
+      name: "Poly AI Assistant",
+      alternateName: ["Poly AI Assistant", "PolyAI"],
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: "https://aiworkspace.com",
+      url: "https://polyaiassistant.com",
       description:
-        "An all-in-one AI workspace on the web in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build editable presentations, run deep research with cited sources, and organize work in Projects grounded on your files and memory.",
+        "An all-in-one AI assistant on the web in English and Arabic, with full right-to-left support: chat with leading models like Claude and GPT, generate images, build editable presentations, run deep research with cited sources, and organize work in Projects grounded on your files and memory.",
       inLanguage: ["en", "ar"],
-      brand: { "@type": "Brand", name: "Ai workspace" },
+      brand: { "@type": "Brand", name: "Poly AI Assistant" },
       // Mirrors backend/internal/billing/plans.go exactly — Google renders these
       // as a price rich-result, so a stale figure is a wrong price shown in SERP.
       // Plans are free $0 / pro $20 / max $167, monthly only (no annual billing),
@@ -375,7 +375,7 @@ const JSON_LD = {
         highPrice: "167",
         priceCurrency: "USD",
         offerCount: 3,
-        url: "https://aiworkspace.com/pricing",
+        url: "https://polyaiassistant.com/pricing",
         description: "Free plan available; paid plans for higher usage.",
       },
       featureList: [
@@ -386,7 +386,7 @@ const JSON_LD = {
         "Web search and deep research with cited sources",
         "English and Arabic with full RTL support",
       ],
-      publisher: { "@id": "https://aiworkspace.com/#organization" },
+      publisher: { "@id": "https://polyaiassistant.com/#organization" },
     },
   ],
 };

@@ -1,5 +1,5 @@
 -- 021: usage ledger — per-user credit accounting for expensive operations
--- (chat / deep-research / agent / image / video). Wrapper economics: Ai workspace
+-- (chat / deep-research / agent / image / video). Wrapper economics: Poly AI Assistant
 -- pays upstream model providers per token, so each plan gets a MONTHLY credit
 -- allowance; the expensive handlers check the running total before proceeding
 -- and record consumption after. "Used this month" = SUM(credits) since

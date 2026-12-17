@@ -4,20 +4,20 @@ import { MktIcon } from "../mkt-icons";
 import { USE_CASES } from "./catalog";
 
 const PATH = "/use-cases";
-const URL = `https://aiworkspace.com${PATH}`;
+const URL = `https://polyaiassistant.com${PATH}`;
 
 export const metadata: Metadata = {
   title: "AI Use Cases: Writing, Research & Media",
   description:
-    "What you can do with Ai workspace: editable decks, cited Deep Research reports, Projects grounded in your files, and Artifacts. Web and Windows. Start free.",
+    "What you can do with Poly AI Assistant: editable decks, cited Deep Research reports, Projects grounded in your files, and Artifacts. Web and Windows. Start free.",
   alternates: {
     canonical: PATH,
     languages: { en: "/use-cases", ar: "/ar/use-cases", "x-default": "/use-cases" },
   },
   openGraph: {
-    title: "What you can do with Ai workspace: decks, research, projects & code",
+    title: "What you can do with Poly AI Assistant: decks, research, projects & code",
     description:
-      "See what people do with Ai workspace: Presentation decks, Deep Research reports, Projects grounded in their own files, and Artifacts, on web and Windows.",
+      "See what people do with Poly AI Assistant: Presentation decks, Deep Research reports, Projects grounded in their own files, and Artifacts, on web and Windows.",
     url: URL,
     type: "website",
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: "Is Ai workspace good for research?",
+    q: "Is Poly AI Assistant good for research?",
     a: "Yes, and Deep Research is the reason. Turn it on in the composer and it runs several distinct searches covering different sub-questions before it writes anything, then returns a structured report: an executive summary with the bottom line up front, ordered sections, comparison tables where options are weighed, and a conclusion. Every factual claim carries a link to its source right where you read it, and the report says plainly where sources disagree. Pair it with a Project holding your own papers and PDFs so the report is grounded in them too.",
   },
   {
@@ -33,7 +33,7 @@ const FAQ = [
     a: "Yes. Describe the deck and Presentation builds it as real, editable slides with real text nodes, not an image of a deck. There are 17 layout families and 110 themes to draw on, you edit every slide, layout and section in place, and you export to PPTX with native shapes and text, to PDF with a searchable text layer, or to Markdown.",
   },
   {
-    q: "Can Ai workspace help me write code?",
+    q: "Can Poly AI Assistant help me write code?",
     a: "Yes. Choose a strong chat model such as Claude Opus 5, GPT 5.6 Luna, or Qwen 3.7 Plus to write, refactor, debug, and explain code, and switch models mid-chat to compare answers. Keep a Project per project with custom instructions, your files, and persistent memory so the assistant stays grounded in your codebase, and keep what it builds as an Artifact with its own version history.",
   },
   {
@@ -42,11 +42,11 @@ const FAQ = [
   },
   {
     q: "Do I have to work in a browser?",
-    a: "No. Ai workspace runs in any browser and also ships as a native Windows desktop app in its own window, installed in one click from the download page. The desktop app loads the live site rather than bundling a copy, so it is never behind on product changes.",
+    a: "No. Poly AI Assistant runs in any browser and also ships as a native Windows desktop app in its own window, installed in one click from the download page. The desktop app loads the live site rather than bundling a copy, so it is never behind on product changes.",
   },
   {
-    q: "Does Ai workspace work in Arabic?",
-    a: "Fully. Ai workspace works in English and Arabic with complete right-to-left support across the entire interface, on the web and on Windows alike. You can chat, translate, research, and create content in Arabic, generate decks in it, and switch between languages mid-conversation without losing context.",
+    q: "Does Poly AI Assistant work in Arabic?",
+    a: "Fully. Poly AI Assistant works in English and Arabic with complete right-to-left support across the entire interface, on the web and on Windows alike. You can chat, translate, research, and create content in Arabic, generate decks in it, and switch between languages mid-conversation without losing context.",
   },
 ];
 
@@ -55,19 +55,19 @@ const SCHEMA = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
       { "@type": "ListItem", position: 2, name: "Use cases", item: URL },
     ],
   },
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Ai workspace use cases",
+    name: "Poly AI Assistant use cases",
     itemListElement: USE_CASES.map((u, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: u.nameEn,
-      url: `https://aiworkspace.com/use-cases/${u.slug}`,
+      url: `https://polyaiassistant.com/use-cases/${u.slug}`,
     })),
   },
   {
@@ -102,7 +102,7 @@ export default function UseCasesPage() {
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap mkt-center">
           <span className="mkt-eyebrow">Use cases</span>
-          <h1 className="mkt-h1">What can you do with Ai workspace?</h1>
+          <h1 className="mkt-h1">What can you do with Poly AI Assistant?</h1>
           <p className="mkt-lede">
             One workspace for the work you already do. Turn a topic into an
             editable deck with Presentation, a hard question into a cited report
@@ -156,7 +156,7 @@ export default function UseCasesPage() {
             <h2 className="mkt-h2">Real workflows, start to finish</h2>
             <p className="mkt-sub">
               Each use case below is a complete way of working. Pick a model, ground it in your
-              files, and Ai workspace handles the task end to end.
+              files, and Poly AI Assistant handles the task end to end.
             </p>
           </div>
 
@@ -416,7 +416,7 @@ export default function UseCasesPage() {
           <div className="mkt-center">
             <h2 className="mkt-h2">Frequently asked questions</h2>
             <p className="mkt-sub">
-              More about how Ai workspace handles your day-to-day work. See the{" "}
+              More about how Poly AI Assistant handles your day-to-day work. See the{" "}
               <Link href="/product">product overview</Link> or compare{" "}
               <Link href="/pricing">plans and pricing</Link>.
             </p>
@@ -440,7 +440,7 @@ export default function UseCasesPage() {
             <span className="mkt-kicker">By audience</span>
             <h2 className="mkt-h2">Browse by use case</h2>
             <p className="mkt-sub">
-              Find the workspace built for how you work. Each guide shows the jobs Ai workspace
+              Find the workspace built for how you work. Each guide shows the jobs Poly AI Assistant
               handles for your role and the features that matter most.
             </p>
           </div>
@@ -465,7 +465,7 @@ export default function UseCasesPage() {
       <section className="mkt-section">
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">Put Ai workspace to work today</h2>
+            <h2 className="mkt-h2">Put Poly AI Assistant to work today</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               Start free with 200 monthly credits, and bring editable decks, cited Deep Research,
               your own files and every Artifact you keep into one workspace, on a single shared

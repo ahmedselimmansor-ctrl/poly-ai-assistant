@@ -37,7 +37,7 @@ export function DownloadCta({ version, sizeMb }: { version: string; sizeMb: numb
           </svg>
           Download for Windows
         </a>
-        <a href="https://aiworkspace.com" className="mkt-btn mkt-btn-ghost">
+        <a href="https://polyaiassistant.com" className="mkt-btn mkt-btn-ghost">
           Open in browser
         </a>
       </div>

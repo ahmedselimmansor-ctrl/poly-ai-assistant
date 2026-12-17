@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // dependency at build/request time.
 export const runtime = "edge";
 
-export const alt = "Ai workspace: AI workspace in English and Arabic";
+export const alt = "Poly AI Assistant: AI assistant in English and Arabic";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,14 +28,14 @@ export default function Image() {
       >
         <div
           style={{
-            fontSize: 132,
+            fontSize: 100,
             fontWeight: 800,
             letterSpacing: "-0.04em",
             color: "#ffffff",
             lineHeight: 1,
           }}
         >
-          Ai workspace
+          Poly AI Assistant
         </div>
         <div
           style={{
@@ -46,7 +46,7 @@ export default function Image() {
             lineHeight: 1.2,
           }}
         >
-          AI workspace · chat · images · slides
+          Poly AI Assistant · chat · images · slides
         </div>
       </div>
     ),

@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 
-app = FastAPI(title="Ai workspace RAG", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Poly AI Assistant RAG", version="1.0.0", lifespan=lifespan)
 
 
 async def require_token(authorization: str = Header(default="")) -> None:

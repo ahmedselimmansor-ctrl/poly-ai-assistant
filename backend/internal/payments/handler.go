@@ -80,7 +80,7 @@ func isAllowedReturn(raw, publicBase string) bool {
 	}
 	// strings.HasPrefix is intentional: PUBLIC_BASE_URL is the app origin (no
 	// trailing slash) and we require the URL to start with that origin + "/" so
-	// "https://app.aiworkspace.com.evil.com/x" can't match.
+	// "https://app.polyaiassistant.com.evil.com/x" can't match.
 	return strings.HasPrefix(raw, publicBase+"/")
 }
 

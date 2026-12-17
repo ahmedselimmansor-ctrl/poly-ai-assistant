@@ -11,26 +11,26 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 
 export const metadata: Metadata = {
-  title: "عن Ai workspace: لماذا بنينا مساحة العمل هذه",
+  title: "عن Poly AI Assistant: لماذا بنينا مساحة العمل هذه",
   description:
-    "قصة Ai workspace والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
+    "قصة Poly AI Assistant والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
   alternates: {
     canonical: "/ar/about",
     languages: { ar: "/ar/about", en: "/about", "x-default": "/about" },
   },
   openGraph: {
-    title: "عن Ai workspace: لماذا بنينا مساحة العمل هذه · Ai workspace",
+    title: "عن Poly AI Assistant: لماذا بنينا مساحة العمل هذه · Poly AI Assistant",
     description:
-      "قصة Ai workspace والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
-    url: "https://aiworkspace.com/ar/about",
+      "قصة Poly AI Assistant والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
+    url: "https://polyaiassistant.com/ar/about",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
   },
   twitter: {
-    title: "عن Ai workspace: لماذا بنينا مساحة العمل هذه · Ai workspace",
+    title: "عن Poly AI Assistant: لماذا بنينا مساحة العمل هذه · Poly AI Assistant",
     description:
-      "قصة Ai workspace والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
+      "قصة Poly AI Assistant والقناعات وراءه: عروض تقديمية قابلة للتحرير، وبحث معمّق موثَّق بالمصادر، وProjects مؤسَّسة على ملفاتك، وArtifacts حيّة، على الويب وسطح المكتب.",
   },
 };
 
@@ -40,21 +40,21 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "عن Ai workspace", item: "https://aiworkspace.com/ar/about" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "عن Poly AI Assistant", item: "https://polyaiassistant.com/ar/about" },
       ],
     },
     {
       "@type": "AboutPage",
-      "@id": "https://aiworkspace.com/ar/about#aboutpage",
-      url: "https://aiworkspace.com/ar/about",
-      name: "عن Ai workspace",
+      "@id": "https://polyaiassistant.com/ar/about#aboutpage",
+      url: "https://polyaiassistant.com/ar/about",
+      name: "عن Poly AI Assistant",
       inLanguage: "ar",
       description:
-        "مساحة عمل ذكاء اصطناعي واحدة على الويب وعلى تطبيق سطح المكتب لـ Windows: عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا موثَّقًا بالمصادر، وProjects بملفّاتك وذاكرتك، وArtifacts تُعرض حيّة، خلفها 10 نماذج نصّية على رصيد مشترك.",
+        "مساعد ذكاء اصطناعي واحد على الويب وعلى تطبيق سطح المكتب لـ Windows: عروض تقديمية كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا موثَّقًا بالمصادر، وProjects بملفّاتك وذاكرتك، وArtifacts تُعرض حيّة، خلفها 10 نماذج نصّية على رصيد مشترك.",
       mainEntity: {
-        "@id": "https://aiworkspace.com/#organization",
-        alternateName: ["Ai workspace", "AI Workspace"],
+        "@id": "https://polyaiassistant.com/#organization",
+        alternateName: ["Poly AI Assistant", "PolyAI"],
       },
     },
   ],
@@ -90,10 +90,10 @@ export default function ArabicAboutPage() {
       {/* البطل */}
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap">
-          <span className="mkt-eyebrow">عن Ai workspace</span>
-          <h1 className="mkt-h1">مساحة عمل ذكاء اصطناعي للعمل الحقيقي، لا للمحادثة وحدها</h1>
+          <span className="mkt-eyebrow">عن Poly AI Assistant</span>
+          <h1 className="mkt-h1">مساعد ذكاء اصطناعي للعمل الحقيقي، لا للمحادثة وحدها</h1>
           <p className="mkt-lede">
-            بنينا <bdi dir="ltr" lang="en">Ai workspace</bdi> حول أربع إمكانات تُخرج عملًا يُسلَّم: عروض تقديمية كاملة
+            بنينا <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> حول أربع إمكانات تُخرج عملًا يُسلَّم: عروض تقديمية كاملة
             قابلة للتحرير، وبحث معمّق يعيد تقريرًا يستشهد بمصدره بعد كل ادّعاء،
             و<bdi dir="ltr" lang="en">Projects</bdi> تؤسّس كل مشروع على ملفّاته وذاكرته، و<bdi dir="ltr" lang="en">Artifacts</bdi> تُعرض حيّة وتُشارَك
             برابط. حساب واحد، ورصيد{" "}
@@ -118,7 +118,7 @@ export default function ArabicAboutPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">بمَ نؤمن</span>
-            <h2 className="mkt-h2">ست قناعات تُشكّل Ai workspace</h2>
+            <h2 className="mkt-h2">ست قناعات تُشكّل Poly AI Assistant</h2>
             <p className="mkt-sub">
               لم نشرع في بناء صندوق محادثة آخر. شرعنا في بناء مساحة العمل التي تمنّينا وجودها، مساحة
               تُخرج عرضًا وتقريرًا ومشروعًا مكتملًا، وتأخذ السياق والدليل والثقة على محمل الجدّ.
@@ -141,7 +141,7 @@ export default function ArabicAboutPage() {
               <span className="mkt-card-ic">{MktIcon.layers}</span>
               <h3 className="mkt-h3">نموذج واحد لا يكفي</h3>
               <p>
-                لا يوجد نموذج واحد هو الأفضل في كل شيء. يجمع <bdi dir="ltr" lang="en">Ai workspace</bdi> 10 نماذج نصّية رائدًا، منها{" "}
+                لا يوجد نموذج واحد هو الأفضل في كل شيء. يجمع <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> 10 نماذج نصّية رائدًا، منها{" "}
                 <bdi dir="ltr" lang="en">Claude Opus 5</bdi> و<bdi dir="ltr" lang="en">Claude Sonnet 5</bdi>، و<bdi dir="ltr" lang="en">GPT 5.6 Sol</bdi> و<bdi dir="ltr" lang="en">GPT 5.6 Terra</bdi> و<bdi dir="ltr" lang="en">GPT 5.6 Luna</bdi>، و<bdi dir="ltr" lang="en">Gemini Pro 3.1</bdi>، و<bdi dir="ltr" lang="en">Grok 4.5</bdi>، و<bdi dir="ltr" lang="en">Qwen 3.8 Max</bdi>، و<bdi dir="ltr" lang="en">Qwen 3.7 Plus</bdi>،
                 لتنتقل بحرّية في نصّ المحادثة وتختار النموذج المناسب لكل مهمة، والكل على رصيد <bdi dir="ltr" lang="en">credits</bdi>{" "}
                 مشترك واحد.
@@ -219,14 +219,14 @@ export default function ArabicAboutPage() {
                   والتقرير والمشروع من المكان الذي فكّرت فيه.
                 </p>
                 <p className="mkt-sub" style={{ margin: "0 0 16px" }}>
-                  لذا بنينا <bdi dir="ltr" lang="en">Ai workspace</bdi>: مساحة عمل واحدة هادئة، على الويب وعلى تطبيق سطح المكتب
+                  لذا بنينا <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>: مساحة عمل واحدة هادئة، على الويب وعلى تطبيق سطح المكتب
                   لـ <bdi dir="ltr" lang="en">Windows</bdi>. صِف فكرة فيخرج عرض تقديمي كامل تحرّره وتصدّره، واسأل سؤالًا صعبًا
                   فيعود بتقرير موثَّق لا بتخمين، وامنح كل مشروع مساحته الخاصة بالملفّات والذاكرة فتستشهد
                   الإجابات بمستنداتك، واحفظ ما يبنيه النموذج <bdi dir="ltr" lang="en">Artifact</bdi> يُعرض حيًّا وتشاركه برابط.
                   وكل ذلك يعمل بالعربية كما يعمل بالإنجليزية، بدعم كامل للكتابة من اليمين إلى اليسار.
                 </p>
                 <p className="mkt-sub" style={{ margin: 0 }}>
-                  نبني <bdi dir="ltr" lang="en">Ai workspace</bdi> للطلّاب والباحثين، والكتّاب والمترجمين، والمحلّلين، والمؤسّسين وفرق
+                  نبني <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> للطلّاب والباحثين، والكتّاب والمترجمين، والمحلّلين، والمؤسّسين وفرق
                   التمويل. إنها لكل من يريد النماذج الرائدة دون الفوضى، ويريد أن يخرج من الجلسة بشيء
                   يُسلَّم. ما زلنا في البدايات، ونطلق تحديثات باستمرار. أما المبادئ فلن تتغيّر: مخرَج
                   حقيقي، وسياقك، ودليل تحت كل ادّعاء، وبياناتك تبقى ملكك.
@@ -350,13 +350,13 @@ export default function ArabicAboutPage() {
             <span className="mkt-kicker">المؤسّس</span>
             <h2 className="mkt-h2">أحمد رمضان، المؤسّس والرئيس التنفيذي</h2>
             <p className="mkt-sub">
-              أسّس <bdi dir="ltr" lang="en">Ai workspace</bdi> أحمد رمضان، الذي انطلق لبناء مساحة عمل ذكاء
-              اصطناعي واحدة هادئة، تخرج منها بعرضٍ أو تقريرٍ أو مشروعٍ مكتمل بدل أن
+              أسّس <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> أحمد رمضان، الذي انطلق لبناء مساعد ذكاء
+              اصطناعي واحد هادئ، تخرج منه بعرضٍ أو تقريرٍ أو مشروعٍ مكتمل بدل أن
               تخرج بنصٍّ تعيد تجميعه في مكان آخر.
             </p>
             <div className="mkt-cta-row mkt-center" style={{ marginBlockStart: 16 }}>
               <a
-                href="https://x.com/aiworkspace"
+                href="https://x.com/polyaiassistant"
                 target="_blank"
                 rel="me noopener"
                 className="mkt-btn mkt-btn-ghost"

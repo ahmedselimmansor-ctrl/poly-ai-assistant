@@ -1,7 +1,7 @@
 {
-  "name": "Ai workspace",
-  "short_name": "Ai workspace",
-  "description": "AI workspace in English and Arabic: chat with Claude and GPT, generate images, build presentations, and organize work in Projects.",
+  "name": "Poly AI Assistant",
+  "short_name": "Poly AI Assistant",
+  "description": "Poly AI Assistant in English and Arabic: chat with Claude and GPT, generate images, build presentations, and organize work in Projects.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

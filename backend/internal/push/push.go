@@ -51,7 +51,7 @@ type Service struct {
 func New(d *db.DB, a *auth.Service) *Service {
 	// SSRF-guarded client: a push endpoint is user-supplied, so re-validate the
 	// resolved IP at dial time (block loopback/metadata/private — DNS rebinding).
-	s := &Service{db: d, auth: a, http: netguard.Client(10 * time.Second), subject: "mailto:admin@aiworkspace.com"}
+	s := &Service{db: d, auth: a, http: netguard.Client(10 * time.Second), subject: "mailto:admin@polyaiassistant.com"}
 	if d != nil {
 		if err := s.loadOrCreateKeys(context.Background()); err != nil {
 			log.Printf("push: VAPID key init failed (push disabled): %v", err)

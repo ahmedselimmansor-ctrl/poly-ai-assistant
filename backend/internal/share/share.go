@@ -1,7 +1,7 @@
 // Package share — public, read-only snapshots of an assistant answer for the
 // zero-login trial's viral loop (P4). "Share" stores {title, content,
 // citations} and returns a short id; GET /api/share/{id} returns it with NO
-// account (rendered at /s/{id}), and a "Remix in Ai workspace" CTA bounces back
+// account (rendered at /s/{id}), and a "Remix in Poly AI Assistant" CTA bounces back
 // into /try. Anonymous users may create shares (user_id nullable); abuse is
 // bounded by an IP rate limiter (in main.go) + size caps here.
 package share

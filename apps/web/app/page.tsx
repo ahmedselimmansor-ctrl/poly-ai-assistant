@@ -617,7 +617,7 @@ function DashboardInner() {
         ) : (
           <div className="greet-wrap">
             {/* Home hero: the brand icon sits BESIDE the time-of-day greeting.
-              * The "Ai workspace" wordmark and the tagline were removed at the
+              * The "Poly AI Assistant" wordmark and the tagline were removed at the
               * owner's request — the sidebar already carries the wordmark, so the
               * hero reads clean: just the mark + a personal greeting. */}
             <div className="greet-row">
@@ -644,8 +644,8 @@ function DashboardInner() {
               }}
             >
               {locale === "ar"
-                ? "Ai workspace: مساحة عمل ذكاء اصطناعي بالعربية والإنجليزية للدردشة مع Claude وGPT وتوليد الصور"
-                : "Ai workspace: AI workspace in English and Arabic for chat with Claude and GPT, plus image generation"}
+                ? "Poly AI Assistant: مساعد ذكاء اصطناعي بالعربية والإنجليزية للدردشة مع Claude وGPT وتوليد الصور"
+                : "Poly AI Assistant: AI assistant in English and Arabic for chat with Claude and GPT, plus image generation"}
             </h1>
           </div>
         )}

@@ -45,7 +45,7 @@ export default function robots(): MetadataRoute.Robots {
         "/ar/verify-email",
       ],
     },
-    sitemap: "https://aiworkspace.com/sitemap.xml",
-    host: "https://aiworkspace.com",
+    sitemap: "https://polyaiassistant.com/sitemap.xml",
+    host: "https://polyaiassistant.com",
   };
 }

@@ -26,7 +26,7 @@ type Plan struct {
 //
 // This collapses the previous four-tier lineup (Go $20, Plus $40, Pro $70, Max
 // $100). Pro here is the OLD "go_monthly" tier renamed in place: the underlying
-// Polar product was relabeled "Ai workspace Pro" directly in the Polar dashboard
+// Polar product was relabeled "Poly AI Assistant Pro" directly in the Polar dashboard
 // (same product id/UUID), so only the plan-id key and display name changed —
 // price and model set are untouched. Plus and the old $70 Pro tiers had zero
 // active subscribers and were deleted outright; their models (image generation,

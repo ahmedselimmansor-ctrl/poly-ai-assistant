@@ -1,4 +1,4 @@
-# Default values for the Ai workspace Helm chart.
+# Default values for the Poly AI Assistant Helm chart.
 # Override with --values myvalues.yaml or --set key=value.
 #
 # Quick start (any of GKE / AKS / EKS):
@@ -245,7 +245,7 @@ networkPolicy:
 #   generic  → "nginx" (assumes ingress-nginx is installed)
 ingress:
   enabled: true
-  host: app.aiworkspace.local
+  host: app.polyaiassistant.local
   className: ""                # filled in from cloud target if empty
   annotations: {}              # filled in from cloud target if empty
   tls:

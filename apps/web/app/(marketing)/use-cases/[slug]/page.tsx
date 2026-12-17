@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { USE_CASES, getUseCase } from "../catalog";
 
-const SITE = "https://aiworkspace.com";
+const SITE = "https://polyaiassistant.com";
 
 /* DES-15: per-vertical identity so the templated use-case pages don't all look
    the same. Each slug gets an accent hue, a distinct hero chip row that reflects
@@ -64,7 +64,7 @@ export async function generateMetadata(
   const { slug } = await params;
   const u = getUseCase(slug);
   if (!u) return { title: "Use case not found" };
-  // Bare page name; root template appends "· Ai workspace".
+  // Bare page name; root template appends "· Poly AI Assistant".
   const title = `AI for ${u.nameEn}`;
   // Short, SERP-safe description (<=160 chars). introEn is a full paragraph
   // used for on-page body copy, so derive a concise meta description here.
@@ -113,7 +113,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         mainEntity: [
           {
             "@type": "Question",
-            name: `Can Ai workspace help with ${u.nameEn}?`,
+            name: `Can Poly AI Assistant help with ${u.nameEn}?`,
             acceptedAnswer: {
               "@type": "Answer",
               text: `Yes. ${u.introEn} Presentation, Deep Research, Projects and Artifacts all run in one workspace on a single shared credit pool, in the browser or in the Windows desktop app.`,
@@ -132,7 +132,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             name: "Does it work in Arabic and English?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Ai workspace works in both English and Arabic, with full right-to-left support, so you can read, write and switch languages without leaving the workspace.",
+              text: "Yes. Poly AI Assistant works in both English and Arabic, with full right-to-left support, so you can read, write and switch languages without leaving the workspace.",
             },
           },
         ],
@@ -240,11 +240,11 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* How it works in Ai workspace */}
+      {/* How it works in Poly AI Assistant */}
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-kicker">In Ai workspace</span>
+            <span className="mkt-kicker">In Poly AI Assistant</span>
             <h2 className="mkt-h2">Built for {u.nameEn.toLowerCase()}, in one workspace</h2>
             <p className="mkt-sub">
               Presentation, Deep Research, Projects and Artifacts sit side by side. Pick the model
@@ -288,7 +288,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section className="mkt-section" style={{ paddingTop: 0 }}>
           <div className="mkt-wrap">
-            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 18 }}>More use cases in Ai workspace</h2>
+            <h2 className="mkt-h3" style={{ fontSize: 22, marginBottom: 18 }}>More use cases in Poly AI Assistant</h2>
             <div className="mkt-grid mkt-grid--3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/use-cases/${r.slug}`} className="mkt-card" style={{ textDecoration: "none" }}>
@@ -306,7 +306,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
       <section className="mkt-section" style={{ paddingTop: 0 }}>
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
-            <h2 className="mkt-h2">Start with Ai workspace free</h2>
+            <h2 className="mkt-h2">Start with Poly AI Assistant free</h2>
             <p className="mkt-sub" style={{ marginInline: "auto" }}>
               Create your account in seconds, no credit card required. One workspace, one shared
               credit pool, in the browser or in the Windows desktop app.

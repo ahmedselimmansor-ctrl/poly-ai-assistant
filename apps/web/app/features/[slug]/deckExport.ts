@@ -799,7 +799,7 @@ const IMAGE_LAYOUTS = new Set<string>(["title", "section", "quote", "bullets", "
 // clean run), so the caller can warn instead of reporting an unconditional
 // success over a file whose pictures are missing.
 export async function downloadPptx(deck: Deck, opts?: { badge?: boolean }): Promise<number> {
-  // A subtle "Made with Ai workspace" footer on every slide is the product's viral
+  // A subtle "Made with Poly AI Assistant" footer on every slide is the product's viral
   // loop carrier (Gamma's "Made with Gamma" pattern). On by default; a caller can
   // pass { badge: false } once paid-plan gating exists.
   const badge = opts?.badge !== false;
@@ -813,8 +813,8 @@ export async function downloadPptx(deck: Deck, opts?: { badge?: boolean }): Prom
   // Document properties: without them the file is anonymous in every DMS and in
   // PowerPoint's own File > Info pane.
   pptx.subject = stripMarkers(deck.title);
-  pptx.author = "Ai workspace";
-  pptx.company = "Ai workspace";
+  pptx.author = "Poly AI Assistant";
+  pptx.company = "Poly AI Assistant";
 
   // Fall back to commons (the default LIGHT theme), never aurora — an unknown
   // theme should degrade to a sane light deck, not a dark-purple one.
@@ -3067,7 +3067,7 @@ export async function downloadPptx(deck: Deck, opts?: { badge?: boolean }): Prom
       // and both footer marks share this y so that they share one baseline.
       sl.addText(`${i + 1} / ${deck.slides.length}`, { ...baseText, color: hero ? heroMuted : th.ink2, rtlMode: false, lang: "en-US", x: W - TEXT_X - 1.1, y: H - 0.5, w: 1.1, h: 0.3, fontSize: pt(1.65), align: "right", valign: "bottom" } as never);
     }
-    // "Made with Ai workspace" — the opposite corner from the page number, which now
+    // "Made with Poly AI Assistant" — the opposite corner from the page number, which now
     // holds the physical RIGHT in both scripts, so this holds the physical LEFT in
     // both and the two marks stop stacking in one corner with the other bare.
     // Latin brand text, so rtlMode is forced off and the run is tagged en-US even
@@ -3077,7 +3077,7 @@ export async function downloadPptx(deck: Deck, opts?: { badge?: boolean }): Prom
     // on-screen element to mirror, and it is watermark chrome that must stay
     // quieter than the deck's own smallest type, not join its ramp.
     if (badge) {
-      sl.addText("Made with Ai workspace", { ...baseText, color: heroMuted, rtlMode: false, lang: "en-US", x: 0.4, y: H - 0.5, w: 2.3, h: 0.3, fontSize: 9, align: "left", valign: "bottom" } as never);
+      sl.addText("Made with Poly AI Assistant", { ...baseText, color: heroMuted, rtlMode: false, lang: "en-US", x: 0.4, y: H - 0.5, w: 2.3, h: 0.3, fontSize: 9, align: "left", valign: "bottom" } as never);
     }
     // Presenter notes are a plain-text surface in OOXML (addNotes takes no run
     // array), so the markers have to come OFF — a presenter mid-talk was reading
@@ -3094,7 +3094,7 @@ export async function downloadPptx(deck: Deck, opts?: { badge?: boolean }): Prom
 // ── Invisible text layer (PDF only) ─────────────────────────────────────────
 // Until this existed, every page of every PDF this module produced was a single
 // DCTDecode JPEG plus ONE text operator — the badge. A 21-page deck shipped 21
-// text-showing operators and all 21 of them were "Made with Ai workspace": nothing
+// text-showing operators and all 21 of them were "Made with Poly AI Assistant": nothing
 // in the deck was selectable, searchable or copyable, and the PPTX was the only
 // export a reader could quote from. This draws the deck's own words back over
 // the raster in PDF text rendering mode 3 (invisible) — which is exactly what a
@@ -3570,7 +3570,7 @@ export async function downloadPdf(
   // (The page IMAGE is still a raster; the words on top of it are real text as of
   // the invisible layer below — searchable and copyable, but not tagged and not
   // vector. See the text-layer contract note above for exactly what that buys.)
-  pdf.setProperties({ title: stripMarkers(deck.title), subject: stripMarkers(deck.title), author: "Ai workspace", creator: "Ai workspace" });
+  pdf.setProperties({ title: stripMarkers(deck.title), subject: stripMarkers(deck.title), author: "Poly AI Assistant", creator: "Poly AI Assistant" });
   pdf.setLanguage(deck.locale === "ar" ? "ar" : "en");
   const base = "#" + (THEME_PPTX[deck.theme] || THEME_PPTX.commons).base;
   const m = Math.max(0, margin);
@@ -3686,7 +3686,7 @@ export async function downloadPdf(
     if (badge) {
       pdf.setFontSize(9);
       pdf.setTextColor("#" + (THEME_PPTX[deck.theme] || THEME_PPTX.commons).muted);
-      drawText("Made with Ai workspace", x + 3, y + h - 3);
+      drawText("Made with Poly AI Assistant", x + 3, y + h - 3);
     }
     // ── The invisible text layer, LAST on the page and after every visible mark.
     // kx/ky are the ratio between the drawn image box and the page node's own

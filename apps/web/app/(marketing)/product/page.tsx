@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     languages: { ar: "/ar/product", en: "/product", "x-default": "/product" },
   },
   openGraph: {
-    title: "Presentations, Deep Research & Projects · Ai workspace",
+    title: "Presentations, Deep Research & Projects · Poly AI Assistant",
     description:
       "Editable presentation decks, cited Deep Research reports, Projects grounded in your files, live Artifacts, and 13 chat models. Web and Windows. Start free.",
-    url: "https://aiworkspace.com/product",
+    url: "https://polyaiassistant.com/product",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Presentations, Deep Research & Projects · Ai workspace",
+    title: "Presentations, Deep Research & Projects · Poly AI Assistant",
     description:
       "Editable presentation decks, cited Deep Research reports, Projects grounded in your files, live Artifacts, and 13 chat models. Web and Windows. Start free.",
   },
@@ -36,13 +36,13 @@ const SCHEMA = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://aiworkspace.com/",
+          item: "https://polyaiassistant.com/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Product",
-          item: "https://aiworkspace.com/product",
+          item: "https://polyaiassistant.com/product",
         },
       ],
     },
@@ -51,10 +51,10 @@ const SCHEMA = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is Ai workspace?",
+          name: "What is Poly AI Assistant?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Ai workspace is an all-in-one AI workspace built around four things: Presentation, which turns a description into a complete editable deck; Deep Research, which returns a structured, inline-cited report instead of a chat reply; Projects, which ground every answer in your own files, instructions and memory; and Artifacts, model-authored pages, diagrams and documents that render live and keep a full version history. Chat with 10 leading text models and generate images alongside them, all on one shared monthly credit pool. Use it in the browser or install the Windows desktop app.",
+            text: "Poly AI Assistant is an all-in-one AI assistant built around four things: Presentation, which turns a description into a complete editable deck; Deep Research, which returns a structured, inline-cited report instead of a chat reply; Projects, which ground every answer in your own files, instructions and memory; and Artifacts, model-authored pages, diagrams and documents that render live and keep a full version history. Chat with 10 leading text models and generate images alongside them, all on one shared monthly credit pool. Use it in the browser or install the Windows desktop app.",
           },
         },
         {
@@ -91,15 +91,15 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "Can I use Ai workspace on my desktop?",
+          name: "Can I use Poly AI Assistant on my desktop?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Ai workspace runs in any browser and also ships as a native Windows desktop app, a one-click per-user install from the download page. The desktop app loads the live aiworkspace.com rather than bundling a copy, so it is never behind on product changes, and it updates itself in the background. It is Windows 10 and 11 only for now.",
+            text: "Yes. Poly AI Assistant runs in any browser and also ships as a native Windows desktop app, a one-click per-user install from the download page. The desktop app loads the live polyaiassistant.com rather than bundling a copy, so it is never behind on product changes, and it updates itself in the background. It is Windows 10 and 11 only for now.",
           },
         },
         {
           "@type": "Question",
-          name: "Which AI models can I use in Ai workspace?",
+          name: "Which AI models can I use in Poly AI Assistant?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "You can chat with 10 leading text models in one place: Claude Opus 5 and Claude Sonnet 5 from Anthropic, GPT 5.6 Sol, GPT 5.6 Terra and GPT 5.6 Luna from OpenAI, Gemini Pro 3.1 from Google, Grok 4.5 from xAI, Qwen 3.8 Max, Qwen 3.7 Plus and Qwen 3.7 Flash from Alibaba. Switch freely mid-chat so you always use the right model for the job, all from one shared credit pool.",
@@ -107,7 +107,7 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "Is Ai workspace free to use?",
+          name: "Is Poly AI Assistant free to use?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. The Free plan includes 200 monthly credits and no credit card, so you can try multi-model chat at no cost. When you need more, paid plans run from Pro at $20/month with 1,000 credits up to Max at $167/month with 8,350, with higher tiers unlocking more and stronger models like Claude Opus 5, GPT 5.6 Luna and the image generators.",
@@ -115,10 +115,10 @@ const SCHEMA = {
         },
         {
           "@type": "Question",
-          name: "Does Ai workspace support Arabic?",
+          name: "Does Poly AI Assistant support Arabic?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Ai workspace is Arabic-first, with a complete right-to-left (RTL) Arabic interface alongside English. You can work, chat and read in either language, making it a true AI workspace for Arabic and English speakers.",
+            text: "Yes. Poly AI Assistant is Arabic-first, with a complete right-to-left (RTL) Arabic interface alongside English. You can work, chat and read in either language, making it a true AI assistant for Arabic and English speakers.",
           },
         },
         {
@@ -126,7 +126,7 @@ const SCHEMA = {
           name: "Is my data private?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Ai workspace is privacy-first: your data stays yours. Files and memory live inside your own Projects, and Cite mode returns answers with numbered citations so you can verify every claim against its source.",
+            text: "Poly AI Assistant is privacy-first: your data stays yours. Files and memory live inside your own Projects, and Cite mode returns answers with numbered citations so you can verify every claim against its source.",
           },
         },
       ],
@@ -147,7 +147,7 @@ export default function ProductPage() {
         <div className="mkt-wrap mkt-center" data-reveal>
           <div className="mkt-hero-text">
             <span className="mkt-eyebrow">Presentation · Deep Research · Projects · Artifacts</span>
-            <h1 className="mkt-h1">One AI workspace for every workflow</h1>
+            <h1 className="mkt-h1">One AI assistant for every workflow</h1>
             <p className="mkt-lede">
               Describe an idea and get an editable deck. Ask a hard question and
               get a cited research report. Drop your files into a Project and
@@ -241,8 +241,8 @@ export default function ProductPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, alignItems: "start" }} data-reveal>
             {[
-              { src: "/aiworkspace-home-light.PNG", label: "Light", alt: "Ai workspace home in light theme, showing the model picker and composer" },
-              { src: "/aiworkspace-home-dark.PNG", label: "Dark", alt: "Ai workspace home in dark theme, showing the model picker and composer" },
+              { src: "/aiworkspace-home-light.PNG", label: "Light", alt: "Poly AI Assistant home in light theme, showing the model picker and composer" },
+              { src: "/aiworkspace-home-dark.PNG", label: "Dark", alt: "Poly AI Assistant home in dark theme, showing the model picker and composer" },
             ].map((s) => (
               <figure key={s.label} style={{ margin: 0 }}>
                 <div style={{ borderRadius: 16, overflow: "hidden", border: "1px solid var(--border-strong)", boxShadow: "var(--shadow)", background: "var(--panel-solid)" }}>
@@ -287,7 +287,7 @@ export default function ProductPage() {
             <span className="mkt-kicker">The four that matter</span>
             <h2 className="mkt-h2">Presentation, Deep Research, Projects, Artifacts</h2>
             <p className="mkt-sub">
-              These are the reasons to pick Ai workspace. Each one finishes a job
+              These are the reasons to pick Poly AI Assistant. Each one finishes a job
               that usually needs its own tool, and they all share one
               subscription and one credit pool.
             </p>
@@ -489,7 +489,7 @@ export default function ProductPage() {
                   Chat with 11 models, one shared credit pool
                 </h3>
                 <p className="mkt-sub" style={{ marginTop: 12 }}>
-                  Stop juggling subscriptions and browser tabs. Ai workspace puts 13
+                  Stop juggling subscriptions and browser tabs. Poly AI Assistant puts 13
                   leading text models behind one chat box, so you can choose the
                   best brain for each task and switch freely without losing
                   context.
@@ -600,7 +600,7 @@ export default function ProductPage() {
                     Make an Artifact
                   </Link>
                   <Link href="/about" className="mkt-btn mkt-btn-ghost mkt-btn-sm">
-                    Why Ai workspace
+                    Why Poly AI Assistant
                   </Link>
                 </div>
               </div>
@@ -693,10 +693,10 @@ export default function ProductPage() {
               inside the answer panel. */}
           <div className="mkt-faq" style={{ marginTop: 32 }}>
             <details className="mkt-faq-item">
-              <summary>What is Ai workspace?</summary>
+              <summary>What is Poly AI Assistant?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Ai workspace is an all-in-one AI workspace built around four
+                  Poly AI Assistant is an all-in-one AI assistant built around four
                   things: Presentation, which turns a description into a
                   complete editable deck; Deep Research, which returns a
                   structured, inline-cited report instead of a chat reply;
@@ -767,20 +767,20 @@ export default function ProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary>Can I use Ai workspace on my desktop?</summary>
+              <summary>Can I use Poly AI Assistant on my desktop?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Yes. Ai workspace runs in any browser and also ships as a native
+                  Yes. Poly AI Assistant runs in any browser and also ships as a native
                   Windows desktop app, a one-click per-user install from the{" "}
                   <Link href="/download">download page</Link>. The desktop app
-                  loads the live aiworkspace.com rather than bundling a copy, so it
+                  loads the live polyaiassistant.com rather than bundling a copy, so it
                   is never behind on product changes, and it updates itself in
                   the background. It is Windows 10 and 11 only for now.
                 </p>
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary>Which AI models can I use in Ai workspace?</summary>
+              <summary>Which AI models can I use in Poly AI Assistant?</summary>
               <div>
                 <p style={{ margin: 0 }}>
                   You can chat with 10 leading text models in one place: Claude
@@ -794,7 +794,7 @@ export default function ProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary>Is Ai workspace free to use?</summary>
+              <summary>Is Poly AI Assistant free to use?</summary>
               <div>
                 <p style={{ margin: 0 }}>
                   Yes. The Free plan includes 200 monthly credits and no credit
@@ -809,12 +809,12 @@ export default function ProductPage() {
               </div>
             </details>
             <details className="mkt-faq-item">
-              <summary>Does Ai workspace support Arabic?</summary>
+              <summary>Does Poly AI Assistant support Arabic?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Yes. Ai workspace is Arabic-first, with a complete right-to-left (RTL)
+                  Yes. Poly AI Assistant is Arabic-first, with a complete right-to-left (RTL)
                   Arabic interface alongside English. You can work, chat and read in
-                  either language, making it a true AI workspace for Arabic and
+                  either language, making it a true AI assistant for Arabic and
                   English speakers.
                 </p>
               </div>
@@ -823,7 +823,7 @@ export default function ProductPage() {
               <summary>Is my data private?</summary>
               <div>
                 <p style={{ margin: 0 }}>
-                  Ai workspace is privacy-first: your data stays yours. Files and
+                  Poly AI Assistant is privacy-first: your data stays yours. Files and
                   memory live inside your own Projects, and Cite mode returns answers
                   with numbered citations so you can verify every claim against its
                   source.

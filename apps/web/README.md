@@ -1,4 +1,4 @@
-# Ai workspace — Web
+# Poly AI Assistant — Web
 
 The Next.js 14 (App Router) dashboard. This is the canonical client — the
 Desktop app loads the deployed version of this app inside a native shell.

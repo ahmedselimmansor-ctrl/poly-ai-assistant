@@ -11,30 +11,30 @@ import Link from "next/link";
 import { MktIcon } from "../../(marketing)/mkt-icons";
 
 export const metadata: Metadata = {
-  // بلا لاحقة «· Ai workspace» يدويًّا هنا: هذا العنوان وحده يمرّ عبر قالب
-  // layout.tsx الذي يضيفها، فكان الاسم يظهر مرّتين («… · Ai workspace · Ai workspace»).
+  // بلا لاحقة «· Poly AI Assistant» يدويًّا هنا: هذا العنوان وحده يمرّ عبر قالب
+  // layout.tsx الذي يضيفها، فكان الاسم يظهر مرّتين («… · Poly AI Assistant · Poly AI Assistant»).
   // عنوانا openGraph/twitter أدناه لا يمرّان بالقالب، فلاحقتهما صحيحة.
   title: "مركز الشركة: المنتج والأسعار والسياسات",
   description:
-    "مركز شركة Ai workspace: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد، مع بيانات التواصل وروابط التواصل الاجتماعي.",
+    "مركز شركة Poly AI Assistant: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد، مع بيانات التواصل وروابط التواصل الاجتماعي.",
   alternates: {
     canonical: "/ar/company",
     languages: { ar: "/ar/company", en: "/company", "x-default": "/company" },
   },
   openGraph: {
-    title: "مركز الشركة: المنتج والأسعار والسياسات · Ai workspace",
+    title: "مركز الشركة: المنتج والأسعار والسياسات · Poly AI Assistant",
     description:
-      "مركز شركة Ai workspace: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد، مع بيانات التواصل.",
-    url: "https://aiworkspace.com/ar/company",
+      "مركز شركة Poly AI Assistant: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد، مع بيانات التواصل.",
+    url: "https://polyaiassistant.com/ar/company",
     type: "website",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ai workspace" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Poly AI Assistant" }],
   },
   twitter: {
-    title: "مركز الشركة: المنتج والأسعار والسياسات · Ai workspace",
+    title: "مركز الشركة: المنتج والأسعار والسياسات · Poly AI Assistant",
     description:
-      "مركز شركة Ai workspace: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد.",
+      "مركز شركة Poly AI Assistant: روابط إلى المنتج والأسعار والنماذج وحالات الاستخدام، إضافةً إلى سياسات الخصوصية والشروط والاسترداد.",
   },
 };
 
@@ -44,8 +44,8 @@ const SCHEMA = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "الشركة", item: "https://aiworkspace.com/ar/company" },
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "الشركة", item: "https://polyaiassistant.com/ar/company" },
       ],
     },
   ],
@@ -66,9 +66,9 @@ export default function ArabicCompanyPage() {
       <section className="mkt-section mkt-hero">
         <div className="mkt-wrap">
           <span className="mkt-eyebrow">الشركة</span>
-          <h1 className="mkt-h1"><bdi dir="ltr" lang="en">Ai workspace</bdi>، الشركة وراء مساحة عملك بالذكاء الاصطناعي</h1>
+          <h1 className="mkt-h1"><bdi dir="ltr" lang="en">Poly AI Assistant</bdi>، الشركة وراء مساعدك بالذكاء الاصطناعي</h1>
           <p className="mkt-lede">
-            تبني <bdi dir="ltr" lang="en">Ai workspace</bdi> مساحة عمل ذكاء اصطناعي واحدة تُقدَّم كاشتراك بسيط: عروض تقديمية
+            تبني <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> مساعد ذكاء اصطناعي واحد يُقدَّم كاشتراك بسيط: عروض تقديمية
             كاملة قابلة للتحرير، وبحث معمّق يعيد تقريرًا موثَّقًا بالمصادر، ومشاريع <bdi dir="ltr" lang="en">Projects</bdi> مؤسَّسة
             على ملفاتك، و<bdi dir="ltr" lang="en">Artifacts</bdi> تُعرض حيّة وتُشارَك برابط، وخلفها 10 نماذج نصّية وتوليد
             مدمج للصور على رصيد{" "}
@@ -94,10 +94,10 @@ export default function ArabicCompanyPage() {
       <section className="mkt-section">
         <div className="mkt-wrap">
           <div className="mkt-center">
-            <span className="mkt-kicker">استكشف <bdi dir="ltr" lang="en">Ai workspace</bdi></span>
+            <span className="mkt-kicker">استكشف <bdi dir="ltr" lang="en">Poly AI Assistant</bdi></span>
             <h2 className="mkt-h2">كل ما يخصّ الشركة في مكان واحد</h2>
             <p className="mkt-sub">
-              ابدأ بالإمكانات الأربع والأسعار، وتعرّف على سبب بنائنا لـ <bdi dir="ltr" lang="en">Ai workspace</bdi>، أو شاهد كيف يوظّفها الناس في
+              ابدأ بالإمكانات الأربع والأسعار، وتعرّف على سبب بنائنا لـ <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>، أو شاهد كيف يوظّفها الناس في
               عملهم كل يوم.
             </p>
           </div>
@@ -108,7 +108,7 @@ export default function ArabicCompanyPage() {
               <h3 className="mkt-h3">المنتج</h3>
               <p>
                 العروض التقديمية والبحث المعمّق والمشاريع <bdi dir="ltr" lang="en">Projects</bdi> و<bdi dir="ltr" lang="en">Artifacts</bdi>، وخلفها 10 نماذج
-                نصّيًّا وتوليد للصور: كل ما تستطيع <bdi dir="ltr" lang="en">Ai workspace</bdi> فعله.
+                نصّيًّا وتوليد للصور: كل ما تستطيع <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> فعله.
               </p>
             </Link>
             <Link href="/ar/deep-research" className="mkt-card" style={cardLink}>
@@ -141,7 +141,7 @@ export default function ArabicCompanyPage() {
               <span className="mkt-card-ic">{MktIcon.compass}</span>
               <h3 className="mkt-h3">من نحن</h3>
               <p>
-                القصة والقناعات وراء <bdi dir="ltr" lang="en">Ai workspace</bdi>، وسبب بنائنا لمساحة عمل تخرج منها بعرضٍ أو تقريرٍ
+                القصة والقناعات وراء <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>، وسبب بنائنا لمساحة عمل تخرج منها بعرضٍ أو تقريرٍ
                 جاهز وتضع الخصوصية أولًا، حيث يبقى سياقك وبياناتك ملكك.
               </p>
             </Link>
@@ -149,7 +149,7 @@ export default function ArabicCompanyPage() {
               <span className="mkt-card-ic">{MktIcon.target}</span>
               <h3 className="mkt-h3">حالات الاستخدام</h3>
               <p>
-                كيف يستخدم الطلاب والباحثون والكُتّاب والمحلّلون والمؤسّسون والفِرق <bdi dir="ltr" lang="en">Ai workspace</bdi> لبناء
+                كيف يستخدم الطلاب والباحثون والكُتّاب والمحلّلون والمؤسّسون والفِرق <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> لبناء
                 العروض وتشغيل البحث المعمّق وتأسيس مشاريعهم على ملفّاتهم.
               </p>
             </Link>
@@ -157,7 +157,7 @@ export default function ArabicCompanyPage() {
               <span className="mkt-card-ic">{MktIcon.brain}</span>
               <h3 className="mkt-h3">النماذج</h3>
               <p>
-                تصفّح 10 نماذج نصّية تدعمها <bdi dir="ltr" lang="en">Ai workspace</bdi>، ومنها <bdi dir="ltr" lang="en">Claude</bdi> و<bdi dir="ltr" lang="en">GPT</bdi> و<bdi dir="ltr" lang="en">Gemini</bdi> و<bdi dir="ltr" lang="en">Qwen</bdi>{" "}
+                تصفّح 10 نماذج نصّية تدعمها <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>، ومنها <bdi dir="ltr" lang="en">Claude</bdi> و<bdi dir="ltr" lang="en">GPT</bdi> و<bdi dir="ltr" lang="en">Gemini</bdi> و<bdi dir="ltr" lang="en">Qwen</bdi>{" "}
                 واعثر على المناسب لكل مهمة.
               </p>
             </Link>
@@ -170,7 +170,7 @@ export default function ArabicCompanyPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">حقائق عن الشركة</span>
-            <h2 className="mkt-h2"><bdi dir="ltr" lang="en">Ai workspace</bdi> في لمحة</h2>
+            <h2 className="mkt-h2"><bdi dir="ltr" lang="en">Poly AI Assistant</bdi> في لمحة</h2>
           </div>
 
           <dl className="mkt-facts company-facts" style={{ marginBlockStart: 28 }}>
@@ -184,12 +184,12 @@ export default function ArabicCompanyPage() {
             </div>
             <div>
               <dt>المنتج</dt>
-              <dd>مساحة عمل ذكاء اصطناعي واحدة، على الويب وعلى تطبيق سطح المكتب لـ Windows</dd>
+              <dd>مساعد ذكاء اصطناعي واحد، على الويب وعلى تطبيق سطح المكتب لـ Windows</dd>
             </div>
             <div>
               <dt>الدعم</dt>
               <dd>
-                <bdi dir="ltr" lang="en"><a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a></bdi>
+                <bdi dir="ltr" lang="en"><a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a></bdi>
               </dd>
             </div>
           </dl>
@@ -229,10 +229,10 @@ export default function ArabicCompanyPage() {
         <div className="mkt-wrap">
           <div className="mkt-cta-band">
             <span className="mkt-kicker">تواصل معنا</span>
-            <h2 className="mkt-h2">لديك أسئلة عن <bdi dir="ltr" lang="en">Ai workspace</bdi>؟</h2>
+            <h2 className="mkt-h2">لديك أسئلة عن <bdi dir="ltr" lang="en">Poly AI Assistant</bdi>؟</h2>
             <p className="mkt-sub">
               يسعدنا أن نسمع منك. تواصل مع الفريق في أي وقت عبر{" "}
-              <bdi dir="ltr" lang="en"><a href="mailto:support@aiworkspace.com">support@aiworkspace.com</a></bdi>، أو أنشئ حسابك وابدأ
+              <bdi dir="ltr" lang="en"><a href="mailto:support@polyaiassistant.com">support@polyaiassistant.com</a></bdi>، أو أنشئ حسابك وابدأ
               الاستكشاف بالخطة المجانية.
             </p>
             <div className="mkt-cta-row">
@@ -244,10 +244,10 @@ export default function ArabicCompanyPage() {
               </Link>
             </div>
             <p className="mkt-trust" style={{ marginBlockStart: 18 }}>
-              تابع <bdi dir="ltr" lang="en">Ai workspace</bdi> على{" "}
+              تابع <bdi dir="ltr" lang="en">Poly AI Assistant</bdi> على{" "}
               <bdi dir="ltr" lang="en">
                 <a
-                  href="https://www.linkedin.com/company/aiworkspace"
+                  href="https://www.linkedin.com/company/polyaiassistant"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -256,7 +256,7 @@ export default function ArabicCompanyPage() {
               </bdi>{" "}
               و{" "}
               <bdi dir="ltr" lang="en">
-                <a href="https://x.com/aiworkspace" target="_blank" rel="noopener noreferrer">
+                <a href="https://x.com/polyaiassistant" target="_blank" rel="noopener noreferrer">
                   X
                 </a>
               </bdi>

@@ -484,7 +484,7 @@
 .feat-subsb[data-collapsed="true"] { padding-inline: 8px; }
 
 /* Brand-mark variant of the header emoji (Image/Video sidebars now show the
-   Ai workspace icon instead of a feature glyph in a hued square). */
+   Poly AI Assistant icon instead of a feature glyph in a hued square). */
 .feat-subsb-emoji.feat-subsb-brand {
   background: none; border: none; box-shadow: none; padding: 0; width: auto; height: auto;
 }

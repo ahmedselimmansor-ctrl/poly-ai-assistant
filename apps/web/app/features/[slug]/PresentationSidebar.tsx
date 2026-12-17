@@ -46,9 +46,9 @@ export function PresentationSidebar({ meta, onMobileClose }: { meta: FeatureMeta
         </button>
       </div>
       <div className="pst-sb-head">
-        <Link href="/" className="pst-sb-brand" aria-label="Ai workspace">
+        <Link href="/" className="pst-sb-brand" aria-label="Poly AI Assistant">
           <img src="/aiworkspace-icon.png" alt="" aria-hidden="true" className="sb-brand-icon" />
-          <span className="pst-sb-wm">Ai workspace</span>
+          <span className="pst-sb-wm">Poly AI Assistant</span>
         </Link>
       </div>
 

@@ -39,7 +39,7 @@ mcps:
 ingress:
   enabled: true
   className: nginx
-  host: aiworkspace.74-162-202-246.nip.io
+  host: polyaiassistant.74-162-202-246.nip.io
   tls:
     enabled: false
 

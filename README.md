@@ -1,6 +1,6 @@
-# Ai workspace
+# Poly AI Assistant
 
-A bilingual **English / Arabic** AI workspace with full right-to-left support.
+A bilingual **English / Arabic** AI assistant with full right-to-left support.
 
 Ten frontier text models on one subscription, plus four things built on top of
 them: editable AI **Presentations**, sandboxed live **Artifacts**, file-grounded
@@ -431,4 +431,4 @@ cd services/rag && uv sync && uv run uvicorn app.main:app --reload
 
 ## License
 
-Proprietary , © 2026 Ai workspace. All rights reserved.
+Proprietary , © 2026 Poly AI Assistant. All rights reserved.

@@ -1,14 +1,14 @@
 apiVersion: v2
 name: aiworkspace
-description: Ai workspace — Next.js dashboard, Go backend, Postgres, and Dockerized MCP connectors.
+description: Poly AI Assistant — Next.js dashboard, Go backend, Postgres, and Dockerized MCP connectors.
 type: application
 version: 0.1.0
 appVersion: "0.1.0"
 icon: https://babagemed.com/icon.png
 sources:
-  - https://github.com/ahmedselimmansor-ctrl/Ai-Workspace-All-in-one
+  - https://github.com/ahmedselimmansor-ctrl/poly-ai-assistant
 maintainers:
-  - name: Ai workspace
+  - name: Poly AI Assistant
     email: ceo@babagemed.com
 keywords:
   - ai

@@ -179,7 +179,7 @@
   "time": { "from": "now-1h", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "Ai workspace — overview",
+  "title": "Poly AI Assistant — overview",
   "uid": "aiworkspace-overview",
   "version": 1,
   "weekStart": ""

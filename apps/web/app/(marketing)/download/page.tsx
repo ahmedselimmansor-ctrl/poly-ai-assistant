@@ -9,38 +9,38 @@ import {
 } from "../../lib/desktop";
 
 export const metadata: Metadata = {
-  title: "Download the Ai workspace Desktop App for Windows",
+  title: "Download the Poly AI Assistant Desktop App for Windows",
   description:
         // ~155 هو حدّ مقتطف نتائج البحث. This description was already over budget
     // before the wording change and the swap pushed it to 187; trimmed under it.
-    "Get Ai workspace as a native Windows app: Presentation, Deep Research, Projects and Artifacts in their own window, always signed in. Windows 10 & 11.",
+    "Get Poly AI Assistant as a native Windows app: Presentation, Deep Research, Projects and Artifacts in their own window, always signed in. Windows 10 & 11.",
   alternates: { canonical: "/download" },
   openGraph: {
-    title: "Download Ai workspace for Windows",
+    title: "Download Poly AI Assistant for Windows",
     description:
-      "The full Ai workspace workspace in a native Windows window: editable decks, cited Deep Research, Projects and Artifacts. Free download.",
-    url: "https://aiworkspace.com/download",
+      "The full Poly AI Assistant in a native Windows window: editable decks, cited Deep Research, Projects and Artifacts. Free download.",
+    url: "https://polyaiassistant.com/download",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Download Ai workspace for Windows",
+    title: "Download Poly AI Assistant for Windows",
     description:
-      "The full Ai workspace workspace in a native Windows window. Free download for Windows 10 & 11.",
+      "The full Poly AI Assistant in a native Windows window. Free download for Windows 10 & 11.",
   },
 };
 
 const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Ai workspace Desktop",
+  name: "Poly AI Assistant Desktop",
   operatingSystem: "Windows 10, Windows 11",
   applicationCategory: "BusinessApplication",
   softwareVersion: DESKTOP_VERSION,
-  downloadUrl: "https://aiworkspace.com/download/windows",
-  url: "https://aiworkspace.com/download",
+  downloadUrl: "https://polyaiassistant.com/download/windows",
+  url: "https://polyaiassistant.com/download",
   description:
-    "Ai workspace for Windows: the all-in-one AI workspace as a native desktop app, with Presentation, Deep Research, Projects, Artifacts and 10 leading text models in a dedicated window.",
+    "Poly AI Assistant for Windows: the all-in-one AI assistant as a native desktop app, with Presentation, Deep Research, Projects, Artifacts and 10 leading text models in a dedicated window.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
@@ -99,14 +99,14 @@ export default function DownloadPage() {
         <div className="mkt-wrap mkt-center" data-reveal>
           <div className="mkt-hero-text">
             <span className="mkt-eyebrow">Desktop app · Windows</span>
-            <h1 className="mkt-h1">Ai workspace, in a window of its own</h1>
+            <h1 className="mkt-h1">Poly AI Assistant, in a window of its own</h1>
             <p className="mkt-lede">
               The whole workspace as a native Windows app: editable Presentation
               decks, <Link href="/deep-research">Deep Research</Link> reports that
               cite every claim, Projects grounded in your own files, and Artifacts
               that render live, with 13 chat models and image generation behind
               them. One click from your taskbar, signed in for good, with none of
-              the browser in the way. Prefer a tab? The web app at aiworkspace.com
+              the browser in the way. Prefer a tab? The web app at polyaiassistant.com
               has all of it too.
             </p>
             <DownloadCta version={DESKTOP_VERSION} sizeMb={DESKTOP_SIZE_MB} />
@@ -146,7 +146,7 @@ export default function DownloadPage() {
                       color: "var(--muted)", letterSpacing: ".01em",
                     }}
                   >
-                    Ai workspace
+                    Poly AI Assistant
                   </span>
                   <span style={{ marginInlineStart: "auto", display: "inline-flex", gap: 14, color: "var(--muted)" }}>
                     <span style={{ width: 12, height: 1.5, background: "currentColor", display: "inline-block" }} />
@@ -197,7 +197,7 @@ export default function DownloadPage() {
             <span className="mkt-kicker">Why install it</span>
             <h2 className="mkt-h2">A calmer home for your work</h2>
             <p className="mkt-lede" style={{ marginInline: "auto" }}>
-              Everything on aiworkspace.com, wrapped in a focused native shell. The
+              Everything on polyaiassistant.com, wrapped in a focused native shell. The
               app loads the live site rather than bundling a copy, so it is never
               a version behind on the product.
             </p>
@@ -207,7 +207,7 @@ export default function DownloadPage() {
               <span className="mkt-card-ic">{ICONS.window}</span>
               <h3>Its own window</h3>
               <p>
-                No tabs, no address bar, no accidental close. Ai workspace lives on
+                No tabs, no address bar, no accidental close. Poly AI Assistant lives on
                 your taskbar and remembers where you left the window.
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function DownloadPage() {
               <StepBadge n={2} />
               <h3>Run it</h3>
               <p>
-                Open the file and Ai workspace installs itself in a few seconds.
+                Open the file and Poly AI Assistant installs itself in a few seconds.
                 If Windows SmartScreen appears, choose <em>More info → Run anyway</em>.
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function DownloadPage() {
             This early build isn’t code-signed yet, so Windows may show a
             one-time SmartScreen prompt, which is expected. Windows 10 and 11 are
             the only desktop builds today. Prefer the browser? The web app has
-            every feature at <a href="https://aiworkspace.com">aiworkspace.com</a>.
+            every feature at <a href="https://polyaiassistant.com">polyaiassistant.com</a>.
           </p>
         </div>
       </section>
@@ -277,7 +277,7 @@ export default function DownloadPage() {
           </p>
           <DownloadCta version={DESKTOP_VERSION} sizeMb={DESKTOP_SIZE_MB} />
           <p className="mkt-trust">
-            New to Ai workspace? <Link href="/product">See what’s inside</Link> ·{" "}
+            New to Poly AI Assistant? <Link href="/product">See what’s inside</Link> ·{" "}
             <Link href="/pricing">Pricing</Link>
           </p>
         </div>

@@ -131,11 +131,11 @@ export function Sidebar({
       >
         {I.x}
       </button>
-      {/* Brand icon + "Ai workspace" wordmark (links home) + the collapse toggle. */}
+      {/* Brand icon + "Poly AI Assistant" wordmark (links home) + the collapse toggle. */}
       <div className="sb-head sb-head-railed">
-        <Link href="/" className="sb-brand-link" aria-label="Ai workspace">
+        <Link href="/" className="sb-brand-link" aria-label="Poly AI Assistant">
           <img src="/aiworkspace-icon.png" alt="" aria-hidden="true" className="sb-brand-icon" />
-          <span className="sb-wordmark">Ai workspace</span>
+          <span className="sb-wordmark">Poly AI Assistant</span>
         </Link>
         {/* The label has to FLIP with state — once the rail is collapsed this
             button expands, so a static "Collapse sidebar" name lies to screen
@@ -1139,7 +1139,7 @@ export function AccountChip(props: {
               isDesktopApp ? (
                 <a
                   key={item.href}
-                  href={`https://aiworkspace.com${item.href}`}
+                  href={`https://polyaiassistant.com${item.href}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="tool-row"

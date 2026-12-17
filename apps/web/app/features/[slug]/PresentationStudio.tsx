@@ -8262,7 +8262,7 @@ export function PresentationStudio({ meta }: { meta: FeatureMeta }) {
               onClick={(e) => { e.currentTarget.blur(); setPresenterNotes((v) => !v); }}>{I.doc}</button>
             <button type="button" aria-label={ar ? "إنهاء العرض" : "Exit"} onClick={() => setPresenting(false)}>{I.x}</button>
           </div>
-          <div className="pst-present-badge" aria-hidden="true">Made with Ai workspace</div>
+          <div className="pst-present-badge" aria-hidden="true">Made with Poly AI Assistant</div>
         </div>
       ), document.body)}
 

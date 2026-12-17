@@ -1,13 +1,13 @@
 {
   "name": "aiworkspace-desktop",
-  "productName": "Ai workspace",
+  "productName": "Poly AI Assistant",
   "version": "1.0.0",
-  "description": "Ai workspace — AI workspace for Windows in English and Arabic, with full right-to-left support. A native desktop shell around aiworkspace.com.",
-  "author": "Ai workspace <hello@aiworkspace.com>",
+  "description": "Poly AI Assistant — AI assistant for Windows in English and Arabic, with full right-to-left support. A native desktop shell around polyaiassistant.com.",
+  "author": "Poly AI Assistant <hello@polyaiassistant.com>",
   "license": "UNLICENSED",
   "private": true,
   "main": "main.js",
-  "homepage": "https://aiworkspace.com",
+  "homepage": "https://polyaiassistant.com",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64",
@@ -23,11 +23,11 @@
   },
   "build": {
     "appId": "com.aiworkspace.desktop",
-    "productName": "Ai workspace",
-    "copyright": "Copyright © 2026 Ai workspace",
+    "productName": "Poly AI Assistant",
+    "copyright": "Copyright © 2026 Poly AI Assistant",
     "asar": true,
     "publish": [
-      { "provider": "generic", "url": "https://aiworkspace.com/download/", "channel": "latest" }
+      { "provider": "generic", "url": "https://polyaiassistant.com/download/", "channel": "latest" }
     ],
     "files": [
       "main.js",
@@ -48,10 +48,10 @@
         { "target": "nsis", "arch": ["x64"] }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "Ai-Workspace-Setup-${version}.${ext}",
-      "publisherName": "Ai workspace",
+      "artifactName": "Poly-AI-Assistant-Setup-${version}.${ext}",
+      "publisherName": "Poly AI Assistant",
       "azureSignOptions": {
-        "publisherName": "Ai workspace",
+        "publisherName": "Poly AI Assistant",
         "endpoint": "${env.AZURE_CODE_SIGNING_ENDPOINT}",
         "codeSigningAccountName": "${env.AZURE_CODE_SIGNING_ACCOUNT}",
         "certificateProfileName": "${env.AZURE_CODE_SIGNING_PROFILE}"
@@ -64,7 +64,7 @@
       "runAfterFinish": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Ai workspace",
+      "shortcutName": "Poly AI Assistant",
       "deleteAppDataOnUninstall": true,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",

@@ -6,7 +6,7 @@ import PricingPlans from "./PricingPlans";
 export const metadata: Metadata = {
   title: "Pricing: Simple plans, one shared credit pool",
   description:
-    "Ai workspace pricing: start free with 200 monthly credits, then Pro $20 or Max $167. One credit pool across decks, research, chat and images.",
+    "Poly AI Assistant pricing: start free with 200 monthly credits, then Pro $20 or Max $167. One credit pool across decks, research, chat and images.",
   // /ar/pricing now exists, so this page must name it. hreflang is only honoured
   // when it RECIPROCATES: /ar/pricing points here, so if this page did not point
   // back, Google would discard the pair and the Arabic page would be left with no
@@ -22,23 +22,23 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Pricing: Simple plans, one shared credit pool · Ai workspace",
+    title: "Pricing: Simple plans, one shared credit pool · Poly AI Assistant",
     description:
-      "Simple AI workspace pricing that scales with you. Start free with 200 monthly credits, then Pro ($20) or Max ($167), with more credits and stronger models at every tier.",
-    url: "https://aiworkspace.com/pricing",
+      "Simple AI assistant pricing that scales with you. Start free with 200 monthly credits, then Pro ($20) or Max ($167), with more credits and stronger models at every tier.",
+    url: "https://polyaiassistant.com/pricing",
     type: "website",
   },
   twitter: {
-    title: "Pricing: Simple plans, one shared credit pool · Ai workspace",
+    title: "Pricing: Simple plans, one shared credit pool · Poly AI Assistant",
     description:
-      "Simple AI workspace pricing that scales with you. Start free with 200 monthly credits, then Pro ($20) or Max ($167).",
+      "Simple AI assistant pricing that scales with you. Start free with 200 monthly credits, then Pro ($20) or Max ($167).",
   },
 };
 
 const FAQ = [
   {
     q: "Is there a free plan?",
-    a: "Yes. The Free plan costs $0 and includes 200 credits every month, with no card required. You get the core Ai workspace experience: chat with Qwen 3.7 Flash and image generation with Nano Banana 2 Lite, plus Projects with files and memory. It is a real product, not a time-limited trial. Use it for as long as you like and upgrade only when you need more.",
+    a: "Yes. The Free plan costs $0 and includes 200 credits every month, with no card required. You get the core Poly AI Assistant experience: chat with Qwen 3.7 Flash and image generation with Nano Banana 2 Lite, plus Projects with files and memory. It is a real product, not a time-limited trial. Use it for as long as you like and upgrade only when you need more.",
   },
   {
     q: "What is a credit?",
@@ -69,10 +69,10 @@ const SCHEMA = {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "https://aiworkspace.com/pricing#breadcrumb",
+      "@id": "https://polyaiassistant.com/pricing#breadcrumb",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://aiworkspace.com/" },
-        { "@type": "ListItem", position: 2, name: "Pricing", item: "https://aiworkspace.com/pricing" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://polyaiassistant.com/" },
+        { "@type": "ListItem", position: 2, name: "Pricing", item: "https://polyaiassistant.com/pricing" },
       ],
     },
     {
@@ -80,7 +80,7 @@ const SCHEMA = {
       // SoftwareApplication node defined in the root layout, so crawlers see a
       // single consolidated product entity rather than two competing @type
       // declarations for the same @id.
-      "@id": "https://aiworkspace.com/#app",
+      "@id": "https://polyaiassistant.com/#app",
       offers: {
         "@type": "AggregateOffer",
         lowPrice: "0",
@@ -94,7 +94,7 @@ const SCHEMA = {
             price: "0",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/pricing",
+            url: "https://polyaiassistant.com/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -103,7 +103,7 @@ const SCHEMA = {
             price: "20",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/pricing",
+            url: "https://polyaiassistant.com/pricing",
             availability: "https://schema.org/InStock",
           },
           {
@@ -112,7 +112,7 @@ const SCHEMA = {
             price: "167",
             priceCurrency: "USD",
             priceValidUntil,
-            url: "https://aiworkspace.com/pricing",
+            url: "https://polyaiassistant.com/pricing",
             availability: "https://schema.org/InStock",
           },
         ],
@@ -120,7 +120,7 @@ const SCHEMA = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://aiworkspace.com/pricing#faq",
+      "@id": "https://polyaiassistant.com/pricing#faq",
       mainEntity: FAQ.map((f) => ({
         "@type": "Question",
         name: f.q,
@@ -180,7 +180,7 @@ export default function PricingPage() {
             <span className="mkt-kicker">Credits, explained</span>
             <h2 className="mkt-h2">One simple unit for all your AI usage</h2>
             <p className="mkt-sub">
-              Instead of juggling separate meters for chat, images and research, Ai workspace uses a
+              Instead of juggling separate meters for chat, images and research, Poly AI Assistant uses a
               single shared pool of credits, so you always know where you stand.
             </p>
           </div>
@@ -224,7 +224,7 @@ export default function PricingPage() {
         <div className="mkt-wrap">
           <div className="mkt-center">
             <span className="mkt-kicker">What every plan shares</span>
-            <h2 className="mkt-h2">Everything a complete AI workspace includes</h2>
+            <h2 className="mkt-h2">Everything a complete AI assistant includes</h2>
             <p className="mkt-sub">
               Presentation, <Link href="/deep-research">Deep Research</Link>, Projects and Artifacts
               are in every plan, in the browser and in the{" "}
@@ -366,7 +366,7 @@ export default function PricingPage() {
             <span className="mkt-kicker">FAQ</span>
             <h2 className="mkt-h2">Pricing questions, answered</h2>
             <p className="mkt-sub">
-              Still deciding? Learn more <Link href="/about">about Ai workspace</Link> or just{" "}
+              Still deciding? Learn more <Link href="/about">about Poly AI Assistant</Link> or just{" "}
               <Link href="/">start free</Link>.
             </p>
           </div>

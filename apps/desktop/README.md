@@ -1,7 +1,7 @@
-# Ai workspace Desktop (Windows)
+# Poly AI Assistant Desktop (Windows)
 
 A thin, hardened [Electron](https://www.electronjs.org/) shell around
-**https://aiworkspace.com**. It is *not* a fork of the web app — it loads the live
+**https://polyaiassistant.com**. It is *not* a fork of the web app — it loads the live
 site, so every product change ships to desktop the moment it deploys. This
 package only owns the native window, session, and OS integration.
 
@@ -14,13 +14,13 @@ Cloud Build. It has its own `node_modules` and `package-lock.json`.
 ```bash
 cd apps/desktop
 npm install
-npm start          # launches the app against https://aiworkspace.com
+npm start          # launches the app against https://polyaiassistant.com
 ```
 
 ## Build the installer
 
 ```bash
-npm run dist       # → dist/Ai-Workspace-Setup-<version>.exe  (NSIS, x64)
+npm run dist       # → dist/Poly-AI-Assistant-Setup-<version>.exe  (NSIS, x64)
 npm run dist:dir   # unpacked build (no installer) for quick inspection
 ```
 
@@ -28,7 +28,7 @@ The `.exe` is uploaded to a **private** GCS bucket (`aiworkspace-desktop` — th
 org enforces Domain Restricted Sharing, so a public bucket isn't possible) and
 streamed to visitors by the backend (`backend/internal/desktop/desktop.go`,
 keyless Workload-Identity ADC, same pattern as generated media) behind the
-brand-domain redirect `https://aiworkspace.com/download/windows` →
+brand-domain redirect `https://polyaiassistant.com/download/windows` →
 `/api/backend/api/desktop/windows`. `apps/web/app/lib/desktop.ts` is the
 source of truth for the advertised version, download URL, and update feed.
 
@@ -82,9 +82,9 @@ source of truth for the advertised version, download URL, and update feed.
   `before-input-event` since removing the menu also removes its shortcuts;
   DevTools opens bottom-docked (not the default right) so its own controls
   never land under the native overlay buttons.
-- **Window title**: the taskbar/Alt-Tab label is force-pinned to "Ai workspace" —
+- **Window title**: the taskbar/Alt-Tab label is force-pinned to "Poly AI Assistant" —
   `page-title-updated` calls both `e.preventDefault()` and
-  `win.setTitle("Ai workspace")`, because `preventDefault()` alone was verified
+  `win.setTitle("Poly AI Assistant")`, because `preventDefault()` alone was verified
   insufficient (the OS-level title still tracked the page's long `<title>`).
   Exempted for local `file://` documents (the offline/crash screen keeps its
   own descriptive title).
@@ -99,7 +99,7 @@ source of truth for the advertised version, download URL, and update feed.
   marker (`window.aiworkspaceDesktop`) to the page — no Node or IPC surface is
   bridged to web content (the `ipcRenderer` listeners/sends live only in the
   isolated preload context).
-- **Same-origin popups** (target=`_blank`/`window.open` to a aiworkspace.com
+- **Same-origin popups** (target=`_blank`/`window.open` to a polyaiassistant.com
   URL) get the exact same chrome as the main window — title pin, theme sync,
   fullscreen sync, and offline-screen recovery on a failed load or renderer
   crash — via shared `wireTitleReassert`/`wireFullscreenSync`/
@@ -109,7 +109,7 @@ source of truth for the advertised version, download URL, and update feed.
   ~880–920px mobile/off-canvas breakpoints, which the drag strip's
   sidebar-width assumption isn't validated against.
 - **Deep links**: registered as the `aiworkspace://` protocol handler. A link is
-  mapped to the equivalent `https://aiworkspace.com/<path>` and opened in the
+  mapped to the equivalent `https://polyaiassistant.com/<path>` and opened in the
   main window, on cold start (`process.argv`) and warm start
   (`second-instance` commandLine) alike.
 - **Reliability**: a reveal watchdog closes the splash and shows the offline
@@ -117,7 +117,7 @@ source of truth for the advertised version, download URL, and update feed.
   `unresponsive` / `child-process-gone` all have explicit recovery paths
   instead of leaving a dead or frozen window.
 - **Auto-update**: packaged builds use **electron-updater** against the
-  electron-builder `generic` feed (`publish` config → `https://aiworkspace.com/
+  electron-builder `generic` feed (`publish` config → `https://polyaiassistant.com/
   download/latest.yml`). ~6s after launch, and every 4h, it checks for a newer
   release, downloads the installer in the background, and installs it on the
   next quit — with a click-to-restart-now notification when the download
@@ -134,7 +134,7 @@ source of truth for the advertised version, download URL, and update feed.
 - `renderer/splash.html` — frameless launch splash (shown until the site
   loads); copy in English or Arabic (RTL) based on the OS locale.
 - `renderer/offline.html` — shown if the site can't be reached; auto-retries
-  on the `online` event AND polls aiworkspace.com directly (covers
+  on the `online` event AND polls polyaiassistant.com directly (covers
   connected-but-no-internet networks); copy in English or Arabic (RTL);
   returns to the page the user actually had open, not always the bare root.
 
@@ -175,9 +175,9 @@ users see a SmartScreen warning and background auto-update cannot verify the
 downloaded package's publisher.
 
 **Publishing the auto-update feed.** `npm run dist` (electron-builder) emits, in
-`dist/`: `Ai-Workspace-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
+`dist/`: `Poly-AI-Assistant-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
 For background auto-update to work, upload **all three** to the `publish` URL
-`https://aiworkspace.com/download/` (kept in sync with the GCS object in the
+`https://polyaiassistant.com/download/` (kept in sync with the GCS object in the
 Versioning section). electron-updater fetches `latest.yml` there, compares
 versions, and pulls the `.exe` via the `.blockmap` (delta download). Miss any
 of the three and the app silently falls back to the notify-and-link path.

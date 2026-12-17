@@ -387,7 +387,7 @@ export default function AdminPage() {
             <IconBolt />
           </span>
           <span className="admin-brand-text">
-            <strong>Ai workspace</strong>
+            <strong>Poly AI Assistant</strong>
             <span>{ar ? "الإدارة" : "Admin"}</span>
           </span>
           <button
